@@ -196,7 +196,7 @@ Docus (тема документации на Nuxt 4 + Nuxt UI + Tailwind 4, Nux
 
 ### 6.1 Стек
 Nuxt 4, Tailwind CSS 4, Docus 5 (Nuxt UI 4, Nuxt Content, `@nuxtjs/i18n`). Менеджер пакетов — npm (рекомендация Docus:
-с pnpm нужны `approve-builds` и `shamefully-hoist`). Node 22+.
+с pnpm нужны `approve-builds` и `shamefully-hoist`). Node 24 (на Node 22 нет готовой сборки better-sqlite3 13).
 
 Устройство:
 - `nuxt.config.ts` — i18n (en, ru, zh-CN), `llms`, `mcp`, Nitro node-server с пререндером; ИИ-чат Docus выключен.
@@ -227,7 +227,7 @@ Nuxt 4, Tailwind CSS 4, Docus 5 (Nuxt UI 4, Nuxt Content, `@nuxtjs/i18n`). Ме�
   `mercurius.opencck.org → http://mercurius-docs:3000` + SSL Let's Encrypt заводит владелец по инструкции.
 - Выкладка: на сервере `git clone https://github.com/opencck/mecurius-docs.git /home/yaon/mercurius-docs` (репозиторий
   публичный, ключи не нужны), затем `git pull && docker compose up -d --build` в этом каталоге. Образ собирается на
-  сервере (`Dockerfile`: сборка на node:22, пререндер, запуск `node .output/server/index.mjs`, healthcheck по `/en`).
+  сервере (`Dockerfile`: сборка на node:24, пререндер, запуск `node .output/server/index.mjs`, healthcheck по `/en`).
   Передача архива через ssh-mcp недоступна (нет `transferRoot`), поэтому выкладка — только из git.
 - Сборка долгая: пререндер ~52 страниц локально занял 3–4 минуты (в основном OG-картинки) — учесть при выкладке.
 - На сервере много чужих проектов (mercurius-* экземпляры, hub и др.): трогать только свой каталог и свой контейнер.
