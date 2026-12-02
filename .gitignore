@@ -3,3 +3,14 @@ graphify-out/cache/
 .env
 .claude/settings.local.json
 .mcp.json
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+node_modules
+*.log
+.env.*
+!.env.example
+graphify-out/

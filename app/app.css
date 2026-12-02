@@ -1,0 +1,35 @@
+/* spec: BRIEF §4.5 — цвета сняты с references/images (бирюзовое свечение, золото крыльев, тёмно-синий фон).
+   Docus подключает этот файл сам; @import "tailwindcss" здесь не нужен. */
+@theme static {
+  --color-mercury-50: #ecfdff;
+  --color-mercury-100: #cff8fe;
+  --color-mercury-200: #a5f0fc;
+  --color-mercury-300: #67e4f9;
+  --color-mercury-400: #2fd0ef;
+  --color-mercury-500: #12b3d4;
+  --color-mercury-600: #0e8eb2;
+  --color-mercury-700: #127190;
+  --color-mercury-800: #185c75;
+  --color-mercury-900: #194d63;
+  --color-mercury-950: #0a3244;
+
+  --color-gold-50: #fbf8eb;
+  --color-gold-100: #f6eecb;
+  --color-gold-200: #eedc9a;
+  --color-gold-300: #e4c35f;
+  --color-gold-400: #d9a935;
+  --color-gold-500: #c99127;
+  --color-gold-600: #ad7120;
+  --color-gold-700: #8a531d;
+  --color-gold-800: #73431f;
+  --color-gold-900: #63381f;
+  --color-gold-950: #391c0e;
+}
+
+/* Тёмная тема — фон глубокий тёмно-синий, как на баннере */
+.dark {
+  --ui-bg: #070d18;
+  --ui-bg-muted: #0b1422;
+  --ui-bg-elevated: #0f1a2b;
+  --ui-bg-accented: #15233a;
+}

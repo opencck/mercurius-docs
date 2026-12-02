@@ -195,7 +195,17 @@ Docus (тема документации на Nuxt 4 + Nuxt UI + Tailwind 4, Nux
 ## 6. Техника
 
 ### 6.1 Стек
-Nuxt 4, Tailwind CSS 4, Docus (Nuxt UI 4, Nuxt Content). Менеджер пакетов — pnpm (умолчание). Node LTS.
+Nuxt 4, Tailwind CSS 4, Docus 5 (Nuxt UI 4, Nuxt Content, `@nuxtjs/i18n`). Менеджер пакетов — npm (рекомендация Docus:
+с pnpm нужны `approve-builds` и `shamefully-hoist`). Node 22+.
+
+Устройство:
+- `nuxt.config.ts` — i18n (en, ru, zh-CN), `llms`, `mcp`, Nitro node-server с пререндером; ИИ-чат Docus выключен.
+- `app.config.ts` + `app/app.css` — тема по бренду §4.5 (цвета `mercury` и `gold`, тёмный фон).
+- `content/<en|ru|zh-CN>/` — страницы; `index.md` — главная языка, нумерованные папки — разделы документации.
+  URL: `/en/...`, `/ru/...`, `/zh-cn/...` (Docus всегда ставит префикс языка). Каждая страница — `source:` §5.2.
+- `server/mcp/tools/search-docs.ts` — полнотекстовый поиск по разделам всех языков для агентов (индекс в памяти).
+- MCP `/mcp`: `list-pages`, `get-page`, `search-docs`. Markdown любой страницы — `/raw/<путь>.md`.
+- YAML во frontmatter: строку с «: » брать в кавычки — иначе страница падает с 500.
 
 ### 6.2 Структура и ссылки в коде
 - Ссылка на бриф: `spec: BRIEF §N.M` в комментарии.
@@ -215,6 +225,11 @@ Nuxt 4, Tailwind CSS 4, Docus (Nuxt UI 4, Nuxt Content). Менеджер пак
   документации для MCP — по индексу Nuxt Content (SQLite), собранному при сборке; `/llms.txt`, `/llms-full.txt` — тоже.
 - Контейнер `mercurius-docs`, порт 3000, сеть `web` (в ней же `npm-app-1`). NPM уже настроен; прокси-хост
   `mercurius.opencck.org → http://mercurius-docs:3000` + SSL Let's Encrypt заводит владелец по инструкции.
+- Выкладка: на сервере `git clone https://github.com/opencck/mecurius-docs.git /home/yaon/mercurius-docs` (репозиторий
+  публичный, ключи не нужны), затем `git pull && docker compose up -d --build` в этом каталоге. Образ собирается на
+  сервере (`Dockerfile`: сборка на node:22, пререндер, запуск `node .output/server/index.mjs`, healthcheck по `/en`).
+  Передача архива через ssh-mcp недоступна (нет `transferRoot`), поэтому выкладка — только из git.
+- Сборка долгая: пререндер ~52 страниц локально занял 3–4 минуты (в основном OG-картинки) — учесть при выкладке.
 - На сервере много чужих проектов (mercurius-* экземпляры, hub и др.): трогать только свой каталог и свой контейнер.
 
 ## 7. Аккаунты и ресурсы (без секретов)
@@ -229,6 +244,9 @@ Nuxt 4, Tailwind CSS 4, Docus (Nuxt UI 4, Nuxt Content). Менеджер пак
 - Домен `mercurius.opencck.org`. Отдельного бота Telegram у проекта нет (решение владельца 2026-12-02).
 
 ## 8. Журнал (новое сверху)
+- 2026-12-02: каркас сайта: Docus 5 + i18n, тема бренда, временная главная, «Введение» и «Установка» на трёх языках,
+  поиск для MCP. Проверено локально: страницы 200 на всех языках, `/llms.txt`, `/mcp` (3 инструмента, поиск находит
+  `APP_URL`, «память», `doctor`). Выкладка ждёт доступа на push (§0.3).
 - 2026-12-02: решения владельца: в сравнении только OpenClaw и Hermes; референсы не меняем, работаем только с
   сайтом; MCP `nuxt-ui` включить.
 - 2026-12-02: исследование 7 конкурентов по текстам сайтов (§3.3, `research/competitors.md`); черновик главной §4.1.

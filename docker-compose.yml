@@ -1,0 +1,12 @@
+# spec: BRIEF §6.3 — контейнер mercurius-docs в сети web; снаружи — Nginx Proxy Manager
+services:
+  site:
+    build: .
+    image: mercurius-docs:latest
+    container_name: mercurius-docs
+    restart: unless-stopped
+    networks: [web]
+
+networks:
+  web:
+    external: true
