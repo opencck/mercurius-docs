@@ -193,10 +193,10 @@ checkedLabel: Checked on
 sourcesLabel: Sources
 ---
 #title
-Mercurius, OpenClaw and Hermes Agent
+What decides the choice today
 
 #description
-Three open-source agents you run yourself. They differ in where they live and what they put first: OpenClaw and Hermes reach more chat apps and install in one command; Mercurius is a server agent built around your approval.
+Agents now get access to servers, money and other people. These are the questions buyers ask first: who approves risky actions, where commands run, how spend is capped, who else can use the agent, and what can be audited.
 ::
 
 ::m-agents

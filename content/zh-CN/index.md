@@ -193,10 +193,10 @@ checkedLabel: 核对日期
 sourcesLabel: 来源
 ---
 #title
-Mercurius、OpenClaw 与 Hermes Agent
+如今决定选择的是什么
 
 #description
-三个可以自行部署的开源智能体。它们的区别在于运行位置和侧重点：OpenClaw 和 Hermes 支持更多聊天应用，并可一条命令安装；Mercurius 是一个以你的确认为核心的服务器端智能体。
+智能体如今可以访问服务器、资金和其他人。买家最先问的是：谁批准高风险操作、命令在哪里运行、支出如何封顶、还有谁能使用这个智能体，以及事后能审计什么。
 ::
 
 ::m-agents

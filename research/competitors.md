@@ -46,3 +46,28 @@
 - Непроверяемые превосходные степени («the only agent with…») → только проверяемые утверждения со ссылкой.
 - Сравнение, написанное в свою пользу (Alvin) → метод, дата, источники по каждой ячейке, честные минусы.
 - Документация, пустая без JS (nanobot) → пререндер, у нас это есть по умолчанию.
+
+## Что сейчас решает выбор агента (обзор рынка, 2026-12-02)
+
+По обзорам для покупателей и разборам безопасности 2026 года (многие — от вендоров, цифры не проверены независимо):
+
+- **Человек подтверждает рискованные действия, и это видно в аудите** — каждое действие связано с тем, кто его одобрил;
+  нужен «рубильник». [cowork.ink](https://cowork.ink/blog/enterprise-ai-agent-platform-comparison/),
+  [sim.chat](https://sim.chat.illinois.edu/library/best-ai-agent-platforms-for-enterprise-teams-2026)
+- **Трассировка, стоимость и повтор каждого запуска; проверка изменений агента.**
+  [orca.security](https://orca.security/resources/blog/best-ai-agent-runtime-tools-platforms/)
+- **Роли, отдельная идентичность агента, данные на своём сервере** против облака.
+  [neontri](https://neontri.com/blog/enterprise-ai-agents/), [domo](https://www.domo.com/learn/article/agentic-ai-platforms)
+- **Безопасность самостоятельных агентов:** у OpenClaw в 2026 — повторяющиеся обходы подтверждений команд, внедрение
+  инструкций через документы и почту, вредоносные скиллы, открытые в интернет экземпляры; песочница и `exec.ask`
+  выключены по умолчанию; проект не считает себя границей между враждебными пользователями.
+  [arXiv 2603.27517](https://arxiv.org/pdf/2603.27517), [knownsec](https://github.com/knownsec/openclaw-security/blob/main/docs/OpenClaw_Security_Analysis_2026.md),
+  [bitdoze](https://www.bitdoze.com/openclaw-security-guide/), [Wikipedia](https://en.wikipedia.org/wiki/OpenClaw)
+- **Стоимость и память:** у OpenClaw расход растёт от фоновых проходов (heartbeat), у Hermes — от фонового разбора;
+  память Hermes — два маленьких файла, у OpenClaw — растущий каталог с ночной консолидацией.
+  [felipefontoura](https://felipefontoura.com/articles/hermes-agent-vs-openclaw/), [mem0](https://mem0.ai/library/integrations/openclaw-vs-hermes-agent-memory-comparison)
+
+Вывод для главной: сравнивать по подтверждению рискованных действий, изоляции исполнения, контролю расходов, лимитам,
+работе команды, безопасности скиллов и MCP, проверке изменений поведения, аудиту, памяти, A2A и месту данных. Лицензия
+(у всех MIT), установка, каналы и документация для ИИ — не показательны для выбора и остаются только на странице полного
+сравнения.
