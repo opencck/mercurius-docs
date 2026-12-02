@@ -200,3 +200,15 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Docus: строка «Редактировать или сообщить о проблеме» в разделителе внизу страницы документации не переносится
+   и на 320px даёт горизонтальную прокрутку — разрешаем перенос (spec: BRIEF §8, проверка 320px) */
+[data-slot='container']:has(> .flex.items-center) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+[data-slot='container'] > .flex.items-center {
+  flex-wrap: wrap;
+  justify-content: center;
+}

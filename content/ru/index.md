@@ -154,6 +154,9 @@ groups:
 
 ::m-compare
 ---
+more:
+  label: Подробное сравнение
+  to: /ru/compare/agents
 criterionLabel: Сравнение Меркурия, OpenClaw и Hermes Agent
 checkedLabel: Сверено
 sourcesLabel: Источники

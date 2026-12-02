@@ -154,6 +154,9 @@ Mercurius picks a cheap, main or strong model for each request from the lists yo
 
 ::m-compare
 ---
+more:
+  label: Read the full comparison
+  to: /en/compare/agents
 criterionLabel: Comparison of Mercurius, OpenClaw and Hermes Agent
 checkedLabel: Checked on
 sourcesLabel: Sources

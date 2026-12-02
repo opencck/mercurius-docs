@@ -154,6 +154,9 @@ Mercurius 会根据你设定的列表，为每个请求选择经济、主力或�
 
 ::m-compare
 ---
+more:
+  label: 查看完整对比
+  to: /zh-cn/compare/agents
 criterionLabel: Mercurius、OpenClaw 与 Hermes Agent 对比
 checkedLabel: 核对日期
 sourcesLabel: 来源

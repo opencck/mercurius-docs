@@ -6,7 +6,7 @@ description: Visual system of mercurius.opencck.org — the landing page and doc
 
 # Mercurius design system
 
-The source of design tokens for the site. `app/app.css` and `app.config.ts` implement these values; when a token
+The source of design tokens for the site. `app/app.css` and `app/app.config.ts` implement these values; when a token
 changes here, change it there in the same commit (spec: BRIEF §4.5). Brand references: `references/images/`.
 
 ## Overview
@@ -86,7 +86,7 @@ theme switch and follows the system preference when the visitor chose it.
 - **neutral (Night)** — the dark ground; light uses a cool paper white `#F6F9FC`, never warm cream. Elevated surfaces
   step up in blue in dark and down to pure white in light.
 - Full 50–950 scales `mercury` (around primary) and `gold` (around secondary) live in `app/app.css` as Nuxt UI
-  color scales (`ui.colors.primary: 'mercury'`, `secondary: 'gold'` in `app.config.ts`).
+  color scales (`ui.colors.primary: 'mercury'`, `secondary: 'gold'` in `app/app.config.ts`).
 - Every text pair passes WCAG AA in both themes; `on-surface-subtle` is for 14px+ metadata.
 
 ## Typography

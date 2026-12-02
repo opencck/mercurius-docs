@@ -6,6 +6,7 @@ defineProps<{
   criterionLabel: string
   checkedLabel: string
   sourcesLabel: string
+  more?: { label: string, to: string }
 }>()
 
 const { locale } = useDocusI18n()
@@ -88,6 +89,13 @@ const lang = computed(() => langOf(locale.value))
           >{{ source.label }}</a><template v-if="i < sources.length - 1">, </template>
         </template>.
       </p>
+      <NuxtLink
+        v-if="more"
+        :to="more.to"
+        class="m-btn m-btn--ghost m-compare__more"
+      >
+        {{ more.label }}
+      </NuxtLink>
     </div>
   </section>
 </template>
@@ -156,6 +164,10 @@ thead th.is-ours {
   font-size: 9.75pt;
   line-height: 1.6;
   color: var(--ui-text-muted);
+}
+
+.m-compare__more {
+  margin-top: 15pt;
 }
 
 .m-compare__note a {
