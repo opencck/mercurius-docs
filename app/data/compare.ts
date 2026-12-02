@@ -68,7 +68,7 @@ export const rows: { criterion: Text, values: [Text, Text, Text] }[] = [
   {
     criterion: { en: 'Hard limits per task', ru: 'Жёсткие лимиты на задачу', zh: '每个任务的硬性限额' },
     values: [
-      { en: '750 turns, 1M tokens, 8 h, daily and monthly money caps', ru: '750 ходов, 1 млн токенов, 8 ч, суточный и месячный денежные потолки', zh: '750 轮、100 万令牌、8 小时，每日和每月金额上限' },
+      { en: '750 turns, 1M tokens, 8 h; optional daily and monthly money caps', ru: '750 ходов, 1 млн токенов, 8 ч; необязательные суточный и месячный денежные потолки', zh: '750 轮、100 万令牌、8 小时；可选的每日和每月金额上限' },
       { en: '48 h per model attempt; turns not limited in docs', ru: '48 ч на попытку модели; ходы в документации не ограничены', zh: '每次模型尝试 48 小时；文档未限制轮次' },
       { en: '500 iterations; optional time budget; tokens counted only', ru: '500 итераций; необязательный бюджет времени; токены только считаются', zh: '500 次迭代；可选时间预算；令牌只统计' },
     ],
