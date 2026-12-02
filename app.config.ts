@@ -24,7 +24,7 @@ export default defineAppConfig({
     github: 'https://github.com/opencck/mercurius',
   },
   github: {
-    url: 'https://github.com/opencck/mecurius-docs',
+    url: 'https://github.com/opencck/mercurius-docs',
     branch: 'master',
     rootDir: '',
   },

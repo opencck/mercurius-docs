@@ -21,9 +21,8 @@
 ### 0.3 Открытые вопросы (по важности)
 1. NPM: `mercurius.opencck.org` сейчас отдаёт 303 на GitHub Меркурия — заменить на прокси-хост на
    `http://mercurius-docs:3000` (инструкция владельцу дана 2026-12-02).
-2. Имя репозитория `opencck/mecurius-docs` без «r» — переименовать?
-3. Структура главной §4.1 — согласовать на этапе дизайна.
-4. Живой просмотр сайтов конкурентов — нужно подключить расширение Claude in Chrome.
+2. Структура главной §4.1 — согласовать на этапе дизайна.
+3. Живой просмотр сайтов конкурентов — нужно подключить расширение Claude in Chrome.
 
 ## 1. Цель
 
@@ -228,7 +227,7 @@ Nuxt 4, Tailwind CSS 4, Docus 5 (Nuxt UI 4, Nuxt Content, `@nuxtjs/i18n`). Ме�
   документации для MCP — по индексу Nuxt Content (SQLite), собранному при сборке; `/llms.txt`, `/llms-full.txt` — тоже.
 - Контейнер `mercurius-docs`, порт 3000, сеть `web` (в ней же `npm-app-1`). NPM уже настроен; прокси-хост
   `mercurius.opencck.org → http://mercurius-docs:3000` + SSL Let's Encrypt заводит владелец по инструкции.
-- Выкладка: на сервере `git clone https://github.com/opencck/mecurius-docs.git /home/yaon/mercurius-docs` (репозиторий
+- Выкладка: на сервере `git clone https://github.com/opencck/mercurius-docs.git /home/yaon/mercurius-docs` (репозиторий
   публичный, ключи не нужны), затем `git pull && docker compose up -d --build` в этом каталоге. Образ собирается на
   сервере (`Dockerfile`: сборка на node:24, пререндер, запуск `node .output/server/index.mjs`, healthcheck по `/en`).
   Передача архива через ssh-mcp недоступна (нет `transferRoot`), поэтому выкладка — только из git.
@@ -238,7 +237,7 @@ Nuxt 4, Tailwind CSS 4, Docus 5 (Nuxt UI 4, Nuxt Content, `@nuxtjs/i18n`). Ме�
 ## 7. Аккаунты и ресурсы (без секретов)
 
 ### 7.1 Репозитории
-- Сайт: локально `~/Projects/mercurius-site`, удалённый — `github.com/opencck/mecurius-docs` (публичный, ветка
+- Сайт: локально `~/Projects/mercurius-site`, удалённый — `github.com/opencck/mercurius-docs` (публичный, ветка
   `master`); сайт и тексты документации живут в одном репозитории.
 - Меркурий: `github.com/opencck/mercurius`, ветка `master` — сабмодуль `references/mercurius`.
 
@@ -247,6 +246,8 @@ Nuxt 4, Tailwind CSS 4, Docus 5 (Nuxt UI 4, Nuxt Content, `@nuxtjs/i18n`). Ме�
 - Домен `mercurius.opencck.org`. Отдельного бота Telegram у проекта нет (решение владельца 2026-12-02).
 
 ## 8. Журнал (новое сверху)
+- 2026-12-02: репозиторий переименован в `opencck/mercurius-docs` (решение владельца); старый адрес GitHub
+  перенаправляет. Начат этап дизайна: 2–3 варианта первого экрана на согласование.
 - 2026-12-02: сайт выложен на сервер: `/home/yaon/mercurius-docs`, контейнер `mercurius-docs` (healthy), из сети `web`
   отвечают все языки, `/llms.txt`, `/mcp` с поиском. Сборка на сервере ~33 с. Домен ещё ведёт на GitHub — ждёт NPM.
   Push открыт. На Node 22 better-sqlite3 не собирается — образ на Node 24. Команды ssh-mcp обрываются через 60 с —
@@ -257,9 +258,9 @@ Nuxt 4, Tailwind CSS 4, Docus 5 (Nuxt UI 4, Nuxt Content, `@nuxtjs/i18n`). Ме�
 - 2026-12-02: решения владельца: в сравнении только OpenClaw и Hermes; референсы не меняем, работаем только с
   сайтом; MCP `nuxt-ui` включить.
 - 2026-12-02: исследование 7 конкурентов по текстам сайтов (§3.3, `research/competitors.md`); черновик главной §4.1.
-- 2026-12-02: push в `opencck/mecurius-docs` невозможен: у аккаунта `yaon1` только чтение. Коммиты копятся локально.
+- 2026-12-02: push в `opencck/mercurius-docs` невозможен: у аккаунта `yaon1` только чтение. Коммиты копятся локально.
 - 2026-12-02: ответы владельца: языки en (основной) + ru + zh-CN; домен `mercurius.opencck.org`; статика + Node ради
-  `/mcp`; NPM настроен, прокси-хост — по инструкции; репозиторий `opencck/mecurius-docs` публичный; бренд — картинки
+  `/mcp`; NPM настроен, прокси-хост — по инструкции; репозиторий `opencck/mercurius-docs` публичный; бренд — картинки
   в `references/images/` (§4.5); отдельный бот не нужен; исследовать всех конкурентов из §3.1.
 - 2026-12-02: решения по умолчанию: pnpm; ссылки `spec: BRIEF §N.M` и `ref:` как в Меркурии.
 - 2026-12-02: проект создан: git, сабмодуль Меркурия, хук graphify, BRIEF/CLAUDE/ROADMAP. `.mcp.json` убран из git
