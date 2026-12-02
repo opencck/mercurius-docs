@@ -29,11 +29,27 @@ tabs:
       - cmd: echo "COMPOSE_PROFILES=browser,media-docs" >> .env
         comment: plus BROWSER_TOKEN, MEDIA_DOCS_TOKEN
       - cmd: docker compose up -d --build
-facts:
-  - MIT license
-  - Speaks English, Russian and Chinese
-  - OpenRouter, OpenAI, Anthropic, Gemini and 30+ providers
-  - Docs for AI agents over MCP
+strip:
+  - icon: i-simple-icons-opensourceinitiative
+    label: MIT
+  - icon: i-lucide-languages
+    label: Multilingual
+  - title: "Model providers: OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Moonshot, Qwen, MiniMax, Ollama, Hugging Face, NVIDIA and 20 more"
+    providers:
+      - { icon: i-simple-icons-openrouter, name: OpenRouter }
+      - { icon: i-simple-icons-openai, name: OpenAI }
+      - { icon: i-simple-icons-anthropic, name: Anthropic }
+      - { icon: i-simple-icons-googlegemini, name: Google Gemini }
+      - { icon: i-simple-icons-deepseek, name: DeepSeek }
+      - { icon: i-simple-icons-moonshotai, name: Moonshot }
+      - { icon: i-simple-icons-qwen, name: Qwen }
+      - { icon: i-simple-icons-minimax, name: MiniMax }
+      - { icon: i-simple-icons-ollama, name: Ollama }
+      - { icon: i-simple-icons-huggingface, name: Hugging Face }
+      - { icon: i-simple-icons-nvidia, name: NVIDIA }
+    more: "+20"
+  - icon: i-simple-icons-modelcontextprotocol
+    label: MCP
 ---
 #title
 Your own agent. Your own server.
@@ -42,14 +58,70 @@ Your own agent. Your own server.
 Mercurius runs in Docker Compose on a machine you control and works through a Telegram bot: searches the web, writes code, manages servers over SSH, plans and tests. Anything irreversible waits for your approval.
 ::
 
+::m-features
+---
+more:
+  label: Read the introduction
+  to: /en/getting-started/introduction
+items:
+  - icon: i-lucide-repeat
+    title: Agent loop
+    text: Tools, limits on turns, tokens and time enforced in code; runs survive a restart; context is compacted when it grows.
+    examples: ["/stop", "/new", "/effort"]
+    to: /en/agent/agent-loop
+  - icon: i-lucide-brain
+    title: Memory
+    text: Layers of facts with sources, search by meaning, /memory and /forget, a nightly check of what it remembers.
+    examples: ["/memory", "/forget", "/dream"]
+    to: /en/memory/layers
+  - icon: i-lucide-server
+    title: Servers
+    text: A vault of secrets, a registry of servers, SSH with a command policy and a log, routes through VLESS.
+    examples: [ssh, "/servers", "/secret"]
+  - icon: i-lucide-globe
+    title: Internet
+    text: Search through SearXNG, Brave, Tavily or a model with web search; reads pages and documents; a browser in its own container.
+    examples: [web_search, web_read, browser]
+  - icon: i-lucide-puzzle
+    title: Skills and MCP
+    text: A skill catalog you approve, SKILL.md skills from GitHub, MCP servers over HTTP and stdio installed into a sandbox.
+    examples: [SKILL.md, ".mcp.json", "/mcp"]
+  - icon: i-lucide-calendar-clock
+    title: Scheduler and projects
+    text: Jobs on a schedule or a signed webhook, quiet hours; projects with a card, a folder, skills and jobs.
+    examples: ["/jobs", "/projects", webhook]
+  - icon: i-lucide-users
+    title: Participants
+    text: Strangers wait for your decision; each participant has their own tools, limits, projects and memory.
+    examples: ["/roles", "/permissions"]
+    to: /en/people/roles
+  - icon: i-lucide-git-fork
+    title: Delegation
+    text: Workers with a clean context and their own rights, a model per part, a verifier for costly parts, background work.
+    examples: [delegate_task, "/delegation"]
+  - icon: i-lucide-sparkles
+    title: Self-improvement
+    text: It reviews its traces and proposes changes; each passes an evaluation set and your card, and can be rolled back.
+    examples: ["/proposals", "/prompt"]
+    to: /en/agent/system-prompt
+---
+#title
+What it can do
+
+#description
+One agent for the work you would otherwise do by hand in a terminal and a browser.
+::
+
 ::m-dialog
 ---
+dateLabel: Today
+inputLabel: Message
 chatLabel: Example conversation with Mercurius in Telegram
 bot:
   name: Mercurius
-  status: working on a task
+  status: bot
 task: Update nginx on prod and check the site still answers.
-plan: "Plan: check the current version, upgrade the package, reload nginx, request the home page. The upgrade needs SSH on prod."
+plan: "Plan: check the current version, upgrade the package, reload nginx, request the home page. The upgrade needs SSH on `prod`."
 approval:
   title: Approval needed
   command: ssh prod — apt-get install --only-upgrade nginx
@@ -67,47 +139,6 @@ It asks before it acts
 
 #description
 You give Mercurius work in plain words. It plans, runs what is safe on its own and stops at a card when an action cannot be undone.
-::
-
-::m-features
----
-more:
-  label: Read the introduction
-  to: /en/getting-started/introduction
-items:
-  - icon: i-lucide-repeat
-    title: Agent loop
-    text: Tools, limits on turns, tokens and time enforced in code; runs survive a restart; context is compacted when it grows.
-  - icon: i-lucide-brain
-    title: Memory
-    text: Layers of facts with sources, search by meaning, /memory and /forget, a nightly check of what it remembers.
-  - icon: i-lucide-server
-    title: Servers
-    text: A vault of secrets, a registry of servers, SSH with a command policy and a log, routes through VLESS.
-  - icon: i-lucide-globe
-    title: Internet
-    text: Search through SearXNG, Brave, Tavily or a model with web search; reads pages and documents; a browser in its own container.
-  - icon: i-lucide-puzzle
-    title: Skills and MCP
-    text: A skill catalog you approve, SKILL.md skills from GitHub, MCP servers over HTTP and stdio installed into a sandbox.
-  - icon: i-lucide-calendar-clock
-    title: Scheduler and projects
-    text: Jobs on a schedule or a signed webhook, quiet hours; projects with a card, a folder, skills and jobs.
-  - icon: i-lucide-users
-    title: Participants
-    text: Strangers wait for your decision; each participant has their own tools, limits, projects and memory.
-  - icon: i-lucide-git-fork
-    title: Delegation
-    text: Workers with a clean context and their own rights, a model per part, a verifier for costly parts, background work.
-  - icon: i-lucide-sparkles
-    title: Self-improvement
-    text: It reviews its traces and proposes changes; each passes an evaluation set and your card, and can be rolled back.
----
-#title
-What it can do
-
-#description
-One agent for the work you would otherwise do by hand in a terminal and a browser.
 ::
 
 ::m-route
@@ -190,56 +221,90 @@ This documentation is an MCP server: list pages, read a page or search all three
 
 ::m-modules
 ---
-groups:
-  - title: Modules and bundled MCP
-    repos:
-      - name: mercurius-browser
-        text: Chromium — pages, clicks, scripts, screenshots
-        to: https://github.com/opencck/mercurius-browser
-      - name: mercurius-media-docs
-        text: text of office documents and PDF; new docx, xlsx, pptx
-        to: https://github.com/opencck/mercurius-media-docs
-      - name: mercurius-media-video
-        text: frames and sound of video for models that do not watch video
-        to: https://github.com/opencck/mercurius-media-video
-      - name: mercurius-whisper
-        text: speech recognition on your own machine
-        to: https://github.com/opencck/mercurius-whisper
-      - name: mercurius-claude-code
-        text: Claude on the owner’s subscription through Claude Code
-        to: https://github.com/opencck/mercurius-claude-code
-      - name: mercurius-telegram-bot-api
-        text: files up to 2000 MB in Telegram
-        to: https://github.com/opencck/mercurius-telegram-bot-api
-      - name: mercurius-mcp-ssh, mercurius-mail-mcp
-        text: SSH and mail (IMAP and SMTP) as bundled MCP servers
-        to: https://github.com/opencck/mercurius-mcp-ssh
-  - title: Packages
-    repos:
-      - name: mercurius-llm
-        text: one interface to language models — tools, streaming, tokens and cost
-        to: https://github.com/opencck/mercurius-llm
-      - name: mercurius-memory
-        text: facts with versions and origin, recall by keys and vectors
-        to: https://github.com/opencck/mercurius-memory
-      - name: mercurius-messenger
-        text: a channel interface and a Telegram Bot API adapter
-        to: https://github.com/opencck/mercurius-messenger
-      - name: mercurius-search
-        text: web search behind one interface with order and cache
-        to: https://github.com/opencck/mercurius-search
-      - name: mercurius-peer
-        text: agents talk over A2A with P-256 keys and signatures
-        to: https://github.com/opencck/mercurius-peer
-      - name: mercurius-mcp-client
-        text: an MCP client over Streamable HTTP
-        to: https://github.com/opencck/mercurius-mcp-client
+builtIn:
+  title: "Built in"
+  note: "Works right after installation"
+  items:
+    - icon: i-lucide-box
+      title: "Core"
+      text: "The app, PostgreSQL with pgvector and a sandbox for commands"
+    - icon: i-lucide-send
+      title: "Telegram and WebSocket API"
+      text: "Groups, forum topics, channels, files and buttons"
+    - icon: i-lucide-brain
+      title: "Memory and nightly sleep"
+      text: "Fact layers, search by meaning, consolidation"
+    - icon: i-lucide-calendar-clock
+      title: "Scheduler and projects"
+      text: "Jobs by schedule or signed webhook, quiet hours"
+    - icon: i-lucide-globe
+      title: "Web search and reading"
+      text: "SearXNG, Brave, Tavily or a model with web search"
+    - icon: i-lucide-puzzle
+      title: "Skills and MCP"
+      text: "Skill catalog; skill-creator and memory-file built in"
+    - icon: i-lucide-terminal
+      title: "SSH and mail"
+      text: "Bundled MCP servers, installed into the sandbox at start"
+    - icon: i-lucide-network
+      title: "Agent network"
+      text: "A2A with other Mercurius instances and agents"
+optional:
+  title: "Modules"
+  note: "Off by default, each in its own container"
+  how: "To switch one on: its submodule, its profile in COMPOSE_PROFILES and its token in .env. The agent gets the tool only while the module answers."
+  offLabel: "Off by default"
+  items:
+    - name: mercurius-browser
+      text: "Chromium: pages, clicks, scripts, screenshots"
+      profile: "COMPOSE_PROFILES=browser"
+      to: https://github.com/opencck/mercurius-browser
+    - name: mercurius-media-docs
+      text: "Text of office documents and PDF; new docx, xlsx, pptx"
+      profile: "COMPOSE_PROFILES=media-docs"
+      to: https://github.com/opencck/mercurius-media-docs
+    - name: mercurius-media-video
+      text: "Frames and sound of video for models that do not watch video"
+      profile: "COMPOSE_PROFILES=media-video"
+      to: https://github.com/opencck/mercurius-media-video
+    - name: mercurius-whisper
+      text: "Speech recognition on your own machine"
+      profile: "COMPOSE_PROFILES=whisper"
+      to: https://github.com/opencck/mercurius-whisper
+    - name: mercurius-claude-code
+      text: "Claude on the owner’s subscription through Claude Code"
+      profile: "COMPOSE_PROFILES=claude-code"
+      to: https://github.com/opencck/mercurius-claude-code
+    - name: mercurius-antigravity
+      text: "Google models on the owner’s Antigravity subscription"
+      profile: "COMPOSE_PROFILES=antigravity"
+      to: https://github.com/opencck/mercurius-antigravity
+    - name: mercurius-llama
+      text: "Local models with llama.cpp"
+      profile: "COMPOSE_PROFILES=llama"
+      to: https://github.com/opencck/mercurius-llama
+    - name: mercurius-telegram-bot-api
+      text: "Your own Bot API server: files up to 2000 MB"
+      profile: "COMPOSE_PROFILES=telegram-api"
+      to: https://github.com/opencck/mercurius-telegram-bot-api
+packages:
+  title: "Packages the core is built from"
+  items:
+    - { name: mercurius-llm, to: https://github.com/opencck/mercurius-llm }
+    - { name: mercurius-connectors, to: https://github.com/opencck/mercurius-connectors }
+    - { name: mercurius-messenger, to: https://github.com/opencck/mercurius-messenger }
+    - { name: mercurius-search, to: https://github.com/opencck/mercurius-search }
+    - { name: mercurius-i18n, to: https://github.com/opencck/mercurius-i18n }
+    - { name: mercurius-mcp-client, to: https://github.com/opencck/mercurius-mcp-client }
+    - { name: mercurius-memory, to: https://github.com/opencck/mercurius-memory }
+    - { name: mercurius-todo, to: https://github.com/opencck/mercurius-todo }
+    - { name: mercurius-peer, to: https://github.com/opencck/mercurius-peer }
 ---
 #title
-Open all the way down
+Built in, or one switch away
 
 #description
-Heavy and optional parts live in their own repositories and switch on with a compose profile. Components useful outside Mercurius are packages you can use on their own.
+The core is the app, its database and a sandbox. Heavy parts live in their own repositories and containers, and you switch them on when you need them.
 ::
 
 ::m-cta

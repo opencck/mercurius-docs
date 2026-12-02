@@ -29,11 +29,27 @@ tabs:
       - cmd: echo "COMPOSE_PROFILES=browser,media-docs" >> .env
         comment: 以及 BROWSER_TOKEN、MEDIA_DOCS_TOKEN
       - cmd: docker compose up -d --build
-facts:
-  - MIT 许可证
-  - 支持中文、英文和俄文
-  - OpenRouter、OpenAI、Anthropic、Gemini 等 30 多家提供商
-  - 通过 MCP 为 AI 智能体提供文档
+strip:
+  - icon: i-simple-icons-opensourceinitiative
+    label: MIT
+  - icon: i-lucide-languages
+    label: 多语言
+  - title: "模型提供商：OpenRouter、OpenAI、Anthropic、Google Gemini、DeepSeek、Moonshot、Qwen、MiniMax、Ollama、Hugging Face、NVIDIA 等 20 多家"
+    providers:
+      - { icon: i-simple-icons-openrouter, name: OpenRouter }
+      - { icon: i-simple-icons-openai, name: OpenAI }
+      - { icon: i-simple-icons-anthropic, name: Anthropic }
+      - { icon: i-simple-icons-googlegemini, name: Google Gemini }
+      - { icon: i-simple-icons-deepseek, name: DeepSeek }
+      - { icon: i-simple-icons-moonshotai, name: Moonshot }
+      - { icon: i-simple-icons-qwen, name: Qwen }
+      - { icon: i-simple-icons-minimax, name: MiniMax }
+      - { icon: i-simple-icons-ollama, name: Ollama }
+      - { icon: i-simple-icons-huggingface, name: Hugging Face }
+      - { icon: i-simple-icons-nvidia, name: NVIDIA }
+    more: "+20"
+  - icon: i-simple-icons-modelcontextprotocol
+    label: MCP
 ---
 #title
 你自己的智能体，运行在你自己的服务器上。
@@ -42,14 +58,70 @@ facts:
 Mercurius 在你掌控的机器上以 Docker Compose 运行，通过 Telegram 机器人为你工作：搜索网络、编写代码、通过 SSH 管理服务器、规划和测试。所有不可逆的操作都要等你确认。
 ::
 
+::m-features
+---
+more:
+  label: 阅读简介
+  to: /zh-cn/getting-started/introduction
+items:
+  - icon: i-lucide-repeat
+    title: 智能体循环
+    text: 工具调用；轮次、令牌和时间的限额由代码强制执行；运行可在重启后继续；上下文过长时自动压缩。
+    examples: ["/stop", "/new", "/effort"]
+    to: /zh-cn/agent/agent-loop
+  - icon: i-lucide-brain
+    title: 记忆
+    text: 带来源的分层事实、语义搜索、/memory 和 /forget，以及对记忆内容的夜间检查。
+    examples: ["/memory", "/forget", "/dream"]
+    to: /zh-cn/memory/layers
+  - icon: i-lucide-server
+    title: 服务器
+    text: 密钥保险库、服务器登记、带命令策略和日志的 SSH、经 VLESS 的路由。
+    examples: [ssh, "/servers", "/secret"]
+  - icon: i-lucide-globe
+    title: 互联网
+    text: 通过 SearXNG、Brave、Tavily 或具备联网搜索的模型进行搜索；阅读网页和文档；独立容器中的浏览器。
+    examples: [web_search, web_read, browser]
+  - icon: i-lucide-puzzle
+    title: 技能与 MCP
+    text: 经你批准的技能目录、来自 GitHub 的 SKILL.md 技能、在沙箱中通过 HTTP 和 stdio 运行的 MCP 服务器。
+    examples: [SKILL.md, ".mcp.json", "/mcp"]
+  - icon: i-lucide-calendar-clock
+    title: 调度与项目
+    text: 按计划或经签名的 webhook 执行任务，支持免打扰时段；项目带有卡片、文件夹、技能和任务。
+    examples: ["/jobs", "/projects", webhook]
+  - icon: i-lucide-users
+    title: 参与者
+    text: 陌生人需等你决定；每个参与者都有自己的工具、限额、项目和记忆。
+    examples: ["/roles", "/permissions"]
+    to: /zh-cn/people/roles
+  - icon: i-lucide-git-fork
+    title: 任务委派
+    text: 拥有干净上下文和独立权限的工作者，按部分选择模型，为高成本部分配备校验者，支持后台运行。
+    examples: [delegate_task, "/delegation"]
+  - icon: i-lucide-sparkles
+    title: 自我改进
+    text: 分析自己的运行轨迹并提出修改；每项修改都要通过评测任务集和你的确认，并可回滚。
+    examples: ["/proposals", "/prompt"]
+    to: /zh-cn/agent/system-prompt
+---
+#title
+它能做什么
+
+#description
+一个智能体，替你完成原本要在终端和浏览器里手动做的工作。
+::
+
 ::m-dialog
 ---
+dateLabel: 今天
+inputLabel: 消息
 chatLabel: 在 Telegram 中与 Mercurius 对话的示例
 bot:
   name: Mercurius
-  status: 正在执行任务
+  status: 机器人
 task: 更新 prod 上的 nginx，并检查网站是否仍能访问。
-plan: 计划：检查当前版本，升级软件包，重新加载 nginx，请求首页。升级需要通过 SSH 连接 prod。
+plan: 计划：检查当前版本，升级软件包，重新加载 nginx，请求首页。升级需要通过 SSH 连接 `prod`。
 approval:
   title: 需要确认
   command: ssh prod — apt-get install --only-upgrade nginx
@@ -67,47 +139,6 @@ points:
 
 #description
 你用平常的话给 Mercurius 布置任务。它制定计划，自己完成安全的部分，遇到无法撤销的操作就停下来发确认卡片。
-::
-
-::m-features
----
-more:
-  label: 阅读简介
-  to: /zh-cn/getting-started/introduction
-items:
-  - icon: i-lucide-repeat
-    title: 智能体循环
-    text: 工具调用；轮次、令牌和时间的限额由代码强制执行；运行可在重启后继续；上下文过长时自动压缩。
-  - icon: i-lucide-brain
-    title: 记忆
-    text: 带来源的分层事实、语义搜索、/memory 和 /forget，以及对记忆内容的夜间检查。
-  - icon: i-lucide-server
-    title: 服务器
-    text: 密钥保险库、服务器登记、带命令策略和日志的 SSH、经 VLESS 的路由。
-  - icon: i-lucide-globe
-    title: 互联网
-    text: 通过 SearXNG、Brave、Tavily 或具备联网搜索的模型进行搜索；阅读网页和文档；独立容器中的浏览器。
-  - icon: i-lucide-puzzle
-    title: 技能与 MCP
-    text: 经你批准的技能目录、来自 GitHub 的 SKILL.md 技能、在沙箱中通过 HTTP 和 stdio 运行的 MCP 服务器。
-  - icon: i-lucide-calendar-clock
-    title: 调度与项目
-    text: 按计划或经签名的 webhook 执行任务，支持免打扰时段；项目带有卡片、文件夹、技能和任务。
-  - icon: i-lucide-users
-    title: 参与者
-    text: 陌生人需等你决定；每个参与者都有自己的工具、限额、项目和记忆。
-  - icon: i-lucide-git-fork
-    title: 任务委派
-    text: 拥有干净上下文和独立权限的工作者，按部分选择模型，为高成本部分配备校验者，支持后台运行。
-  - icon: i-lucide-sparkles
-    title: 自我改进
-    text: 分析自己的运行轨迹并提出修改；每项修改都要通过评测任务集和你的确认，并可回滚。
----
-#title
-它能做什么
-
-#description
-一个智能体，替你完成原本要在终端和浏览器里手动做的工作。
 ::
 
 ::m-route
@@ -190,56 +221,90 @@ links:
 
 ::m-modules
 ---
-groups:
-  - title: 模块与内置 MCP
-    repos:
-      - name: mercurius-browser
-        text: Chromium：网页、点击、脚本、截图
-        to: https://github.com/opencck/mercurius-browser
-      - name: mercurius-media-docs
-        text: 办公文档和 PDF 的文本；生成新的 docx、xlsx、pptx
-        to: https://github.com/opencck/mercurius-media-docs
-      - name: mercurius-media-video
-        text: 为不能看视频的模型提取视频画面和声音
-        to: https://github.com/opencck/mercurius-media-video
-      - name: mercurius-whisper
-        text: 在你自己的机器上进行语音识别
-        to: https://github.com/opencck/mercurius-whisper
-      - name: mercurius-claude-code
-        text: 通过 Claude Code 使用所有者订阅的 Claude
-        to: https://github.com/opencck/mercurius-claude-code
-      - name: mercurius-telegram-bot-api
-        text: 在 Telegram 中收发最大 2000 MB 的文件
-        to: https://github.com/opencck/mercurius-telegram-bot-api
-      - name: mercurius-mcp-ssh, mercurius-mail-mcp
-        text: SSH 和邮件（IMAP 与 SMTP），作为内置 MCP 服务器
-        to: https://github.com/opencck/mercurius-mcp-ssh
-  - title: 软件包
-    repos:
-      - name: mercurius-llm
-        text: 统一的大语言模型接口：工具、流式输出、令牌和成本
-        to: https://github.com/opencck/mercurius-llm
-      - name: mercurius-memory
-        text: 带版本和来源的事实，按键和向量回忆
-        to: https://github.com/opencck/mercurius-memory
-      - name: mercurius-messenger
-        text: 通信渠道接口和 Telegram Bot API 适配器
-        to: https://github.com/opencck/mercurius-messenger
-      - name: mercurius-search
-        text: 统一接口下的网络搜索，带顺序和缓存
-        to: https://github.com/opencck/mercurius-search
-      - name: mercurius-peer
-        text: 智能体之间通过 A2A 通信，使用 P-256 密钥和签名
-        to: https://github.com/opencck/mercurius-peer
-      - name: mercurius-mcp-client
-        text: 基于 Streamable HTTP 的 MCP 客户端
-        to: https://github.com/opencck/mercurius-mcp-client
+builtIn:
+  title: "内置"
+  note: "安装后即可使用"
+  items:
+    - icon: i-lucide-box
+      title: "核心"
+      text: "应用、带 pgvector 的 PostgreSQL 和执行命令的沙箱"
+    - icon: i-lucide-send
+      title: "Telegram 和 WebSocket API"
+      text: "群组、论坛话题、频道、文件和按钮"
+    - icon: i-lucide-brain
+      title: "记忆与夜间睡眠"
+      text: "事实分层、语义搜索、记忆整理"
+    - icon: i-lucide-calendar-clock
+      title: "调度与项目"
+      text: "按计划或签名 webhook 执行任务，免打扰时段"
+    - icon: i-lucide-globe
+      title: "网络搜索与阅读"
+      text: "SearXNG、Brave、Tavily 或具备联网搜索的模型"
+    - icon: i-lucide-puzzle
+      title: "技能与 MCP"
+      text: "技能目录；内置 skill-creator 和 memory-file"
+    - icon: i-lucide-terminal
+      title: "SSH 与邮件"
+      text: "随附的 MCP 服务器，启动时安装到沙箱"
+    - icon: i-lucide-network
+      title: "智能体网络"
+      text: "与其他 Mercurius 实例和智能体通过 A2A 通信"
+optional:
+  title: "模块"
+  note: "默认关闭，各自运行在独立容器中"
+  how: "开启方法：拉取该模块的子模块，在 COMPOSE_PROFILES 中加入其配置文件，并在 .env 中设置令牌。只有模块正常响应时，智能体才会获得对应工具。"
+  offLabel: "默认关闭"
+  items:
+    - name: mercurius-browser
+      text: "Chromium：网页、点击、脚本、截图"
+      profile: "COMPOSE_PROFILES=browser"
+      to: https://github.com/opencck/mercurius-browser
+    - name: mercurius-media-docs
+      text: "办公文档和 PDF 的文本；生成新的 docx、xlsx、pptx"
+      profile: "COMPOSE_PROFILES=media-docs"
+      to: https://github.com/opencck/mercurius-media-docs
+    - name: mercurius-media-video
+      text: "为不能看视频的模型提取视频画面和声音"
+      profile: "COMPOSE_PROFILES=media-video"
+      to: https://github.com/opencck/mercurius-media-video
+    - name: mercurius-whisper
+      text: "在你自己的机器上进行语音识别"
+      profile: "COMPOSE_PROFILES=whisper"
+      to: https://github.com/opencck/mercurius-whisper
+    - name: mercurius-claude-code
+      text: "通过 Claude Code 使用所有者订阅的 Claude"
+      profile: "COMPOSE_PROFILES=claude-code"
+      to: https://github.com/opencck/mercurius-claude-code
+    - name: mercurius-antigravity
+      text: "通过所有者的 Antigravity 订阅使用 Google 模型"
+      profile: "COMPOSE_PROFILES=antigravity"
+      to: https://github.com/opencck/mercurius-antigravity
+    - name: mercurius-llama
+      text: "基于 llama.cpp 的本地模型"
+      profile: "COMPOSE_PROFILES=llama"
+      to: https://github.com/opencck/mercurius-llama
+    - name: mercurius-telegram-bot-api
+      text: "自建 Bot API 服务器：文件最大 2000 MB"
+      profile: "COMPOSE_PROFILES=telegram-api"
+      to: https://github.com/opencck/mercurius-telegram-bot-api
+packages:
+  title: "构成核心的软件包"
+  items:
+    - { name: mercurius-llm, to: https://github.com/opencck/mercurius-llm }
+    - { name: mercurius-connectors, to: https://github.com/opencck/mercurius-connectors }
+    - { name: mercurius-messenger, to: https://github.com/opencck/mercurius-messenger }
+    - { name: mercurius-search, to: https://github.com/opencck/mercurius-search }
+    - { name: mercurius-i18n, to: https://github.com/opencck/mercurius-i18n }
+    - { name: mercurius-mcp-client, to: https://github.com/opencck/mercurius-mcp-client }
+    - { name: mercurius-memory, to: https://github.com/opencck/mercurius-memory }
+    - { name: mercurius-todo, to: https://github.com/opencck/mercurius-todo }
+    - { name: mercurius-peer, to: https://github.com/opencck/mercurius-peer }
 ---
 #title
-从里到外完全开源
+内置，或一键开启
 
 #description
-重量级和可选的部分各有独立仓库，通过 compose 配置文件开启。在 Mercurius 之外也有用的组件是可以单独使用的软件包。
+核心是应用、数据库和沙箱。重量级部分有各自的仓库和容器，需要时再开启。
 ::
 
 ::m-cta

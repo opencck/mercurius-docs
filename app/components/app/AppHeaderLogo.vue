@@ -39,18 +39,15 @@ const appConfig = useAppConfig()
 </style>
 
 <style scoped>
-/* 320–389px: справа в шапке пять кнопок — знак и название ужимаются, чтобы не было горизонтальной прокрутки */
+/* 320–389px: справа в шапке язык, поиск, тема, GitHub и меню — остаётся только знак, название скрыто визуально */
 @media (max-width: 389px) {
-  .m-logo {
-    gap: 4.5pt;
-  }
-  .m-logo__mark {
-    width: 16.5pt;
-    height: 16.5pt;
-  }
   .m-logo__name {
-    font-size: 9.75pt;
-    letter-spacing: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 </style>
