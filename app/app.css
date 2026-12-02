@@ -26,8 +26,30 @@
   --color-gold-950: #391c0e;
 }
 
-/* Тёмная тема — фон глубокий тёмно-синий, как на баннере */
+/* spec: DESIGN.md Colors — светлая тема: бумажный холодный белый, бирюза темнее (mercury-700) ради контраста 5.5:1 */
+:root {
+  --ui-primary: var(--ui-color-primary-700);
+  --ui-secondary: var(--ui-color-secondary-700);
+  --ui-bg: #f6f9fc;
+  --ui-bg-muted: #eef3f8;
+  --ui-bg-elevated: #ffffff;
+  --ui-bg-accented: #e3ecf4;
+  --ui-text: #33445a;
+  --ui-text-highlighted: #0b1422;
+  --ui-text-muted: #55667b;
+  --ui-border: #d6e0ea;
+  --ui-border-accented: #b8c6d6;
+}
+
+/* spec: DESIGN.md Colors — тёмная тема (по умолчанию): фон глубокий тёмно-синий, как на баннере */
 .dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-secondary: var(--ui-color-secondary-400);
+  --ui-text: #c3cfdb;
+  --ui-text-highlighted: #e8f1f7;
+  --ui-text-muted: #8796a8;
+  --ui-border: #22324a;
+  --ui-border-accented: #3a4a60;
   --ui-bg: #070d18;
   --ui-bg-muted: #0b1422;
   --ui-bg-elevated: #0f1a2b;

@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Mercurius
-description: Visual system of mercurius.opencck.org — the landing page and documentation of Mercurius, an open-source self-hosted autonomous agent. Dark night-blue ground, cyan glow for action, gold reserved for the owner's decisions, titanium for quiet text.
+description: Visual system of mercurius.opencck.org — the landing page and documentation of Mercurius, an open-source self-hosted autonomous agent. Dark-first with a light theme; night-blue ground, cyan glow for action, gold reserved for the owner's decisions, titanium for quiet text.
 ---
 
 # Mercurius design system
@@ -17,7 +17,8 @@ tone is calm, precise and trustworthy — a tool that asks before it acts, not a
 
 Three materials carry the identity, all taken from the owner's brand images:
 
-- **Night** — the deep blue-black ground of the banner. The site is dark-first.
+- **Night** — the deep blue-black ground of the banner. The site is dark-first, with a light theme on the
+  switch (Colors).
 - **Glow** — the cyan light running through the sandal's circuits. It marks what the visitor can do: links,
   primary buttons, the agent's own activity.
 - **Gold** — the wings. It is reserved for the owner's power: approval cards, "Allow" buttons, the approval gate in
@@ -33,31 +34,60 @@ colors:
   secondary: "#D9A935"
   tertiary: "#A9B4C2"
   neutral: "#070D18"
-  surface: "#070D18"
-  surface-muted: "#0B1422"
-  surface-elevated: "#0F1A2B"
-  surface-accented: "#15233A"
-  on-surface: "#E8F1F7"
-  on-surface-muted: "#C3CFDB"
-  on-surface-subtle: "#8796A8"
-  outline: "#3A4A60"
-  outline-subtle: "#22324A"
-  on-primary: "#04121C"
-  on-secondary: "#1D1405"
-  primary-soft: "#A5F0FC"
-  secondary-soft: "#EEDC9A"
-  bubble-outgoing: "#12607A"
-  approval-surface: "#1F1D17"
+  dark:
+    surface: "#070D18"
+    surface-muted: "#0B1422"
+    surface-elevated: "#0F1A2B"
+    surface-accented: "#15233A"
+    on-surface: "#E8F1F7"
+    on-surface-muted: "#C3CFDB"
+    on-surface-subtle: "#8796A8"
+    outline: "#3A4A60"
+    outline-subtle: "#22324A"
+    accent: "#2FD0EF"
+    accent-hover: "#A5F0FC"
+    on-accent: "#04121C"
+    approve: "#D9A935"
+    on-approve: "#1D1405"
+    approve-text: "#EEDC9A"
+    approval-surface: "#1F1D17"
+    bubble-outgoing: "#12607A"
+  light:
+    surface: "#F6F9FC"
+    surface-muted: "#EEF3F8"
+    surface-elevated: "#FFFFFF"
+    surface-accented: "#E3ECF4"
+    on-surface: "#0B1422"
+    on-surface-muted: "#33445A"
+    on-surface-subtle: "#55667B"
+    outline: "#B8C6D6"
+    outline-subtle: "#D6E0EA"
+    accent: "#127190"
+    accent-hover: "#185C75"
+    on-accent: "#FFFFFF"
+    approve: "#D9A935"
+    on-approve: "#1D1405"
+    approve-text: "#8A531D"
+    approval-surface: "#FBF8EB"
+    bubble-outgoing: "#CFF8FE"
 ```
 
-- **primary (Glow, mercury-400)** — links, primary buttons, focus rings, the agent's status. Text on it is
-  `on-primary`, never white.
-- **secondary (Gold, gold-400)** — owner decisions only: approval cards, Allow buttons, the approval gate.
-- **tertiary (Titanium)** — secondary text, metadata, quiet navigation.
-- **neutral / surface (Night)** — the page ground. Elevated surfaces step up in blue, not in grey.
+Two themes from one palette. **Dark is the default** (the brand images are night scenes); **light** is offered by the
+theme switch and follows the system preference when the visitor chose it.
+
+- **primary (Glow, mercury-400 `#2FD0EF`)** — the brand cyan. In dark it is used as is (`dark.accent`). On a light
+  ground it is too pale for text (2.5:1), so light uses mercury-700 `#127190` (`light.accent`, 5.5:1 on white) for
+  links and buttons, with white text on it.
+- **secondary (Gold, gold-400)** — owner decisions only: approval cards, Allow buttons, the approval gate. The gold
+  button is the same in both themes (dark text on gold, 8.4:1); gold text uses `approve-text` — gold-200 in dark,
+  gold-700 in light.
+- **tertiary (Titanium)** — secondary text and quiet navigation in dark; in light its role goes to
+  `light.on-surface-subtle`.
+- **neutral (Night)** — the dark ground; light uses a cool paper white `#F6F9FC`, never warm cream. Elevated surfaces
+  step up in blue in dark and down to pure white in light.
 - Full 50–950 scales `mercury` (around primary) and `gold` (around secondary) live in `app/app.css` as Nuxt UI
-  color scales (`ui.colors.primary: 'mercury'`, `secondary: 'gold'` in `app.config.ts`); 400 is the token here.
-- Body text `on-surface-muted` on `surface` passes WCAG AA; `on-surface-subtle` is only for 14px+ metadata.
+  color scales (`ui.colors.primary: 'mercury'`, `secondary: 'gold'` in `app.config.ts`).
+- Every text pair passes WCAG AA in both themes; `on-surface-subtle` is for 14px+ metadata.
 
 ## Typography
 
@@ -157,9 +187,10 @@ spacing:
 
 ## Elevation & Depth
 
-Depth comes from light, not shadow. Surfaces step up through the blue scale (`surface` → `surface-muted` →
-`surface-elevated` → `surface-accented`) and are outlined with `outline-subtle`. The only glow is a soft cyan radial
-light behind the product area, echoing the sandal's circuits. No drop shadows on cards.
+Depth comes from light, not shadow. In dark, surfaces step up through the blue scale (`surface` → `surface-muted` →
+`surface-elevated` → `surface-accented`); in light, cards are pure white on paper `surface`. Both are outlined with
+`outline-subtle`. The only glow is a soft cyan radial
+light behind the product area, echoing the sandal's circuits (dark theme only; light keeps flat surfaces). No drop shadows on cards.
 
 ## Shapes
 
@@ -217,49 +248,96 @@ motion:
 ```yaml
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.dark.accent}"
+    textColor: "{colors.dark.on-accent}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.md}"
     padding: 24px
     height: 48px
   button-primary-hover:
-    backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.dark.accent-hover}"
+    textColor: "{colors.dark.on-accent}"
+  button-primary-light:
+    backgroundColor: "{colors.light.accent}"
+    textColor: "{colors.light.on-accent}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    padding: 24px
+    height: 48px
+  button-primary-light-hover:
+    backgroundColor: "{colors.light.accent-hover}"
+    textColor: "{colors.light.on-accent}"
   button-secondary:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    padding: 22px
+    height: 48px
+  button-secondary-light:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.md}"
     padding: 22px
     height: 48px
   button-approve:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.on-secondary}"
+    backgroundColor: "{colors.dark.approve}"
+    textColor: "{colors.dark.on-approve}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.sm}"
+    padding: 16px
+    height: 40px
+  button-approve-light:
+    backgroundColor: "{colors.light.approve}"
+    textColor: "{colors.light.on-approve}"
     typography: "{typography.label-md}"
     rounded: "{rounded.sm}"
     padding: 16px
     height: 40px
   approval-card:
-    backgroundColor: "{colors.approval-surface}"
-    textColor: "{colors.secondary-soft}"
+    backgroundColor: "{colors.dark.approval-surface}"
+    textColor: "{colors.dark.approve-text}"
+    rounded: "{rounded.lg}"
+    padding: 14px
+  approval-card-light:
+    backgroundColor: "{colors.light.approval-surface}"
+    textColor: "{colors.light.approve-text}"
     rounded: "{rounded.lg}"
     padding: 14px
   chat-bubble-incoming:
-    backgroundColor: "{colors.surface-accented}"
-    textColor: "{colors.on-surface}"
+    backgroundColor: "{colors.dark.surface-accented}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 12px
+  chat-bubble-incoming-light:
+    backgroundColor: "{colors.light.surface-accented}"
+    textColor: "{colors.light.on-surface}"
     typography: "{typography.body-md}"
     rounded: "{rounded.lg}"
     padding: 12px
   chat-bubble-outgoing:
-    backgroundColor: "{colors.bubble-outgoing}"
-    textColor: "{colors.on-surface}"
+    backgroundColor: "{colors.dark.bubble-outgoing}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 12px
+  chat-bubble-outgoing-light:
+    backgroundColor: "{colors.light.bubble-outgoing}"
+    textColor: "{colors.light.on-surface}"
     typography: "{typography.body-md}"
     rounded: "{rounded.lg}"
     padding: 12px
   code-panel:
-    backgroundColor: "{colors.surface-muted}"
-    textColor: "{colors.on-surface-muted}"
+    backgroundColor: "{colors.dark.surface-muted}"
+    textColor: "{colors.dark.on-surface-muted}"
+    typography: "{typography.code-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  code-panel-light:
+    backgroundColor: "{colors.light.surface-muted}"
+    textColor: "{colors.light.on-surface-muted}"
     typography: "{typography.code-md}"
     rounded: "{rounded.lg}"
     padding: 16px
@@ -267,16 +345,39 @@ components:
     backgroundColor: "{colors.neutral}"
     textColor: "{colors.tertiary}"
     typography: "{typography.label-md}"
+  nav-link-light:
+    backgroundColor: "{colors.light.surface-elevated}"
+    textColor: "{colors.light.on-surface-subtle}"
+    typography: "{typography.label-md}"
   divider:
-    backgroundColor: "{colors.outline-subtle}"
-    textColor: "{colors.on-surface}"
+    backgroundColor: "{colors.dark.outline-subtle}"
+    textColor: "{colors.dark.on-surface}"
     height: 1px
+  divider-light:
+    backgroundColor: "{colors.light.outline-subtle}"
+    textColor: "{colors.light.on-surface}"
+    height: 1px
+  outline-control:
+    backgroundColor: "{colors.dark.outline}"
+    textColor: "{colors.dark.on-surface}"
+  outline-control-light:
+    backgroundColor: "{colors.light.outline}"
+    textColor: "{colors.light.on-surface}"
   metadata:
-    backgroundColor: "{colors.surface-elevated}"
-    textColor: "{colors.on-surface-subtle}"
+    backgroundColor: "{colors.dark.surface-elevated}"
+    textColor: "{colors.dark.on-surface-subtle}"
     typography: "{typography.body-sm}"
+  metadata-light:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface-subtle}"
+    typography: "{typography.body-sm}"
+  agent-status:
+    backgroundColor: "{colors.dark.surface-elevated}"
+    textColor: "{colors.primary}"
+    typography: "{typography.label-sm}"
 ```
 
+- **Theme variants** — each component has a dark entry (no suffix) and a `-light` entry; the dark one is the default.
 - **Buttons** — primary (Glow) for the one main action per screen; secondary is outlined with `outline`; approve
   (Gold) exists only inside approval cards.
 - **Approval card** — gold 1px border on `approval-surface`, title "Approval needed", the exact command in a

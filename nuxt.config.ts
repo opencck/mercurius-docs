@@ -14,6 +14,12 @@ export default defineNuxtConfig({
     ],
   },
 
+  // spec: DESIGN.md Colors — тёмная тема по умолчанию, светлая через переключатель
+  colorMode: {
+    preference: 'dark',
+    fallback: 'dark',
+  },
+
   site: {
     url: 'https://mercurius.opencck.org',
     name: 'Mercurius',

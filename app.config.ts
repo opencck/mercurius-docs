@@ -7,9 +7,7 @@ export default defineAppConfig({
       neutral: 'slate',
     },
   },
-  docus: {
-    colorMode: 'dark',
-  },
+  // Тема: по умолчанию тёмная (colorMode.preference в nuxt.config), переключатель оставлен — DESIGN.md Colors
   header: {
     title: 'Mercurius',
     logo: {
