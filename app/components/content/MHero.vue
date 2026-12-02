@@ -25,8 +25,8 @@ const current = computed(() => props.tabs[active.value] ?? props.tabs[0])
         <img
           src="/images/banner.webp"
           :alt="imageAlt ?? ''"
-          width="1600"
-          height="893"
+          width="1920"
+          height="1072"
           fetchpriority="high"
         >
       </figure>

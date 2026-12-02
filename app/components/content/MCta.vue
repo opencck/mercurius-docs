@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// spec: BRIEF §4.1 п.11 — финальный призыв; фон — крупный план крыльев из references/images (bg1).
-// В нижней части картинки нарисована подпись — картинка увеличена и прижата к верху, чтобы подпись ушла за край
+// spec: BRIEF §4.1 п.11 — финальный призыв; фон — крупный план крыльев из references/images (bg1)
 type Link = { label: string, to: string }
 
 defineProps<{
@@ -53,24 +52,37 @@ defineProps<{
 
 <style scoped>
 .m-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-top: 0.75pt solid var(--ui-border);
   background-color: var(--ui-bg-muted);
-  background-image: url('/images/bg-wings.webp');
-  background-repeat: no-repeat;
-  background-size: auto 130%;
-  background-position: right top;
 }
 
-:root:not(.dark) .m-cta {
-  background-image: linear-gradient(90deg, var(--ui-bg-muted) 45%, rgb(238 243 248 / 0.55)), url('/images/bg-wings.webp');
-  background-size: auto, auto 130%;
-  background-position: 0 0, right top;
+/* Крылья (bg1) — отдельным слоем справа; края растворяются маской, поэтому шва нет ни в одной теме.
+   В светлой теме радиальная маска убирает и чёрный фон самой картинки — остаются только крылья */
+.m-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  height: 100%;
+  aspect-ratio: 1;
+  background: url('/images/bg-wings.webp') center / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 45%);
 }
 
 .dark .m-cta {
-  background-image: linear-gradient(90deg, #070d18 40%, rgb(7 13 24 / 0.35)), url('/images/bg-wings.webp');
-  background-size: auto, auto 130%;
-  background-position: 0 0, right top;
+  background-color: #070d18;
+}
+
+.dark .m-cta::after {
+  opacity: 0.85;
+}
+
+:root:not(.dark) .m-cta::after {
+  opacity: 0.6;
+  mask-image: radial-gradient(closest-side at 55% 45%, #000 35%, transparent 100%);
 }
 
 .m-cta__inner {
@@ -91,10 +103,8 @@ defineProps<{
 }
 
 @media (max-width: 739px) {
-  .m-cta,
-  .dark .m-cta,
-  :root:not(.dark) .m-cta {
-    background-image: none;
+  .m-cta::after {
+    display: none;
   }
   .m-cta__inner {
     padding-block: 48pt;
