@@ -1,5 +1,5 @@
 /* spec: BRIEF §4.5 — цвета сняты с references/images (бирюзовое свечение, золото крыльев, тёмно-синий фон).
-   Docus подключает этот файл сам; @import "tailwindcss" здесь не нужен. */
+   Docus подключает этот файл сам; импорт Tailwind здесь не нужен. */
 @theme static {
   --color-mercury-50: #ecfdff;
   --color-mercury-100: #cff8fe;
@@ -54,4 +54,149 @@
   --ui-bg-muted: #0b1422;
   --ui-bg-elevated: #0f1a2b;
   --ui-bg-accented: #15233a;
+}
+
+/* spec: DESIGN.md Typography — Onest для текста, Unbounded для крупных заголовков, JetBrains Mono для команд.
+   @nuxt/fonts подтягивает семейства по именам. */
+@theme {
+  --font-sans: 'Onest', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Unbounded', 'Onest', 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+
+/* spec: BRIEF §8 (решение владельца) — страница не уже 320px */
+body {
+  min-width: 320px;
+}
+
+/* spec: DESIGN.md Colors — роли, которых нет в Nuxt UI: золото решений владельца, чат */
+:root {
+  --m-accent: #127190;
+  --m-on-accent: #ffffff;
+  --m-approve: #d9a935;
+  --m-on-approve: #1d1405;
+  --m-approve-text: #8a531d;
+  --m-approval-surface: #fbf8eb;
+  --m-bubble-in: #e3ecf4;
+  --m-bubble-out: #cff8fe;
+  --m-code-bg: #eef3f8;
+}
+
+.dark {
+  --m-accent: #2fd0ef;
+  --m-on-accent: #04121c;
+  --m-approve-text: #eedc9a;
+  --m-approval-surface: #1f1d17;
+  --m-bubble-in: #15233a;
+  --m-bubble-out: #12607a;
+  --m-code-bg: #0b1422;
+}
+
+/* spec: DESIGN.md Layout, Components — общие элементы главной. Размеры в pt (решение владельца), точки перелома в px */
+.m-wrap {
+  max-width: 1020pt;
+  margin-inline: auto;
+  padding-inline: 42pt;
+  box-sizing: border-box;
+}
+.m-section {
+  padding-block: 72pt;
+}
+.m-section + .m-section {
+  border-top: 0.75pt solid var(--ui-border);
+}
+.m-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(19.5pt, 1.6vw + 12pt, 33pt);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ui-text-highlighted);
+  text-wrap: balance;
+}
+.m-lead {
+  margin: 0;
+  font-size: clamp(12pt, 0.4vw + 10.5pt, 15pt);
+  line-height: 1.55;
+  color: var(--ui-text);
+  max-width: 34em;
+}
+.m-head {
+  display: flex;
+  flex-direction: column;
+  gap: 13.5pt;
+  margin-bottom: 36pt;
+}
+.m-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10.5pt;
+}
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7.5pt;
+  min-height: 36pt;
+  padding-inline: 18pt;
+  border-radius: 7.5pt;
+  font-size: 12pt;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+}
+.m-btn:focus-visible {
+  outline: 1.5pt solid var(--m-accent);
+  outline-offset: 2.25pt;
+}
+.m-btn--primary {
+  background: var(--m-accent);
+  color: var(--m-on-accent);
+}
+.m-btn--primary:hover {
+  background: var(--ui-color-primary-800);
+}
+.dark .m-btn--primary:hover {
+  background: var(--ui-color-primary-200);
+}
+.m-btn--ghost {
+  border: 0.75pt solid var(--ui-border-accented);
+  color: var(--ui-text-highlighted);
+  background: var(--ui-bg);
+  font-weight: 500;
+}
+.m-btn--ghost:hover {
+  border-color: var(--m-accent);
+}
+.m-code {
+  margin: 0;
+  padding: 12pt 13.5pt;
+  font: 400 10pt/1.75 var(--font-mono);
+  color: var(--ui-text);
+  background: var(--m-code-bg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.m-code .m-prompt {
+  color: var(--m-accent);
+  user-select: none;
+}
+.m-code .m-comment {
+  color: var(--ui-text-muted);
+}
+
+@media (max-width: 739px) {
+  .m-wrap {
+    padding-inline: 15pt;
+  }
+  .m-section {
+    padding-block: 48pt;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -94,19 +94,19 @@ theme switch and follows the system preference when the visitor chose it.
 ```yaml
 typography:
   headline-display:
-    fontFamily: Onest
-    fontSize: 64px
-    fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: -0.03em
+    fontFamily: Unbounded
+    fontSize: 60px
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: -0.015em
   headline-lg:
-    fontFamily: Onest
+    fontFamily: Unbounded
     fontSize: 44px
-    fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: -0.02em
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: -0.015em
   headline-md:
-    fontFamily: Onest
+    fontFamily: Unbounded
     fontSize: 32px
     fontWeight: 600
     lineHeight: 1.15
@@ -153,14 +153,16 @@ typography:
     lineHeight: 1.75
 ```
 
-- **Onest** for everything people read: a contemporary grotesque with full Latin and Cyrillic; Simplified Chinese
-  falls back to the system CJK face (PingFang SC, Noto Sans SC). One family keeps the three languages consistent.
+- **Unbounded** for the three largest headline levels: a wide geometric face with Latin and Cyrillic, the
+  engineered-titanium voice of the banner (first-screen variant A, chosen by the owner 2026-12-02).
+- **Onest** for everything people read below headlines: a contemporary grotesque with full Latin and Cyrillic.
+- Simplified Chinese falls back to the system CJK face (PingFang SC, Noto Sans SC) in both roles.
 - **JetBrains Mono** only for commands, code, file names and settings (`docker compose up`, `APP_URL`).
 - Headlines carry the personality through weight and tight tracking, not through color: never accent a single word.
 - Sentence case everywhere. No all-caps labels.
 - Line length under 80 characters for body text (`max-width: 34em` on hero copy).
-- The first-screen variant may change the display face (Unbounded in variant A, Cormorant Garamond in variant C);
-  until the owner picks a variant, Onest is the system face.
+- Units: this file uses px because the DESIGN.md format allows only px, em and rem. The site's CSS is written in
+  pt (owner's rule, 1pt = 1.333px): 60px → 45pt, 16px → 12pt, 48px → 36pt. Breakpoints stay in px.
 
 ## Layout
 
@@ -179,7 +181,11 @@ spacing:
 ```
 
 - Page container: max `content-max`, side padding `gutter` on desktop, 20px on phones.
-- The hero is a two-column split on desktop (copy left, product right) that stacks below 900px.
+- First screen (variant A): the banner's winged sandal on the left, copy on the right in the banner's empty space.
+  Dark theme — the banner is the full-bleed background; light theme — the same image in a rounded `xl` panel on the
+  left, copy on paper. Below 980px the image goes on top and the copy follows.
+- `body` never narrower than 320px (`min-width: 320px`); layouts are checked at 320, 480, 720, 740, 960, 980, 1024,
+  1280, 1440, 1600, 1900 and wider.
 - Sections are separated by `3xl`; related groups inside a section by `lg`–`xl`.
 - Copy is left-aligned. Centered text only for a short closing call to action.
 - Documentation pages keep Docus' three-column layout (navigation, content, table of contents); prose width
@@ -226,8 +232,9 @@ motion:
     timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
 ```
 
-- One orchestrated moment: on the first screen the chat messages appear in order (task → plan → approval card →
-  result) using `hero-sequence`. Nothing else animates on load.
+- One orchestrated moment: on load the hero copy and the command panel rise in once using `hero-sequence`.
+  The chat exchange below the hero (task → plan → approval card → result) plays in order when it scrolls into view.
+  Nothing else animates.
 - Hover and press use `state-change`; menus and dialogs use `surface-enter`.
 - `prefers-reduced-motion: reduce` shows the final state at once.
 
