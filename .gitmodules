@@ -1,0 +1,3 @@
+[submodule "references/mercurius"]
+	path = references/mercurius
+	url = https://github.com/opencck/mercurius

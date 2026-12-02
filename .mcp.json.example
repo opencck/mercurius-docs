@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+   "nuxt": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://nuxt.com/mcp"
+      ]
+    },
+    "nuxt-ui": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://ui.nuxt.com/mcp"
+      ]
+    },
+    "ssh-mcp": {
+      "type": "stdio", 
+      "command": "npx",
+      "args": [
+        "-y",
+        "ssh-mcp",
+        "--",
+        "--host=178.63.70.237",
+        "--port=22", 
+        "--user=yaon"
+      ],
+      "env": {
+        "SSH_MCP_PASSWORD": "<пароль>"
+      }
+    }
+  }
+}

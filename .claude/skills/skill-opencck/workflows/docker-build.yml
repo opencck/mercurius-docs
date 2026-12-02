@@ -1,0 +1,28 @@
+# GitHub Actions: build и push Docker image
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t myproject:latest .
+
+      - name: Run tests
+        run: |
+          docker run --rm myproject:latest vendor/bin/phpunit
+
+      - name: Start and health check
+        run: |
+          docker run -d --name test -p 8080:8080 myproject:latest
+          sleep 3
+          curl -f http://localhost:8080/ || exit 1
+          docker stop test

@@ -1,0 +1,5 @@
+graphify-out/cache/
+.DS_Store
+.env
+.claude/settings.local.json
+.mcp.json

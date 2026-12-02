@@ -1,0 +1,26 @@
+{
+    "name": "myorg/myproject",
+    "description": "OpenCCK project",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "opencck/server": "v1.1.1",
+        "vlucas/phpdotenv": "^5.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9",
+        "amphp/phpunit-util": "^3",
+        "amphp/http-client": "v5.0.1"
+    },
+    "autoload": {
+        "files": ["src/functions.php"],
+        "psr-4": {
+            "OpenCCK\\": ["src/"]
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OpenCCK\\Test\\": ["test/"]
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "opencck",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Создай новую Entity Product для интернет-магазина на opencck. Поля: id, name, price, category_id, description, created_at. С Cycle ORM аннотациями и Factory.",
+      "expected_output": "PHP файл с readonly Entity (Cycle ORM #[Entity], #[Column]), геттерами, toObject(), и отдельный ProductFactory с static create()",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Мне нужен административный контроллер для управления товарами в проекте на opencck/server. CRUD: список с пагинацией, получение по ID, создание, удаление. С проверкой авторизации через сессию.",
+      "expected_output": "AdminController с проверкой сессии в конструкторе, методами read/get/create/delete, использующими Input + Filter для параметров, наследующий AbstractController",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Создай index.php для нового opencck проекта. Нужен HTTP API, WebSocket на /ws, метрики на /metrics с Basic Auth, и статика из public/. Также добавь MigrationTask перед стартом.",
+      "expected_output": "Полный index.php с App::getInstance()->addHandler(), Server::getInstance() с SocketHttpServer, RouterFactory с /ws, /metrics, /api/{controller}, MigrationTask через workerPool()->submit()->await() перед стартом",
+      "files": []
+    }
+  ]
+}
