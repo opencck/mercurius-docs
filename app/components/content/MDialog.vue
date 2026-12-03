@@ -255,13 +255,13 @@ onMounted(() => {
   color: var(--m-accent);
 }
 
-/* Telegram: цвета тёмной и светлой тем клиента */
+/* Telegram: цвета тёмной и светлой тем клиента; второстепенный текст чуть светлее/темнее оригинала ради контраста 4,5:1 */
 .tg {
   --tg-bg: #dbe4d0;
   --tg-pattern: rgb(80 120 70 / 0.12);
   --tg-head: #ffffff;
   --tg-head-text: #000000;
-  --tg-muted: #8a9aa9;
+  --tg-muted: #66778a;
   --tg-in: #ffffff;
   --tg-out: #effdde;
   --tg-text: #000000;
@@ -294,7 +294,7 @@ onMounted(() => {
   --tg-pattern: rgb(98 140 190 / 0.07);
   --tg-head: #17212b;
   --tg-head-text: #f5f5f5;
-  --tg-muted: #6d7f8f;
+  --tg-muted: #8a9bab;
   --tg-in: #182533;
   --tg-out: #2b5278;
   --tg-text: #f5f5f5;

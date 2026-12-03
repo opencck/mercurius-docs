@@ -16,6 +16,11 @@ const props = defineProps<{
   tabsLabel?: string
 }>()
 
+// Баннер — фон через CSS, браузер находит его поздно; предзагрузка ускоряет первую отрисовку (Lighthouse: LCP)
+useHead({
+  link: [{ rel: 'preload', as: 'image', href: '/images/banner.webp', fetchpriority: 'high' }],
+})
+
 const active = ref(0)
 const current = computed(() => props.tabs[active.value] ?? props.tabs[0])
 </script>
