@@ -2,7 +2,7 @@
 // spec: BRIEF §4.1 п.1 — первый экран, вариант A «Баннер»: баннер — фон на всю ширину страницы на любой ширине
 // 320–1920 и в обеих темах; DESIGN.md Layout — от 1200px сандалия слева, текст справа; уже — текст под сандалией
 type Line = { cmd: string, comment?: string }
-type Tab = { label: string, lines: Line[] }
+type Tab = { label: string, lines: Line[], prompt?: string }
 type Link = { label: string, to: string }
 type Provider = { icon: string, name: string }
 type StripItem = { icon?: string, label?: string, providers?: Provider[], more?: string, title?: string }
@@ -90,7 +90,7 @@ const current = computed(() => props.tabs[active.value] ?? props.tabs[0])
           ><template
             v-for="(line, i) in current?.lines"
             :key="i"
-          ><span class="m-prompt">$ </span>{{ line.cmd }}<span
+          ><span class="m-prompt">{{ current?.prompt ?? '$' }} </span>{{ line.cmd }}<span
             v-if="line.comment"
             class="m-comment"
           >  # {{ line.comment }}</span>{{ '\n' }}</template></pre>
@@ -241,11 +241,20 @@ const current = computed(() => props.tabs[active.value] ?? props.tabs[0])
 .m-hero__tabs {
   display: flex;
   gap: 3pt;
+  /* Вкладки в одну строку; если не помещаются (телефон) — строка прокручивается вбок */
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 6pt 7.5pt 0;
   border-bottom: 0.75pt solid var(--ui-border);
 }
 
+.m-hero__tabs::-webkit-scrollbar {
+  display: none;
+}
+
 .m-hero__tab {
+  flex: none;
+  white-space: nowrap;
   min-height: 27pt;
   padding: 0 10.5pt;
   border: 0;

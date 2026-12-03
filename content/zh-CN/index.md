@@ -22,19 +22,42 @@ github:
 imageAlt: 带翅膀的钛合金凉鞋，Mercurius 的标志
 tabsLabel: 安装命令
 tabs:
-  - label: 服务器
+  - label: "服务器"
     lines:
-      - cmd: git clone https://github.com/opencck/mercurius.git
-      - cmd: cd mercurius && cp .env.example .env
-      - cmd: chmod 600 .env
-        comment: 然后填写机器人令牌、你的 id、模型密钥
-      - cmd: docker compose up -d --build
-  - label: 模块
+      - cmd: "git clone https://github.com/opencck/mercurius.git"
+      - cmd: "cd mercurius && cp .env.example .env"
+      - cmd: "chmod 600 .env"
+        comment: "然后填写机器人令牌、你的 id、模型密钥"
+      - cmd: "docker compose up -d --build"
+  - label: "服务"
     lines:
-      - cmd: git submodule update --init --depth 1 services/browser services/media-docs
-      - cmd: echo "COMPOSE_PROFILES=browser,media-docs" >> .env
-        comment: 以及 BROWSER_TOKEN、MEDIA_DOCS_TOKEN
-      - cmd: docker compose up -d --build
+      - cmd: "git submodule update --init --depth 1 services/browser services/media-docs"
+      - cmd: "echo \"COMPOSE_PROFILES=browser,media-docs\" >> .env"
+        comment: "以及 BROWSER_TOKEN、MEDIA_DOCS_TOKEN"
+      - cmd: "docker compose up -d --build"
+  - label: "更新"
+    lines:
+      - cmd: "bin/update.sh"
+        comment: "先备份，再 git pull、子模块、构建并启动"
+  - label: "备份"
+    lines:
+      - cmd: "bin/backup.sh"
+        comment: "数据库、数据和 .env；保留最近 7 份"
+      - cmd: "bin/restore.sh backups/<时间>"
+  - label: "A2A"
+    lines:
+      - cmd: "echo \"A2A_TOKEN=$(openssl rand -hex 32)\" >> .env"
+        comment: "主导智能体连接到本智能体所用的令牌"
+      - cmd: "docker compose up -d"
+  - label: "Telegram"
+    prompt: "›"
+    lines:
+      - cmd: "/doctor"
+        comment: "检查密钥、迁移、沙箱、模块、磁盘"
+      - cmd: "/set LLM_MAIN_MODELS openrouter:<模型>"
+      - cmd: "/models"
+      - cmd: "/usage"
+        comment: "支出以及密钥和订阅的剩余额度"
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: MIT
@@ -58,7 +81,7 @@ strip:
     label: MCP
 ---
 #title
-自主，<br>但不失控。
+自主且安全的智能体
 
 #description
 Mercurius 是一个开源智能体，运行在你的服务器上，通过 Telegram 工作：搜索、写代码、通过 SSH 管理服务器、规划工作。遇到无法撤销的操作，它会停下来先问你；对轮次和令牌的限额，加上你设定的支出上限，让失控的任务不会变成一张账单。

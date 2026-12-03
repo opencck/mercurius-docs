@@ -9,9 +9,9 @@ const banner = `data:image/webp;base64,${readFileSync(`${root}public/images/bann
 const logo = `data:image/webp;base64,${readFileSync(`${root}public/logo.webp`).toString('base64')}`
 
 const texts = {
-  en: { title: 'Autonomous.<br>Not unsupervised.', sub: 'Open-source AI agent on your own server, working through Telegram' },
-  ru: { title: 'Автономный.<br>Но не бесконтрольный.', sub: 'Опенсорсный ИИ-агент на вашем сервере, работает через Telegram' },
-  zh: { title: '自主，<br>但不失控。', sub: '运行在你自己服务器上的开源 AI 智能体，通过 Telegram 工作' },
+  en: { title: 'Autonomous and<br>secure agent', sub: 'Open-source AI agent on your own server, working through Telegram' },
+  ru: { title: 'Автономный<br>и безопасный агент', sub: 'Опенсорсный ИИ-агент на вашем сервере, работает через Telegram' },
+  zh: { title: '自主且安全的<br>智能体', sub: '运行在你自己服务器上的开源 AI 智能体，通过 Telegram 工作' },
 }
 
 const page = (t, lang) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">

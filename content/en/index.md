@@ -22,19 +22,42 @@ github:
 imageAlt: A winged titanium sandal, the Mercurius emblem
 tabsLabel: Install commands
 tabs:
-  - label: Server
+  - label: "Server"
     lines:
-      - cmd: git clone https://github.com/opencck/mercurius.git
-      - cmd: cd mercurius && cp .env.example .env
-      - cmd: chmod 600 .env
-        comment: then add bot token, your id, a model key
-      - cmd: docker compose up -d --build
-  - label: Modules
+      - cmd: "git clone https://github.com/opencck/mercurius.git"
+      - cmd: "cd mercurius && cp .env.example .env"
+      - cmd: "chmod 600 .env"
+        comment: "then add bot token, your id, a model key"
+      - cmd: "docker compose up -d --build"
+  - label: "Services"
     lines:
-      - cmd: git submodule update --init --depth 1 services/browser services/media-docs
-      - cmd: echo "COMPOSE_PROFILES=browser,media-docs" >> .env
-        comment: plus BROWSER_TOKEN, MEDIA_DOCS_TOKEN
-      - cmd: docker compose up -d --build
+      - cmd: "git submodule update --init --depth 1 services/browser services/media-docs"
+      - cmd: "echo \"COMPOSE_PROFILES=browser,media-docs\" >> .env"
+        comment: "plus BROWSER_TOKEN, MEDIA_DOCS_TOKEN"
+      - cmd: "docker compose up -d --build"
+  - label: "Update"
+    lines:
+      - cmd: "bin/update.sh"
+        comment: "backup first, then git pull, submodules, build and start"
+  - label: "Backup"
+    lines:
+      - cmd: "bin/backup.sh"
+        comment: "database, data and .env; the last 7 copies"
+      - cmd: "bin/restore.sh backups/<time>"
+  - label: "A2A"
+    lines:
+      - cmd: "echo \"A2A_TOKEN=$(openssl rand -hex 32)\" >> .env"
+        comment: "the token a leading agent uses to reach this one"
+      - cmd: "docker compose up -d"
+  - label: "Telegram"
+    prompt: "›"
+    lines:
+      - cmd: "/doctor"
+        comment: "checks keys, migrations, sandbox, modules, disk"
+      - cmd: "/set LLM_MAIN_MODELS openrouter:<model>"
+      - cmd: "/models"
+      - cmd: "/usage"
+        comment: "spend and what is left on keys and subscriptions"
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: MIT
@@ -58,7 +81,7 @@ strip:
     label: MCP
 ---
 #title
-Autonomous.<br> Not unsupervised.
+Autonomous and secure agent
 
 #description
 Mercurius is an open-source agent that lives on your server and works through Telegram: it searches, writes code, runs your servers over SSH and plans the work. Before anything it can't undo, it stops and asks you — and limits on turns and tokens, plus spend caps you set, keep a runaway task from turning into a bill.

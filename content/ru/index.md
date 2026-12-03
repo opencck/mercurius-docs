@@ -22,19 +22,42 @@ github:
 imageAlt: Крылатая титановая сандалия — знак Меркуриуса
 tabsLabel: Команды установки
 tabs:
-  - label: Сервер
+  - label: "Сервер"
     lines:
-      - cmd: git clone https://github.com/opencck/mercurius.git
-      - cmd: cd mercurius && cp .env.example .env
-      - cmd: chmod 600 .env
-        comment: затем токен бота, ваш id, ключ модели
-      - cmd: docker compose up -d --build
-  - label: Модули
+      - cmd: "git clone https://github.com/opencck/mercurius.git"
+      - cmd: "cd mercurius && cp .env.example .env"
+      - cmd: "chmod 600 .env"
+        comment: "затем токен бота, ваш id, ключ модели"
+      - cmd: "docker compose up -d --build"
+  - label: "Сервисы"
     lines:
-      - cmd: git submodule update --init --depth 1 services/browser services/media-docs
-      - cmd: echo "COMPOSE_PROFILES=browser,media-docs" >> .env
-        comment: и BROWSER_TOKEN, MEDIA_DOCS_TOKEN
-      - cmd: docker compose up -d --build
+      - cmd: "git submodule update --init --depth 1 services/browser services/media-docs"
+      - cmd: "echo \"COMPOSE_PROFILES=browser,media-docs\" >> .env"
+        comment: "и BROWSER_TOKEN, MEDIA_DOCS_TOKEN"
+      - cmd: "docker compose up -d --build"
+  - label: "Обновление"
+    lines:
+      - cmd: "bin/update.sh"
+        comment: "сначала копия, затем git pull, сабмодули, сборка и запуск"
+  - label: "Копия"
+    lines:
+      - cmd: "bin/backup.sh"
+        comment: "база, данные и .env; хранятся последние 7 копий"
+      - cmd: "bin/restore.sh backups/<время>"
+  - label: "A2A"
+    lines:
+      - cmd: "echo \"A2A_TOKEN=$(openssl rand -hex 32)\" >> .env"
+        comment: "токен, с которым к этому агенту подключается ведущий"
+      - cmd: "docker compose up -d"
+  - label: "Telegram"
+    prompt: "›"
+    lines:
+      - cmd: "/doctor"
+        comment: "проверка ключей, миграций, песочницы, модулей, диска"
+      - cmd: "/set LLM_MAIN_MODELS openrouter:<модель>"
+      - cmd: "/models"
+      - cmd: "/usage"
+        comment: "расход и остатки ключей и подписок"
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: MIT
@@ -58,7 +81,7 @@ strip:
     label: MCP
 ---
 #title
-Автономный.<br> Но не бесконтрольный.
+Автономный и безопасный агент
 
 #description
 Меркуриус — опенсорсный агент, который живёт на вашем сервере и работает через Telegram: ищет, пишет код, ведёт серверы по SSH и планирует работу. Перед тем, что нельзя отменить, он останавливается и спрашивает вас, а лимиты на ходы и токены и потолки расходов, которые задаёте вы, не дают зависшей задаче превратиться в счёт.
