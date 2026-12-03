@@ -64,6 +64,8 @@ export default defineNuxtConfig({
   // spec: BRIEF §6.3 — страницы пререндерятся, Node-сервер нужен только ради /mcp
   nitro: {
     preset: 'node-server',
+    // Lighthouse: CSS (295 КБ) и JS отдавались без сжатия — Nitro отдаёт заранее сжатые .br/.gz статических файлов
+    compressPublicAssets: { brotli: true, gzip: true },
     prerender: {
       crawlLinks: true,
       routes: ['/'],
