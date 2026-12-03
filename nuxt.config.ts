@@ -20,6 +20,21 @@ export default defineNuxtConfig({
     fallback: 'dark',
   },
 
+  // spec: BRIEF §7 (SEO) — фавикон в нескольких размерах, иконка для iOS, манифест и цвет темы
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-32.png', sizes: '32x32' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
+        { rel: 'manifest', href: '/site.webmanifest' },
+      ],
+      meta: [
+        { name: 'theme-color', content: '#070d18' },
+      ],
+    },
+  },
+
   site: {
     url: 'https://mercurius.opencck.org',
     name: 'Mercurius',

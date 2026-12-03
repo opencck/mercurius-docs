@@ -1,9 +1,15 @@
 ---
-title: Mercurius — 运行在你自己服务器上的自主智能体
-description: Mercurius 是开源的自主智能体：通过 Docker Compose 部署在你自己的服务器上，通过 Telegram 交流。所有不可逆的操作都要等你确认。
+title: "Mercurius — 部署在自己服务器上的自主 AI 智能体"
+description: "开源 AI 智能体，运行在你自己的服务器上。通过 Telegram 工作，在沙箱中执行代码和命令，不可逆操作前先征求确认。对令牌和金额有硬性限额。"
 source: references/mercurius/README.cn.md@0fc19d22
+seo:
+  title: "部署在自己服务器上的自主 AI 智能体"
+  description: "开源 AI 智能体，运行在你自己的服务器上。通过 Telegram 工作，在沙箱中执行代码和命令，不可逆操作前先征求确认。对令牌和金额有硬性限额。"
+  ogImage: https://mercurius.opencck.org/images/og-zh.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
+
+:m-schema{name="Mercurius" description="运行在你自己服务器上的开源自主 AI 智能体，通过 Telegram 工作。" url="https://mercurius.opencck.org/zh-cn"}
 
 ::m-hero
 ---
@@ -52,10 +58,10 @@ strip:
     label: MCP
 ---
 #title
-你自己的智能体，运行在你自己的服务器上。
+自主，<br>但不失控。
 
 #description
-Mercurius 在你掌控的机器上以 Docker Compose 运行，通过 Telegram 机器人为你工作：搜索网络、编写代码、通过 SSH 管理服务器、规划和测试。所有不可逆的操作都要等你确认。
+Mercurius 是一个开源智能体，运行在你的服务器上，通过 Telegram 工作：搜索、写代码、通过 SSH 管理服务器、规划工作。遇到无法撤销的操作，它会停下来先问你；对轮次和令牌的限额，加上你设定的支出上限，让失控的任务不会变成一张账单。
 ::
 
 ::m-features
@@ -106,10 +112,10 @@ items:
     to: /zh-cn/agent/system-prompt
 ---
 #title
-它能做什么
+一条消息，完成整件事
 
 #description
-一个智能体，替你完成原本要在终端和浏览器里手动做的工作。
+像对同事说话一样，在 Telegram 里写下任务。Mercurius 会拆解步骤、调用合适的工具、汇报结果，并记住学到的东西。
 ::
 
 ::m-dialog
@@ -135,10 +141,10 @@ points:
   - 每条 SSH 命令都经过命令策略检查并记入日志。
 ---
 #title
-先问你，再动手
+钥匙在你手里
 
 #description
-你用平常的话给 Mercurius 布置任务。它制定计划，自己完成安全的部分，遇到无法撤销的操作就停下来发确认卡片。
+安全的部分由 Mercurius 自己完成。一旦某一步要触及外部——推送代码、在服务器上执行命令、发送请求——它会把要做的事原样展示给你，然后等待。
 ::
 
 ::m-route
@@ -162,10 +168,10 @@ targets:
     text: 按角色，从经济到强大
 ---
 #title
-工作原理
+在聊天与服务器之间传信的使者
 
 #description
-一切都运行在你的服务器上：智能体、它的 PostgreSQL 数据库和执行命令的沙箱。浏览器、文档、视频、语音等重量级部分是可选模块，由你自行开启。
+就像标志上那双飞翼凉鞋的主人——信使之神，Mercurius 在不同世界之间传递差事：从你的 Telegram 到沙箱、你的服务器、互联网和模型，再把结果带回来。一切都运行在你的服务器上。
 ::
 
 ::m-providers
@@ -177,10 +183,10 @@ groups:
     names: [通过 Claude Code 使用 Claude, Kimi Code, Antigravity, 通过 Codex 使用 ChatGPT, GitHub Copilot]
 ---
 #title
-模型由你选择
+任何模型，只用你允许的
 
 #description
-Mercurius 会根据你设定的列表，为每个请求选择经济、主力或强力模型，并在 /usage 中显示密钥和订阅的剩余额度。
+把模型分门别类——经济、主力、强力、视觉、语音、搜索。Mercurius 针对每个请求在你的列表内挑选，绝不调用你没有指定的模型。/usage 显示你的密钥和订阅的剩余额度。
 ::
 
 ::m-compare
@@ -193,7 +199,7 @@ checkedLabel: 核对日期
 sourcesLabel: 来源
 ---
 #title
-如今决定选择的是什么
+智能体真正的差别在哪里
 
 #description
 智能体如今可以访问服务器、资金和其他人。买家最先问的是：谁批准高风险操作、命令在哪里运行、支出如何封顶、还有谁能使用这个智能体，以及事后能审计什么。
@@ -213,10 +219,10 @@ links:
     to: /llms-full.txt
 ---
 #title
-你的 AI 助手能读懂的文档
+问你的助手，而不是翻文档
 
 #description
-这份文档本身就是一个 MCP 服务器：可以列出页面、读取页面，并在三种语言中搜索。把它接入你的编程助手，直接询问如何配置 Mercurius。
+这份文档本身就是 MCP 服务器。把它接入 Claude Code 或任何 MCP 客户端，你的助手就会自己查找如何配置 Mercurius——英文、俄文、中文都可以。
 ::
 
 ::m-modules
@@ -318,8 +324,8 @@ github:
 note: 一台装有 Docker Compose 的服务器、约 4 GB 内存、一个 Telegram 机器人和一个模型密钥。
 ---
 #title
-让你自己的智能体开始工作
+给它翅膀，钥匙留给自己。
 
 #description
-克隆仓库，填写 .env，启动容器，给你的机器人发消息。/doctor 会告诉你需要修复什么。
+克隆仓库，填写 .env，启动容器，给你的机器人发消息。如果缺了什么，/doctor 会告诉你。
 ::

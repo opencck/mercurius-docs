@@ -1,9 +1,15 @@
 ---
-title: Mercurius — your own autonomous agent on your own server
-description: Mercurius is an open-source autonomous agent you run on your own server with Docker Compose and talk to through Telegram. Anything irreversible waits for your approval.
+title: "Mercurius — self-hosted autonomous AI agent in Telegram"
+description: "Open-source AI agent on your own server. Works through Telegram, runs code and servers in a sandbox, asks before anything irreversible. Hard limits on tokens and money."
 source: references/mercurius/README.md@0fc19d22
+seo:
+  title: "Self-hosted autonomous AI agent in Telegram"
+  description: "Open-source AI agent on your own server. Works through Telegram, runs code and servers in a sandbox, asks before anything irreversible. Hard limits on tokens and money."
+  ogImage: https://mercurius.opencck.org/images/og-en.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
+
+:m-schema{name="Mercurius" description="Open-source autonomous AI agent on your own server, working through Telegram." url="https://mercurius.opencck.org/en"}
 
 ::m-hero
 ---
@@ -52,10 +58,10 @@ strip:
     label: MCP
 ---
 #title
-Your own agent. Your own server.
+Autonomous.<br> Not unsupervised.
 
 #description
-Mercurius runs in Docker Compose on a machine you control and works through a Telegram bot: searches the web, writes code, manages servers over SSH, plans and tests. Anything irreversible waits for your approval.
+Mercurius is an open-source agent that lives on your server and works through Telegram: it searches, writes code, runs your servers over SSH and plans the work. Before anything it can't undo, it stops and asks you — and limits on turns and tokens, plus spend caps you set, keep a runaway task from turning into a bill.
 ::
 
 ::m-features
@@ -106,10 +112,10 @@ items:
     to: /en/agent/system-prompt
 ---
 #title
-What it can do
+One message. The whole job.
 
 #description
-One agent for the work you would otherwise do by hand in a terminal and a browser.
+Write the task in Telegram the way you would tell a colleague. Mercurius breaks it into steps, picks the right tools, reports back — and remembers what it learned.
 ::
 
 ::m-dialog
@@ -135,10 +141,10 @@ points:
   - "Every SSH command goes through a command policy and into a log."
 ---
 #title
-It asks before it acts
+You keep the keys
 
 #description
-You give Mercurius work in plain words. It plans, runs what is safe on its own and stops at a card when an action cannot be undone.
+Mercurius does the safe part on its own. When a step would touch the outside world — push code, run a command on a server, send a request — it shows you exactly what it wants to do and waits.
 ::
 
 ::m-route
@@ -162,10 +168,10 @@ targets:
     text: by role, cheap to strong
 ---
 #title
-How it works
+A messenger between your chat and your servers
 
 #description
-Everything runs on your server: the agent, its PostgreSQL database and a sandbox for commands. Heavy parts — browser, documents, video, speech — are optional modules you switch on.
+Like the god whose winged sandals are on its logo, Mercurius carries errands between worlds: from your Telegram to a sandbox, your servers, the web and the models — and brings back the result. Everything runs on your server.
 ::
 
 ::m-providers
@@ -177,10 +183,10 @@ groups:
     names: [Claude via Claude Code, Kimi Code, Antigravity, ChatGPT via Codex, GitHub Copilot]
 ---
 #title
-Models of your choice
+Any model. Only the ones you allow.
 
 #description
-Mercurius picks a cheap, main or strong model for each request from the lists you set, and shows what is left on your keys and subscriptions in /usage.
+Put models into categories — cheap, main, strong, vision, speech, search. Mercurius picks inside your lists for each request and never calls a model you did not name. /usage shows what is left on your keys and subscriptions.
 ::
 
 ::m-compare
@@ -193,7 +199,7 @@ checkedLabel: Checked on
 sourcesLabel: Sources
 ---
 #title
-What decides the choice today
+Where agents really differ
 
 #description
 Agents now get access to servers, money and other people. These are the questions buyers ask first: who approves risky actions, where commands run, how spend is capped, who else can use the agent, and what can be audited.
@@ -213,10 +219,10 @@ links:
     to: /llms-full.txt
 ---
 #title
-Docs your AI assistant can read
+Ask your assistant, not the docs
 
 #description
-This documentation is an MCP server: list pages, read a page or search all three languages. Connect it to your coding assistant and ask how to set Mercurius up.
+This documentation is an MCP server. Connect it to Claude Code or any MCP client, and your assistant will look up how to set Mercurius up — in English, Russian or Chinese.
 ::
 
 ::m-modules
@@ -318,8 +324,8 @@ github:
 note: A server with Docker Compose, about 4 GB of RAM, a Telegram bot and one model key.
 ---
 #title
-Put your own agent to work
+Give it wings. Keep the keys.
 
 #description
-Clone, fill in .env, start the containers, write to your bot. /doctor tells you what to fix.
+Clone, fill in .env, start the containers and write to your bot. If something is missing, /doctor will tell you what.
 ::
