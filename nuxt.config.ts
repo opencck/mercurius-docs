@@ -69,6 +69,7 @@ export default defineNuxtConfig({
   // spec: BRIEF §6.3 — страницы пререндерятся, Node-сервер нужен только ради /mcp
   // AUDIT: кеш статики из public/ (её отдавали без Cache-Control) и заголовки безопасности на все ответы
   routeRules: {
+    '/': { prerender: false },
     '/**': {
       headers: {
         'Strict-Transport-Security': 'max-age=31536000',
@@ -97,7 +98,9 @@ export default defineNuxtConfig({
     compressPublicAssets: { brotli: true, gzip: true },
     prerender: {
       crawlLinks: true,
-      routes: ['/'],
+      // Корень не пререндерится: его обрабатывает server/middleware/root-locale.ts (редирект по языку браузера)
+      routes: ['/en', '/ru', '/zh-cn'],
+      ignore: ['/'],
     },
   },
 
