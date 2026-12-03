@@ -92,7 +92,7 @@ onMounted(() => {
             class="tg__head-icon"
           />
           <img
-            src="/logo.webp"
+            src="/logo-96.webp"
             alt=""
             width="38"
             height="38"

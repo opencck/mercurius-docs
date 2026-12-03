@@ -49,7 +49,7 @@ defineProps<{
         />
         <div class="m-route__node m-route__node--core">
           <img
-            src="/logo.webp"
+            src="/logo-96.webp"
             alt=""
             width="40"
             height="40"

@@ -67,6 +67,30 @@ export default defineNuxtConfig({
   },
 
   // spec: BRIEF §6.3 — страницы пререндерятся, Node-сервер нужен только ради /mcp
+  // AUDIT: кеш статики из public/ (её отдавали без Cache-Control) и заголовки безопасности на все ответы
+  routeRules: {
+    '/**': {
+      headers: {
+        'Strict-Transport-Security': 'max-age=31536000',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      },
+    },
+    '/images/**': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    // Звёздочка в середине имени маршрутные правила Nitro не понимают — файлы перечислены явно
+    '/logo.webp': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/logo-96.webp': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/favicon.ico': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/favicon.png': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/favicon-32.png': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/icon-192.png': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/icon-512.png': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/apple-touch-icon.png': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/site.webmanifest': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+  },
+
   nitro: {
     preset: 'node-server',
     // Lighthouse: CSS (295 КБ) и JS отдавались без сжатия — Nitro отдаёт заранее сжатые .br/.gz статических файлов

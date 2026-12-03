@@ -6,7 +6,7 @@ const appConfig = useAppConfig()
 <template>
   <span class="m-logo">
     <img
-      src="/logo.webp"
+      src="/logo-96.webp"
       alt=""
       width="28"
       height="28"
