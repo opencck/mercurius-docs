@@ -56,6 +56,11 @@ export default defineNuxtConfig({
     name: 'Mercurius documentation',
   },
 
+  // Lighthouse SEO: нестандартная строка Content-Signal в robots.txt считалась ошибкой; ИИ-ботам чтение по-прежнему открыто
+  agentDiscovery: {
+    robots: { aiPolicy: true, contentSignal: false },
+  },
+
   docus: {
     // ИИ-чат Docus требует ключ AI Gateway; не используем — агенты ходят в /mcp напрямую (BRIEF §6.3)
     assistant: { enabled: false },
