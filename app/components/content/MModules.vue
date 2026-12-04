@@ -1,15 +1,15 @@
 <script setup lang="ts">
-// spec: BRIEF §4.1 п.10 — что встроено, а что опционально (решение владельца 2026-12-02): слева ядро и всё, что
-// работает сразу после установки; справа модули — свои контейнеры в профилях compose, по умолчанию выключены.
-// Факты — README Меркурия («Модули», «Репозитории»), brief/skills-mcp.md (Модули: сервисы, MCP и скиллы)
+// spec: BRIEF §12.5 — встроенное и подключаемое: модули — информационные карточки (вариант B, решение владельца
+// 2026-12-04), без вида переключателей и без переменных; как подключить — ссылкой на документацию. Список пакетов
+// ядра с главной убран (§12.6) — одна ссылка на код. Факты — README Меркуриуса («Модули»), brief/skills-mcp.md
 type BuiltIn = { icon: string, title: string, text: string }
-type Module = { name: string, text: string, profile: string, to: string }
-type Package = { name: string, to: string }
+type Module = { icon: string, name: string, text: string, to: string }
+type Link = { label: string, to: string }
 
 defineProps<{
   builtIn: { title: string, note: string, items: BuiltIn[] }
-  optional: { title: string, note: string, how: string, offLabel: string, items: Module[] }
-  packages?: { title: string, items: Package[] }
+  optional: { title: string, note: string, how: string, howLink?: Link, items: Module[] }
+  code?: Link
 }>()
 </script>
 
@@ -71,7 +71,7 @@ defineProps<{
         <div class="m-mods__opt">
           <div class="m-mods__label">
             <UIcon
-              name="i-lucide-toggle-left"
+              name="i-lucide-package-plus"
               class="m-mods__label-icon m-mods__label-icon--off"
             />
             <div>
@@ -90,22 +90,20 @@ defineProps<{
               class="m-mod"
             >
               <div class="m-mod__top">
+                <UIcon
+                  :name="mod.icon"
+                  class="m-mod__icon"
+                />
                 <a
                   :href="mod.to"
                   target="_blank"
                   rel="noopener"
                   class="m-mod__name"
                 >{{ mod.name }}</a>
-                <span
-                  class="m-mod__switch"
-                  role="img"
-                  :aria-label="optional.offLabel"
-                />
               </div>
               <p class="m-mod__text">
                 {{ mod.text }}
               </p>
-              <code class="m-mod__profile">{{ mod.profile }}</code>
             </li>
           </ul>
           <p class="m-mods__how">
@@ -113,31 +111,28 @@ defineProps<{
               name="i-lucide-info"
               class="m-mods__how-icon"
             />
-            <span>{{ optional.how }}</span>
+            <span>
+              {{ optional.how }}
+              <NuxtLink
+                v-if="optional.howLink"
+                :to="optional.howLink.to"
+                class="m-mods__how-link"
+              >{{ optional.howLink.label }}</NuxtLink>
+            </span>
           </p>
         </div>
       </div>
 
-      <div
-        v-if="packages?.items.length"
-        class="m-pkgs"
+      <a
+        v-if="code"
+        :href="code.to"
+        target="_blank"
+        rel="noopener"
+        class="m-btn m-btn--ghost m-mods__code"
       >
-        <h3 class="m-pkgs__title">
-          {{ packages.title }}
-        </h3>
-        <ul class="m-pkgs__list">
-          <li
-            v-for="pkg in packages.items"
-            :key="pkg.name"
-          >
-            <a
-              :href="pkg.to"
-              target="_blank"
-              rel="noopener"
-            >{{ pkg.name }}</a>
-          </li>
-        </ul>
-      </div>
+        <UIcon name="i-simple-icons-github" />
+        {{ code.label }}
+      </a>
     </div>
   </section>
 </template>
@@ -261,12 +256,19 @@ defineProps<{
 .m-mod__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 9pt;
+  gap: 7.5pt;
+}
+
+.m-mod__icon {
+  flex: none;
+  width: 15pt;
+  height: 15pt;
+  color: var(--ui-text-muted);
 }
 
 .m-mod__name {
-  font: 500 10pt var(--font-mono);
+  font-size: 11.25pt;
+  font-weight: 600;
   color: var(--ui-text-highlighted);
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -276,26 +278,6 @@ defineProps<{
   color: var(--m-accent);
 }
 
-/* Переключатель в положении «выключен» — так модуль выглядит после установки */
-.m-mod__switch {
-  position: relative;
-  flex: none;
-  width: 24pt;
-  height: 13.5pt;
-  border-radius: 999pt;
-  background: var(--ui-border-accented);
-}
-
-.m-mod__switch::after {
-  content: '';
-  position: absolute;
-  top: 2.25pt;
-  left: 2.25pt;
-  width: 9pt;
-  height: 9pt;
-  border-radius: 50%;
-  background: var(--ui-bg);
-}
 
 .m-mod__text {
   margin: 0;
@@ -305,14 +287,6 @@ defineProps<{
   color: var(--ui-text);
 }
 
-.m-mod__profile {
-  align-self: flex-start;
-  padding: 1.5pt 6pt;
-  border-radius: 4.5pt;
-  background: var(--m-code-bg);
-  font: 400 9pt var(--font-mono);
-  color: var(--ui-text-muted);
-}
 
 .m-mods__how {
   display: flex;
@@ -331,40 +305,20 @@ defineProps<{
   margin-top: 1.5pt;
 }
 
-.m-pkgs {
-  margin-top: 24pt;
-}
 
-.m-pkgs__title {
-  margin: 0 0 9pt;
-  font-size: 12pt;
-  font-weight: 600;
+.m-mods__how-link {
   color: var(--ui-text-highlighted);
+  text-decoration: underline;
+  text-decoration-color: var(--m-accent);
+  text-underline-offset: 3pt;
 }
 
-.m-pkgs__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6pt;
-}
-
-.m-pkgs__list a {
-  display: inline-block;
-  padding: 3pt 9pt;
-  border: 0.75pt solid var(--ui-border);
-  border-radius: 999pt;
-  font: 400 9.75pt var(--font-mono);
-  color: var(--ui-text);
-  text-decoration: none;
-  background: var(--ui-bg-elevated);
-}
-
-.m-pkgs__list a:hover {
-  border-color: var(--m-accent);
+.m-mods__how-link:hover {
   color: var(--m-accent);
+}
+
+.m-mods__code {
+  margin-top: 24pt;
 }
 
 @media (max-width: 979px) {

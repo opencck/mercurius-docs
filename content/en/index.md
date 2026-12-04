@@ -311,85 +311,78 @@ builtIn:
   note: "Works right after installation"
   items:
     - icon: i-lucide-box
-      title: "Core"
-      text: "The app, PostgreSQL with pgvector and a sandbox for commands"
+      title: "The agent and its database"
+      text: "The agent itself, its database and an isolated environment for commands"
     - icon: i-lucide-send
-      title: "Telegram and WebSocket API"
-      text: "Groups, forum topics, channels, files and buttons"
+      title: "Telegram and a programming interface"
+      text: "Groups, topics, channels, files and buttons; a way to connect other programs"
     - icon: i-lucide-brain
       title: "Memory and nightly sleep"
-      text: "Fact layers, search by meaning, consolidation"
+      text: "Facts with sources, meaning search, a nightly check"
     - icon: i-lucide-calendar-clock
-      title: "Scheduler and projects"
-      text: "Jobs by schedule or signed webhook, quiet hours"
+      title: "Schedule and projects"
+      text: "Jobs on a timer or on a signal, quiet hours"
     - icon: i-lucide-globe
-      title: "Web search and reading"
-      text: "SearXNG, Brave, Tavily or a model with web search"
+      title: "Search and page reading"
+      text: "Several search services or a model with search"
     - icon: i-lucide-puzzle
-      title: "Skills and MCP"
-      text: "Skill catalog; skill-creator and memory-file built in"
+      title: "Skills and outside tools"
+      text: "A skills catalogue; services connected through MCP"
     - icon: i-lucide-terminal
-      title: "SSH and mail"
-      text: "Bundled MCP servers, installed into the sandbox at start"
+      title: "Servers and mail"
+      text: "Ready-made tools for servers and a mailbox"
     - icon: i-lucide-network
       title: "Agent network"
-      text: "A2A with other Mercurius instances and agents"
+      text: "Links with other agents — Mercurius and others"
 optional:
   title: "Modules"
-  note: "Off by default, each in its own container"
-  how: "To switch one on: its submodule, its profile in COMPOSE_PROFILES and its token in .env. The agent gets the tool only while the module answers."
-  offLabel: "Off by default"
+  note: "Added when you need them"
+  how: "Modules are added on the server, in the agent’s shared configuration. Once a module is running, the agent gets its tool."
+  howLink:
+    label: "How to add a module"
+    to: "https://github.com/opencck/mercurius#modules"
   items:
-    - name: mercurius-browser
-      text: "Chromium: pages, clicks, scripts, screenshots"
-      profile: "COMPOSE_PROFILES=browser"
+    - icon: i-lucide-app-window
+      name: "Browser"
+      text: "Opens sites, clicks, fills in forms and takes page snapshots"
       to: https://github.com/opencck/mercurius-browser
-    - name: mercurius-media-docs
-      text: "Text of office documents and PDF; new docx, xlsx, pptx"
-      profile: "COMPOSE_PROFILES=media-docs"
+    - icon: i-lucide-file-text
+      name: "Documents"
+      text: "Reads office documents and PDFs, creates spreadsheets, texts and slides"
       to: https://github.com/opencck/mercurius-media-docs
-    - name: mercurius-media-video
-      text: "Frames and sound of video for models that do not watch video"
-      profile: "COMPOSE_PROFILES=media-video"
+    - icon: i-lucide-film
+      name: "Video"
+      text: "Splits video into frames and sound for models that cannot watch video"
       to: https://github.com/opencck/mercurius-media-video
-    - name: mercurius-whisper
-      text: "Speech recognition on your own machine"
-      profile: "COMPOSE_PROFILES=whisper"
+    - icon: i-lucide-mic
+      name: "Speech recognition"
+      text: "Turns voice messages into text right on your server"
       to: https://github.com/opencck/mercurius-whisper
-    - name: mercurius-claude-code
-      text: "Claude on the owner’s subscription through Claude Code"
-      profile: "COMPOSE_PROFILES=claude-code"
+    - icon: i-simple-icons-anthropic
+      name: "Claude by subscription"
+      text: "Claude models on your subscription, no separate key"
       to: https://github.com/opencck/mercurius-claude-code
-    - name: mercurius-antigravity
-      text: "Google models on the owner’s Antigravity subscription"
-      profile: "COMPOSE_PROFILES=antigravity"
+    - icon: i-simple-icons-googlegemini
+      name: "Google by subscription"
+      text: "Google models on your Antigravity subscription"
       to: https://github.com/opencck/mercurius-antigravity
-    - name: mercurius-llama
-      text: "Local models with llama.cpp"
-      profile: "COMPOSE_PROFILES=llama"
+    - icon: i-lucide-cpu
+      name: "Local models"
+      text: "Models that run on your own server"
       to: https://github.com/opencck/mercurius-llama
-    - name: mercurius-telegram-bot-api
-      text: "Your own Bot API server: files up to 2000 MB"
-      profile: "COMPOSE_PROFILES=telegram-api"
+    - icon: i-lucide-paperclip
+      name: "Large files in Telegram"
+      text: "Your own Telegram server for files up to 2 GB"
       to: https://github.com/opencck/mercurius-telegram-bot-api
-packages:
-  title: "Packages the core is built from"
-  items:
-    - { name: mercurius-llm, to: https://github.com/opencck/mercurius-llm }
-    - { name: mercurius-connectors, to: https://github.com/opencck/mercurius-connectors }
-    - { name: mercurius-messenger, to: https://github.com/opencck/mercurius-messenger }
-    - { name: mercurius-search, to: https://github.com/opencck/mercurius-search }
-    - { name: mercurius-i18n, to: https://github.com/opencck/mercurius-i18n }
-    - { name: mercurius-mcp-client, to: https://github.com/opencck/mercurius-mcp-client }
-    - { name: mercurius-memory, to: https://github.com/opencck/mercurius-memory }
-    - { name: mercurius-todo, to: https://github.com/opencck/mercurius-todo }
-    - { name: mercurius-peer, to: https://github.com/opencck/mercurius-peer }
+code:
+  label: "Mercurius code on GitHub"
+  to: https://github.com/opencck/mercurius
 ---
 #title
-Built in, or one switch away
+Ready-made features and add-on modules
 
 #description
-The core is the app, its database and a sandbox. Heavy parts live in their own repositories and containers, and you switch them on when you need them.
+The essentials work right after installation. Heavy tools — a browser, speech recognition, local models — live separately and are added when you need them.
 ::
 
 ::m-cta
@@ -400,11 +393,11 @@ install:
 github:
   label: Source on GitHub
   to: https://github.com/opencck/mercurius
-note: A server with Docker Compose, about 4 GB of RAM, a Telegram bot and one model key.
+note: You need your own server, a Telegram bot and a key for at least one model. Details are in the installation guide.
 ---
 #title
 Give it wings. Keep the keys.
 
 #description
-Clone, fill in .env, start the containers and write to your bot. If something is missing, /doctor will tell you what.
+Download the Mercurius code from GitHub, put your bot and model key into its settings and start the agent on your server. Then give it tasks in Telegram — it reports on progress and results.
 ::
