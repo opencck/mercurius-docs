@@ -1,15 +1,15 @@
 ---
-title: "Mercurius — 部署在自己服务器上的自主 AI 智能体"
-description: "开源 AI 智能体，运行在你自己的服务器上。通过 Telegram 工作，在沙箱中执行代码和命令，不可逆操作前先征求确认。对令牌和金额有硬性限额。"
+title: "Mercurius — 运行在你自己服务器上的 Telegram 私人 AI 智能体"
+description: "在 Telegram 发一条消息，就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
 source: references/mercurius/README.cn.md@0fc19d22
 seo:
-  title: "自主且安全的 AI 智能体，部署在你自己的服务器上"
-  description: "开源 AI 智能体，运行在你自己的服务器上。通过 Telegram 工作，在沙箱中执行代码和命令，不可逆操作前先征求确认。对令牌和金额有硬性限额。"
+  title: "运行在你自己服务器上的 Telegram 私人 AI 智能体"
+  description: "在 Telegram 发一条消息，就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
   ogImage: https://mercurius.opencck.org/images/og-zh.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
 
-:m-schema{name="Mercurius" description="运行在你自己服务器上的开源自主 AI 智能体，通过 Telegram 工作。" url="https://mercurius.opencck.org/zh-cn"}
+:m-schema{name="Mercurius" description="运行在你自己服务器上的私人 AI 智能体：通过 Telegram 工作，重要步骤前先征求同意。" url="https://mercurius.opencck.org/zh-cn"}
 
 ::m-hero
 ---
@@ -62,9 +62,9 @@ tabs:
         comment: "支出以及密钥和订阅的剩余额度"
 strip:
   - icon: i-simple-icons-opensourceinitiative
-    label: MIT
+    label: "免费、开源"
   - icon: i-lucide-languages
-    label: 多语言
+    label: "用你的语言回答"
   - title: "模型提供商：OpenRouter、OpenAI、Anthropic、Google Gemini、DeepSeek、Moonshot、Qwen、MiniMax、Ollama、Hugging Face、NVIDIA 等 20 多家"
     providers:
       - { icon: i-simple-icons-openrouter, name: OpenRouter }
@@ -80,51 +80,59 @@ strip:
       - { icon: i-simple-icons-nvidia, name: NVIDIA }
     more: "+20"
   - icon: i-simple-icons-modelcontextprotocol
-    label: 服务接入（MCP）
+    label: "接入你的服务"
 ---
 #title
-自主。安全。属于你。
+私人 AI 智能体。为你工作，按你的规则
 
 #description
-Mercurius 是一个开源智能体，运行在你的服务器上，通过 Telegram 工作：查找信息、编写代码、维护服务器和项目、按计划执行任务。遇到无法撤销的操作时会先问你，而你设定的任务和支出上限能防止卡住的任务变成一张账单。
+像对助理一样在 Telegram 里给 Mercurius 发消息：查找和比较、梳理文档、提醒事项、起草帖子、检查网站。它会把事情做完，每个重要步骤前都先问你，花费绝不超过你允许的额度。
 ::
 
 ::m-audience
 ---
 items:
-  - icon: i-lucide-server-cog
-    who: 开发者和运维
-    title: 你在维护服务器和项目
-    text: "在 Telegram 里交代：更新服务器上的软件、检查网站、查明错误原因。你服务器上的每条命令都会等待你的确认，并记入日志。"
-  - icon: i-lucide-users
-    who: 小团队
-    title: 一个智能体，全员共用
-    text: "每位参与者有各自的权限、限额、项目和记忆。在群聊里，项目可以有自己的话题。陌生人需等待你的决定。"
-  - icon: i-lucide-calendar-clock
-    who: 例行工作
-    title: 每天重复的事
-    text: "按计划或按其他系统的信号执行任务。结果发回布置任务的聊天，夜间报告不会吵醒你——会等到免打扰时段结束。"
-  - icon: i-lucide-key-round
-    who: 重视数据安全
-    title: 密钥不交给别人的服务
-    text: "智能体运行在你的服务器上。密码和密钥也存放在那里，模型只看到它们的名称，看不到值。只使用你选择的模型。"
+  - icon: i-lucide-briefcase
+    who: "企业主"
+    title: "业务尽在掌握"
+    text: "按时把晨报发到工作群；团队里每人都有自己的权限和支出上限；频道帖子只在你同意后发布。"
+  - icon: i-lucide-megaphone
+    who: "营销人员"
+    title: "从创意到发布"
+    text: "查找并比较竞争对手，制作表格或演示文稿，起草帖子，经你批准后发布到频道。"
+  - icon: i-lucide-palette
+    who: "设计师"
+    title: "参考资料和需求文档"
+    text: "浏览网站并截取页面，梳理客户的 PDF 需求文档，把示例汇集到一份文档中。"
+  - icon: i-lucide-code
+    who: "开发者"
+    title: "在聊天里管理服务器和代码"
+    text: "更新程序、检查网站、排查错误。你服务器上的每条命令都要等你确认，并记录在日志中。"
+  - icon: i-lucide-graduation-cap
+    who: "学习和研究的人"
+    title: "带来源的答案"
+    text: "同时使用多个搜索服务，阅读文章和文档，整理主题摘要——并记住已经找到的内容。"
+  - icon: i-lucide-house
+    who: "个人和家庭"
+    title: "少操心小事"
+    text: "在合适的时间提醒重要事项，查找并比较商品，梳理语音消息，在网站上填写表单。"
 notFor:
-  text: "如果你需要不依赖服务器的笔记本助手，或其他即时通讯工具，它并不合适：Mercurius 运行在服务器上，通过 Telegram 和自己的编程接口交流。"
+  text: "如果你需要不依赖自己服务器的助手，或使用其他聊天软件，它并不适合：Mercurius 运行在服务器上，通过 Telegram 交流。"
   link:
-    label: 与 OpenClaw 和 Hermes Agent 对比
+    label: "Mercurius 与 OpenClaw、Hermes Agent 有何不同"
     to: /zh-cn/compare/agents
 ---
 #title
-Mercurius 适合谁
+适合任何工作的助手
 
 #description
-适合拥有自己服务器、想在聊天里交代工作的人——无需把密钥交给别人的服务，也始终清楚智能体在做什么。
+企业主、营销人员、设计师、开发者，或只是想让日子轻松一点的人——Mercurius 替你承担那些不值得花时间的事。在 Telegram 里写一句就行。
 ::
 
 ::m-features
 ---
 more:
-  label: 阅读简介
+  label: "工作原理"
   to: /zh-cn/getting-started/introduction
 items:
   - icon: i-lucide-repeat
@@ -160,10 +168,10 @@ items:
     to: /zh-cn/agent/system-prompt
 ---
 #title
-Mercurius 能做什么
+交给它，你去忙自己的事
 
 #description
-智能体为你做的主要工作。如何设置见文档。
+Mercurius 会自己把任务拆成步骤、选择工具，并带着结果回来。它能做的事如下。
 ::
 
 ::m-memory
@@ -177,26 +185,40 @@ layers:
   - { tone: search, title: 历史与经验, text: "过往对话和有效做法——需要时才调取" }
 steps:
   - icon: i-lucide-file-check
-    title: 记住事实，而不是复述
+    title: "记住事实，而不是复述"
     text: "每条陈述单独保存：来源、可信程度以及如何变化。你说过的话比智能体的推断更有分量，出过错的事实会失去可信度。"
   - icon: i-lucide-users
-    title: 按人和项目分开
+    title: "按人和项目分开"
     text: "每个人、每个项目都有自己的记忆区域。智能体在一次对话中了解到的内容，不会出现在别人的对话里。"
   - icon: i-lucide-filter
-    title: 只带上需要的内容
-    text: "每一步之前，智能体按词语和语义搜索，只把与任务相关的内容交给模型。多余的内容既不会推高账单，也不会干扰模型。语义搜索在你的服务器上运行——记忆文本不会发给外部服务。"
+    title: "只为任务汇集需要的内容"
+    text: "每一步之前，智能体会把你的规则、个人资料、项目卡片，以及与当前工作相关的事实和过往对话放在一起。它在你服务器上的数据库中按词语和语义搜索——记忆文本不会发给外部服务。"
   - icon: i-lucide-moon-star
-    title: 夜间整理
-    text: "开启夜间睡眠后，智能体会找出重复和矛盾——例如同一个人对应两个不同的城市。删除或修改什么由你决定；它的规则不会被改动。"
+    title: "夜间巩固重要内容"
+    text: "开启夜间睡眠后，智能体会找出重复和矛盾——例如同一个人对应两个不同的城市——并把你在不同日子反复提到的内容转入长期记忆。删除或修改什么由你决定；它的规则不会被改动。"
+compare:
+  caption: "不同智能体的记忆是如何设计的"
+  products: ["Mercurius", "OpenClaw", "Hermes Agent"]
+  rows:
+    - label: "如何保存"
+      values: ["带来源、可信度和变更历史的独立事实", "文件中的笔记和每日记录", "两个小文件——笔记和个人资料；独立事实只能通过外部插件"]
+    - label: "按人和项目分开"
+      values: ["是：每个人和每个项目都有自己的记忆", "未说明", "未说明"]
+    - label: "交给模型的内容"
+      values: ["规则、个人资料、项目，以及只与消息相关的事实", "搜索到的笔记片段", "每次请求都带上两个完整文件，并可搜索过往对话"]
+    - label: "语义搜索"
+      values: ["在你的服务器上，无需外部服务", "默认通过外部服务，也可在自己的服务器上运行", "只能通过外部插件"]
+    - label: "夜间处理"
+      values: ["找出重复和矛盾；有争议的由你决定", "默认开启，把重要内容转入记忆文件", "通过单独的插件"]
 links:
   - { label: 记忆层, to: /zh-cn/memory/layers }
   - { label: 夜间睡眠, to: /zh-cn/memory/sleep }
 ---
 #title
-Mercurius 如何记忆
+记得你、你的事务和你们的约定
 
 #description
-记忆决定了智能体带着什么开始每项任务。Mercurius 保存的不是对话复述，而是带来源和可信度的独立事实——每一步之前只取与工作相关的内容。
+不必反复说同样的话。Mercurius 记住关于你和你项目的事实，每项任务只带上需要的内容，夜间整理记忆。记忆决定了智能体工作的准确程度，所以它的设计比其他智能体更深入。
 ::
 
 ::m-dialog
@@ -207,67 +229,67 @@ chatLabel: 在 Telegram 中与 Mercurius 对话的示例
 bot:
   name: Mercurius
   status: 机器人
-task: 更新 prod 上的 nginx，并检查网站是否仍能访问。
-plan: 计划：检查当前版本，升级软件包，重新加载 nginx，请求首页。升级需要访问 `prod` 服务器。
+task: "写一篇“周日前全场八折”的帖子，并发布到店铺频道。"
+plan: "计划：撰写文案、拟定标题，发布到“店铺”频道。发布只在你确认后进行。"
 approval:
   title: 需要确认
-  command: ssh prod — apt-get install --only-upgrade nginx
+  command: "发布到“店铺”频道：“周日前全场八折……”"
   allow: 允许
   always: 始终允许
   deny: 拒绝
-result: 完成。nginx 已升级并重新加载，首页返回 200。命令及其输出已记入服务器日志。
+result: "完成。帖子已发布到“店铺”频道。"
 points:
-  - "推送代码、服务器命令、上传文件、频道发帖和携带密码的请求，都会等待你的确认。"
-  - "“始终允许”只记住对这一操作和这一目标的许可。"
-  - "服务器上的每条命令都会按规则检查并记入日志。"
+  - "发帖、发送文件和代码、服务器命令以及带密码的请求，都会等待你的确认。"
+  - "“始终允许”只适用于这一操作和这一目标，而不是全部。"
+  - "你服务器上的每条命令都会按规则检查并记录在日志中。"
 ---
 #title
-钥匙在你手里
+重要步骤，只在你同意后执行
 
 #description
-安全的部分由 Mercurius 自己完成。一旦某一步要触及外部——推送代码、在服务器上执行命令、发送请求——它会把要做的事原样展示给你，然后等待。
+日常工作 Mercurius 自己完成。在无法撤销的操作之前——发布、发送、修改服务器——它会展示准备做什么，并等待你的答复。
 ::
 
 ::m-route
 ---
-diagramLabel: Mercurius 的工作方式：你在 Telegram 或通过 WebSocket API 发消息；Mercurius 规划并执行；不可逆的操作需经你确认；它在沙箱、你的服务器、互联网上工作，并使用你选择的模型。
+diagramLabel: "Mercurius 的工作方式：你在 Telegram 或自己的应用里发消息；Mercurius 规划并执行；不可逆的步骤等待你的确认；工作在智能体自己的工作区、你的服务器、互联网上进行，并使用你选定的 AI 模型。"
 you:
-  title: 你
-  text: Telegram 或 WebSocket API
+  title: "你"
+  text: "Telegram 或你的应用"
 core:
-  title: Mercurius
-  text: 规划、记忆、委派
-gate: 你的确认
+  title: "Mercurius"
+  text: "规划、记忆、分配工作"
+gate: "你的确认"
 targets:
-  - title: 沙箱
-    text: 命令与文件，受限额约束
-  - title: 你的服务器
-    text: 按规则执行命令，并记录日志
-  - title: 互联网
-    text: 搜索、网页、浏览器
-  - title: 模型
-    text: 按角色，从经济到强大
+  - title: "智能体工作区"
+    text: "独立且受保护，在你设定的限额内"
+  - title: "你的服务器"
+    text: "只执行允许的命令，全部记录"
+  - title: "互联网"
+    text: "搜索、网站、文档"
+  - title: "AI 模型"
+    text: "简单的交给便宜的，困难的交给强大的"
 ---
 #title
-在聊天与服务器之间传信的使者
+你与事务之间的信使
 
 #description
-就像标志上那双飞翼凉鞋的主人——信使之神，Mercurius 在不同世界之间传递差事：从你的 Telegram 到沙箱、你的服务器、互联网和模型，再把结果带回来。一切都运行在你的服务器上。
+就像标志上那位穿着带翼凉鞋的神，Mercurius 来回传递差事：你在 Telegram 里写下需求，它自己判断需要做什么——上网搜索、处理文件、登录你的服务器或询问合适的 AI 模型——然后带回结果。
 ::
 
 ::m-providers
 ---
 groups:
-  - title: 通过密钥接入的模型提供商
-    names: [OpenRouter, OpenAI, Anthropic, Google Gemini, Vertex AI, AWS Bedrock, Moonshot, DeepSeek, xAI, Z.ai, DashScope, MiniMax, Groq, Nous, NVIDIA, Hugging Face, Fireworks, DeepInfra, Novita, Ollama, 任何兼容 OpenAI 的接口]
-  - title: 订阅
+  - title: "使用密钥"
+    names: [OpenRouter, OpenAI, Anthropic, Google Gemini, Vertex AI, AWS Bedrock, Moonshot, DeepSeek, xAI, Z.ai, DashScope, MiniMax, Groq, Nous, NVIDIA, Hugging Face, Fireworks, DeepInfra, Novita, Ollama, 以及其他兼容服务]
+  - title: "使用你的订阅"
     names: [通过 Claude Code 使用 Claude, Kimi Code, Antigravity, 通过 Codex 使用 ChatGPT, GitHub Copilot]
 ---
 #title
-任何模型，只用你允许的
+最好的 AI 模型，由你选择
 
 #description
-把模型分门别类——经济、主力、强力、视觉、语音、搜索。Mercurius 针对每个请求在你的列表内挑选，绝不调用你没有指定的模型。你的密钥和订阅的剩余额度可直接在聊天中查看。
+ChatGPT、Claude、Gemini、DeepSeek 等众多模型——用密钥，或用你已有的订阅。Mercurius 把简单任务交给便宜的模型，把困难任务交给强大的模型，绝不使用你没有选定的模型，并在聊天中显示账户还剩多少。
 ::
 
 ::m-compare
@@ -278,10 +300,10 @@ more:
 criterionLabel: Mercurius、OpenClaw 与 Hermes Agent 对比
 ---
 #title
-智能体真正的差别在哪里
+为什么选择 Mercurius，而不是其他智能体
 
 #description
-智能体可以访问服务器、资金和其他人。我们用同样的问题比较了 Mercurius、OpenClaw 和 Hermes Agent——从高风险操作的确认到记忆。在其他智能体的文档中没找到的内容，我们如实写明：“未见说明”。
+人们把资金、数据和服务器访问权交给智能体。我们按同样的问题比较了 Mercurius、OpenClaw 和 Hermes Agent。在其他智能体的文档中没有找到的内容，我们如实标注为“未说明”。
 ::
 
 ::m-agents
@@ -289,19 +311,19 @@ criterionLabel: Mercurius、OpenClaw 与 Hermes Agent 对比
 commands:
   - label: Claude Code
     cmd: claude mcp add --transport http mercurius-docs https://mercurius.opencck.org/mcp
-  - label: 任意 MCP 客户端
+  - label: "任何支持 MCP 的助手"
     cmd: https://mercurius.opencck.org/mcp
 links:
-  - label: /llms.txt
+  - label: "给 AI 的文档——简版"
     to: /llms.txt
-  - label: /llms-full.txt
+  - label: "给 AI 的文档——完整版"
     to: /llms-full.txt
 ---
 #title
-把文档接入你的助手
+安装有疑问？问你自己的 AI 助手
 
 #description
-Mercurius 有详细的文档，你可以通过 MCP（让助手接入外部资料的通用方式）把它接入你的 AI 助手。这样助手就能自己查到如何安装和配置 Mercurius。
+Mercurius 有详细的文档。把它接入你的 AI 助手，助手就会告诉你如何安装和配置智能体。任何支持 MCP 的助手都可以——MCP 是接入外部资料的通用标准。
 ::
 
 ::m-modules
@@ -314,8 +336,8 @@ builtIn:
       title: "智能体及其数据库"
       text: "智能体本身、数据库以及执行命令的隔离环境"
     - icon: i-lucide-send
-      title: "Telegram 和编程接口"
-      text: "群组、话题、频道、文件和按钮；可接入其他程序"
+      title: "Telegram 和你的应用"
+      text: "群组、话题、频道、文件和按钮；可接入你的程序"
     - icon: i-lucide-brain
       title: "记忆和夜间睡眠"
       text: "带来源的事实、语义搜索、夜间检查"
@@ -327,7 +349,7 @@ builtIn:
       text: "多个搜索服务或带搜索功能的模型"
     - icon: i-lucide-puzzle
       title: "技能和外部工具"
-      text: "技能目录；通过 MCP 接入服务"
+      text: "技能目录，并可接入你的服务"
     - icon: i-lucide-terminal
       title: "服务器和邮件"
       text: "用于服务器和邮箱的现成工具"
@@ -379,10 +401,10 @@ code:
   to: https://github.com/opencck/mercurius
 ---
 #title
-现成功能和可接入模块
+核心功能即刻可用，其余按需添加
 
 #description
-核心功能安装后即可使用。较重的工具——浏览器、语音识别、本地模型——独立运行，需要时再接入。
+主要功能安装后即可使用。附加模块——浏览器、文档、语音识别、本地模型——在需要时于服务器上接入。
 ::
 
 ::m-cta
@@ -393,7 +415,7 @@ install:
 github:
   label: GitHub 源码
   to: https://github.com/opencck/mercurius
-note: 你需要自己的服务器、一个 Telegram 机器人，以及至少一个模型的密钥。详情见安装说明。
+note: 你需要自己的服务器、一个 Telegram 机器人，以及至少一个 AI 模型的密钥。分步说明见文档。
 ---
 #title
 给它翅膀，钥匙留给自己。

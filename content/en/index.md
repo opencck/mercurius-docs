@@ -1,15 +1,15 @@
 ---
-title: "Mercurius — self-hosted autonomous AI agent in Telegram"
-description: "Open-source AI agent on your own server, driven from Telegram. Runs commands in a sandbox, asks before anything irreversible, keeps hard limits on spend."
+title: "Mercurius — a personal AI agent in Telegram on your own server"
+description: "Hand off search, documents, posts, reminders and servers with a Telegram message. Runs on your own server and asks before important steps."
 source: references/mercurius/README.md@0fc19d22
 seo:
-  title: "Autonomous, secure AI agent on your own server"
-  description: "Open-source AI agent on your own server, driven from Telegram. Runs commands in a sandbox, asks before anything irreversible, keeps hard limits on spend."
+  title: "A personal AI agent in Telegram on your own server"
+  description: "Hand off search, documents, posts, reminders and servers with a Telegram message. Runs on your own server and asks before important steps."
   ogImage: https://mercurius.opencck.org/images/og-en.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
 
-:m-schema{name="Mercurius" description="Open-source autonomous AI agent on your own server, working through Telegram." url="https://mercurius.opencck.org/en"}
+:m-schema{name="Mercurius" description="A personal AI agent on your own server: works through Telegram and asks before important steps." url="https://mercurius.opencck.org/en"}
 
 ::m-hero
 ---
@@ -62,9 +62,9 @@ tabs:
         comment: "spend and what is left on keys and subscriptions"
 strip:
   - icon: i-simple-icons-opensourceinitiative
-    label: MIT
+    label: "Free, open source"
   - icon: i-lucide-languages
-    label: Multilingual
+    label: "Speaks your language"
   - title: "Model providers: OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Moonshot, Qwen, MiniMax, Ollama, Hugging Face, NVIDIA and 20 more"
     providers:
       - { icon: i-simple-icons-openrouter, name: OpenRouter }
@@ -80,51 +80,59 @@ strip:
       - { icon: i-simple-icons-nvidia, name: NVIDIA }
     more: "+20"
   - icon: i-simple-icons-modelcontextprotocol
-    label: Service connectors (MCP)
+    label: "Connects your services"
 ---
 #title
-Autonomous. Secure. Yours.
+A personal AI agent. Works for you — by your rules
 
 #description
-Mercurius is an open-source agent that lives on your server and works through Telegram: it researches, writes code, looks after servers and projects, and runs jobs on a schedule. Before anything that cannot be undone it asks you, and the task and spending limits you set keep a stuck task from turning into a bill.
+Message Mercurius in Telegram the way you would an assistant: find and compare, go through a document, remind you of something, draft a post, check a website. It sees the job through, asks before every important step and spends exactly as much as you allow.
 ::
 
 ::m-audience
 ---
 items:
-  - icon: i-lucide-server-cog
-    who: Developers and admins
-    title: You run servers and projects
-    text: "Ask from Telegram: update software on a server, check the site, get to the bottom of an error. Every command on your servers waits for your confirmation and stays in the log."
-  - icon: i-lucide-users
-    who: Small teams
-    title: One agent for everyone
-    text: "Each participant gets their own permissions, limits, projects and memory. In a group chat a project can have its own topic. Strangers wait for your decision."
-  - icon: i-lucide-calendar-clock
-    who: Recurring work
-    title: The same job every day
-    text: "Jobs on a schedule or on a signal from another system. The result lands in the chat where the job was set, and a night-time report will not wake you — it waits for quiet hours to end."
-  - icon: i-lucide-key-round
-    who: Careful with data
-    title: Your keys stay with you
-    text: "The agent runs on your server. Passwords and keys are stored there too, and the model sees only their names, not their values. Only the models you chose are used."
+  - icon: i-lucide-briefcase
+    who: "Business owners"
+    title: "The business under watch"
+    text: "A morning report in the work chat on schedule, a team where everyone has their own permissions and spending ceiling, channel posts only after your yes."
+  - icon: i-lucide-megaphone
+    who: "Marketers"
+    title: "From idea to publication"
+    text: "Find and compare competitors, build a spreadsheet or slides, draft a post and publish it in the channel once you approve."
+  - icon: i-lucide-palette
+    who: "Designers"
+    title: "References and briefs"
+    text: "Go through websites and take page snapshots, take apart a client brief from a PDF, gather examples into one document."
+  - icon: i-lucide-code
+    who: "Developers"
+    title: "Servers and code from the chat"
+    text: "Update a program, check a website, dig into an error. Every command on your servers waits for confirmation and stays in the log."
+  - icon: i-lucide-graduation-cap
+    who: "Students and researchers"
+    title: "Answers with sources"
+    text: "Search across several search services at once, read articles and documents, get a summary of a topic — and memory of what was already found."
+  - icon: i-lucide-house
+    who: "You and your family"
+    title: "Fewer small chores"
+    text: "A reminder about what matters at the right time, finding and comparing products, going through a voice message, filling in a form on a website."
 notFor:
-  text: "Not a fit if you want a helper on a laptop without a server, or in another messenger: Mercurius runs on a server and talks through Telegram and its own programming interface."
+  text: "Not a fit if you need an assistant without your own server or in another messenger: Mercurius runs on a server and talks through Telegram."
   link:
-    label: Compare with OpenClaw and Hermes Agent
+    label: "How Mercurius differs from OpenClaw and Hermes Agent"
     to: /en/compare/agents
 ---
 #title
-Who Mercurius is for
+An assistant for any kind of work
 
 #description
-People with their own server and work they want to hand off from a chat — without giving their keys to someone else's service or losing sight of what the agent does.
+Business owner, marketer, designer, developer or someone who simply wants a lighter day — Mercurius takes on what is not worth your time. Just write in Telegram.
 ::
 
 ::m-features
 ---
 more:
-  label: Read the introduction
+  label: "How it works"
   to: /en/getting-started/introduction
 items:
   - icon: i-lucide-repeat
@@ -160,10 +168,10 @@ items:
     to: /en/agent/system-prompt
 ---
 #title
-What Mercurius can do
+Hand it off — and get on with your day
 
 #description
-The main things the agent does for you. How to set them up is in the documentation.
+Mercurius breaks a task into steps, picks the tools and comes back with the result. Here is what it can do.
 ::
 
 ::m-memory
@@ -177,26 +185,40 @@ layers:
   - { tone: search, title: History and experience, text: "Past conversations and techniques that worked — when needed" }
 steps:
   - icon: i-lucide-file-check
-    title: Remembers facts, not retellings
+    title: "Remembers facts, not retellings"
     text: "Each statement is stored on its own: where it came from, how far it can be trusted and how it changed. What you said weighs more than what the agent inferred, and a fact that let it down loses trust."
   - icon: i-lucide-users
-    title: Separate for people and projects
+    title: "Separate for people and projects"
     text: "Each person and each project has its own memory area. What the agent learned in one conversation does not surface in someone else's."
   - icon: i-lucide-filter
-    title: Brings only what is needed
-    text: "Before every step the agent searches by words and by meaning and gives the model only what relates to the task. Nothing extra inflates the bill or confuses the model. Meaning search runs on your server — memory texts are not sent to an outside service."
+    title: "Assembles only what the task needs"
+    text: "Before every step the agent puts together your rules, profile, the project card and only the facts and past conversations that relate to the job. It searches by words and by meaning in a database on your server — memory texts are not sent to an outside service."
   - icon: i-lucide-moon-star
-    title: Tidies up at night
-    text: "With nightly sleep on, the agent finds duplicates and contradictions — say, two different cities for one person. You decide what to remove or fix; its rules are left untouched."
+    title: "Locks in what matters at night"
+    text: "With nightly sleep on, the agent finds duplicates and contradictions — say, two different cities for one person — and moves into long-term memory what you repeated on different days. You decide what to remove or fix; its rules are left untouched."
+compare:
+  caption: "How memory works in different agents"
+  products: ["Mercurius", "OpenClaw", "Hermes Agent"]
+  rows:
+    - label: "How it is stored"
+      values: ["Separate facts with a source, trust and change history", "Notes in files and daily entries", "Two small files — notes and a profile; separate facts only through outside plugins"]
+    - label: "Separate for people and projects"
+      values: ["Yes: every person and project has its own memory", "Not described", "Not described"]
+    - label: "What reaches the model"
+      values: ["Rules, profile, project and only the facts that relate to the message", "Note fragments found by search", "Both files in full in every request, plus search over past conversations"]
+    - label: "Search by meaning"
+      values: ["On your server, no outside service", "Through an outside service by default; can run on your own server", "Only through outside plugins"]
+    - label: "Nightly processing"
+      values: ["Finds duplicates and contradictions; you settle disputed changes", "On by default, moves what matters into the memory file", "Through a separate plugin"]
 links:
   - { label: Memory layers, to: /en/memory/layers }
   - { label: Nightly sleep, to: /en/memory/sleep }
 ---
 #title
-How Mercurius remembers
+Remembers you, your work and what you agreed
 
 #description
-Memory decides what the agent brings to every task. Mercurius keeps not retellings of conversations but separate facts with a source and a level of trust — and before each step takes only what relates to the job.
+No need to repeat yourself. Mercurius remembers facts about you and your projects, takes only what is needed into each task and tidies its memory at night. Memory decides how accurately the agent works — so it is built deeper than in other agents.
 ::
 
 ::m-dialog
@@ -207,67 +229,67 @@ chatLabel: Example conversation with Mercurius in Telegram
 bot:
   name: Mercurius
   status: bot
-task: Update nginx on prod and check the site still answers.
-plan: "Plan: check the current version, upgrade the package, reload nginx, request the home page. The upgrade needs access to the `prod` server."
+task: "Write a post about 20% off until Sunday and publish it in the shop channel."
+plan: "Plan: write the text, pick a headline and publish it in the “Shop” channel. Publishing happens only after your confirmation."
 approval:
   title: Approval needed
-  command: ssh prod — apt-get install --only-upgrade nginx
+  command: "Post to the “Shop” channel: “20% off everything until Sunday…”"
   allow: Allow
   always: Allow always
   deny: Deny
-result: Done. nginx is upgraded and reloaded, the home page answers 200. The command and its output are in the server log.
+result: "Done. The post is published in the “Shop” channel."
 points:
-  - "Pushing code, commands on servers, uploads, channel posts and requests with passwords wait for your confirmation."
-  - "“Allow always” remembers the permission only for that action and that target."
-  - "Every command on a server is checked against rules and written to a log."
+  - "Posts, sending files and code, commands on servers and requests with passwords wait for your confirmation."
+  - "“Always allow” covers only this action and this target, not everything at once."
+  - "Every command on your servers is checked against rules and written to a log."
 ---
 #title
-You keep the keys
+Important steps — only with your consent
 
 #description
-Mercurius does the safe part on its own. When a step would touch the outside world — push code, run a command on a server, send a request — it shows you exactly what it wants to do and waits.
+Mercurius does routine work on its own. Before anything that cannot be undone — publishing, sending, changing something on a server — it shows exactly what it is about to do and waits for your answer.
 ::
 
 ::m-route
 ---
-diagramLabel: "How Mercurius works: you write in Telegram or over the WebSocket API; Mercurius plans and works; irreversible actions pass your approval; it works in a sandbox, on your servers, on the web and with models of your choice."
+diagramLabel: "How Mercurius works: you write in Telegram or in your own app; Mercurius plans and works; irreversible steps wait for your confirmation; the work happens in the agent’s own workspace, on your servers, on the web and with the AI models you chose."
 you:
-  title: You
-  text: Telegram or the WebSocket API
+  title: "You"
+  text: "Telegram or your own app"
 core:
-  title: Mercurius
-  text: plans, remembers, delegates
-gate: your approval
+  title: "Mercurius"
+  text: "plans, remembers, shares out work"
+gate: "your confirmation"
 targets:
-  - title: Sandbox
-    text: commands and files, in limits
-  - title: Your servers
-    text: commands by rules, with a log
-  - title: Web
-    text: search, pages, browser
-  - title: Models
-    text: by role, cheap to strong
+  - title: "Agent workspace"
+    text: "separate and protected, within your limits"
+  - title: "Your servers"
+    text: "only allowed commands, all logged"
+  - title: "The web"
+    text: "search, websites, documents"
+  - title: "AI models"
+    text: "simple jobs to cheap ones, hard ones to strong ones"
 ---
 #title
-A messenger between your chat and your servers
+The messenger between you and your work
 
 #description
-Like the god whose winged sandals are on its logo, Mercurius carries errands between worlds: from your Telegram to a sandbox, your servers, the web and the models — and brings back the result. Everything runs on your server.
+Like the god whose winged sandals are on its logo, Mercurius carries errands back and forth: you write in Telegram, it decides what is needed — search the web, work with files, go to your server or ask a suitable AI model — and brings back the result.
 ::
 
 ::m-providers
 ---
 groups:
-  - title: Model providers by key
-    names: [OpenRouter, OpenAI, Anthropic, Google Gemini, Vertex AI, AWS Bedrock, Moonshot, DeepSeek, xAI, Z.ai, DashScope, MiniMax, Groq, Nous, NVIDIA, Hugging Face, Fireworks, DeepInfra, Novita, Ollama, any OpenAI-compatible]
-  - title: Subscriptions
+  - title: "With a key"
+    names: [OpenRouter, OpenAI, Anthropic, Google Gemini, Vertex AI, AWS Bedrock, Moonshot, DeepSeek, xAI, Z.ai, DashScope, MiniMax, Groq, Nous, NVIDIA, Hugging Face, Fireworks, DeepInfra, Novita, Ollama, and other compatible services]
+  - title: "With your subscription"
     names: [Claude via Claude Code, Kimi Code, Antigravity, ChatGPT via Codex, GitHub Copilot]
 ---
 #title
-Any model. Only the ones you allow.
+The best AI models — your choice
 
 #description
-Put models into categories — cheap, main, strong, vision, speech, search. Mercurius picks inside your lists for each request and never calls a model you did not name. What is left on your keys and subscriptions is visible right in the chat.
+ChatGPT, Claude, Gemini, DeepSeek and many more — with a key or with a subscription you already have. Mercurius gives simple tasks to inexpensive models and hard ones to strong models, never uses a model you did not choose, and shows in the chat how much is left on your account.
 ::
 
 ::m-compare
@@ -278,10 +300,10 @@ more:
 criterionLabel: Comparison of Mercurius, OpenClaw and Hermes Agent
 ---
 #title
-Where agents really differ
+Why Mercurius and not another agent
 
 #description
-Agents get access to servers, money and other people. We compared Mercurius with OpenClaw and Hermes Agent on the same questions — from confirming risky actions to memory. Where we did not find something in another agent's documentation, we say so: “not described”.
+An agent is trusted with money, data and server access. We compared Mercurius with OpenClaw and Hermes Agent on the same questions. Where we did not find something in another agent, we say so honestly: “not described”.
 ::
 
 ::m-agents
@@ -289,19 +311,19 @@ Agents get access to servers, money and other people. We compared Mercurius with
 commands:
   - label: Claude Code
     cmd: claude mcp add --transport http mercurius-docs https://mercurius.opencck.org/mcp
-  - label: Any MCP client
+  - label: "Any assistant with MCP"
     cmd: https://mercurius.opencck.org/mcp
 links:
-  - label: /llms.txt
+  - label: "Docs for AI — short"
     to: /llms.txt
-  - label: /llms-full.txt
+  - label: "Docs for AI — full"
     to: /llms-full.txt
 ---
 #title
-Connect the documentation to your assistant
+Questions about installing? Ask your own AI assistant
 
 #description
-Mercurius has detailed documentation, and you can connect it to your AI assistant through MCP — the common way to give assistants outside sources. Then your assistant finds on its own how to install and set up Mercurius.
+Mercurius has detailed documentation. Connect it to your AI assistant and it will tell you how to install and set up the agent. Any assistant with MCP support works — MCP is a common standard for connecting outside sources.
 ::
 
 ::m-modules
@@ -314,8 +336,8 @@ builtIn:
       title: "The agent and its database"
       text: "The agent itself, its database and an isolated environment for commands"
     - icon: i-lucide-send
-      title: "Telegram and a programming interface"
-      text: "Groups, topics, channels, files and buttons; a way to connect other programs"
+      title: "Telegram and your apps"
+      text: "Groups, topics, channels, files and buttons; a way to connect your programs"
     - icon: i-lucide-brain
       title: "Memory and nightly sleep"
       text: "Facts with sources, meaning search, a nightly check"
@@ -327,7 +349,7 @@ builtIn:
       text: "Several search services or a model with search"
     - icon: i-lucide-puzzle
       title: "Skills and outside tools"
-      text: "A skills catalogue; services connected through MCP"
+      text: "A skills catalogue and a way to connect your services"
     - icon: i-lucide-terminal
       title: "Servers and mail"
       text: "Ready-made tools for servers and a mailbox"
@@ -379,10 +401,10 @@ code:
   to: https://github.com/opencck/mercurius
 ---
 #title
-Ready-made features and add-on modules
+The essentials at once. The rest when you need it
 
 #description
-The essentials work right after installation. Heavy tools — a browser, speech recognition, local models — live separately and are added when you need them.
+The main features work right after installation. Add-on modules — a browser, documents, speech recognition, local models — are added on the server when you need them.
 ::
 
 ::m-cta
@@ -393,7 +415,7 @@ install:
 github:
   label: Source on GitHub
   to: https://github.com/opencck/mercurius
-note: You need your own server, a Telegram bot and a key for at least one model. Details are in the installation guide.
+note: You will need your own server, a Telegram bot and a key for at least one AI model. Step-by-step instructions are in the docs.
 ---
 #title
 Give it wings. Keep the keys.

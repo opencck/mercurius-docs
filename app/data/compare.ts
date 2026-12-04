@@ -27,12 +27,12 @@ export const rows: Row[] = [
   {
     criterion: { en: 'Where commands run', ru: 'Где выполняются команды', zh: '命令在哪里运行' },
     benefit: {
-      en: 'The agent’s commands cannot reach the whole system, and one heavy task cannot take over the server.',
-      ru: 'Команды агента не получают доступ ко всей системе, а одна тяжёлая задача не займёт весь сервер.',
-      zh: '智能体的命令无法触及整个系统，一个繁重的任务也不会占满服务器。',
+      en: 'If a command goes wrong or turns out harmful, it cannot touch your system or the agent’s data, and one heavy task cannot take over the server.',
+      ru: 'Если команда ошибётся или окажется вредной, она не тронет вашу систему и данные агента, а тяжёлая задача не займёт весь сервер.',
+      zh: '即使命令出错或有害，也碰不到你的系统和智能体的数据，繁重的任务也不会占满服务器。',
     },
     values: [
-      { en: 'Always in a separate isolated environment with its own limits on processor, memory, processes and disk', ru: 'Всегда в отдельной изолированной среде со своими пределами процессора, памяти, процессов и диска', zh: '始终在独立的隔离环境中运行，处理器、内存、进程和磁盘各有限额' },
+      { en: 'Always in a separate isolated environment without special privileges; each person has their own folder; own limits on processor, memory, processes and disk', ru: 'Всегда в отдельной изолированной среде без особых прав; у каждого человека своя папка; свои пределы процессора, памяти, процессов и диска', zh: '始终在独立的隔离环境中运行，没有特殊权限；每人有自己的文件夹；处理器、内存、进程和磁盘各有限额' },
       { en: 'Isolation is off by default; when on, resource limits are not described', ru: 'Изоляция по умолчанию выключена; пределы ресурсов при включении не описаны', zh: '隔离默认关闭；开启后的资源限额未见说明' },
       { en: 'On the machine itself by default; isolation is optional', ru: 'По умолчанию на самой машине; изоляция — по желанию', zh: '默认直接在本机运行；隔离为可选' },
     ],
@@ -58,9 +58,9 @@ export const rows: Row[] = [
       zh: '卡住的任务会自行停止，账单不会超过你设定的上限。',
     },
     values: [
-      { en: 'Steps, tokens and time per task, time per tool; money per day and month for the agent and per day for each person', ru: 'Шаги, токены и время на задачу, время на инструмент; деньги в сутки и месяц на агента и в сутки на каждого человека', zh: '每个任务的步数、令牌和时间，每个工具的时间；智能体每日和每月金额、每人每日金额' },
-      { en: 'Time per attempt and per tool; stops on repeated identical calls; money limits not described', ru: 'Время на попытку и на инструмент; остановка на повторяющихся вызовах; денежные пределы не описаны', zh: '每次尝试和每个工具的时间；重复调用时停止；金额上限未见说明' },
-      { en: 'Steps per task, optional time limit; token and money limits not described', ru: 'Шаги на задачу, время — по желанию; пределы токенов и денег не описаны', zh: '每个任务的步数，可选时间限制；令牌和金额上限未见说明' },
+      { en: 'Steps — yes · tokens — yes · task time — yes · tool time — yes · money for the agent — yes · money per person — yes', ru: 'Шаги — да · токены — да · время задачи — да · время инструмента — да · деньги на агента — да · деньги на человека — да', zh: '步数——有 · 令牌——有 · 任务时间——有 · 工具时间——有 · 智能体金额——有 · 每人金额——有' },
+      { en: 'Steps — not described (stops on repeated calls) · tokens — not described · task time — yes · tool time — yes · money — not described', ru: 'Шаги — не описано (есть остановка на повторах) · токены — не описано · время задачи — да · время инструмента — да · деньги — не описано', zh: '步数——未说明（重复调用时停止） · 令牌——未说明 · 任务时间——有 · 工具时间——有 · 金额——未说明' },
+      { en: 'Steps — yes · tokens — not described · task time — optional · tool time — not described · money — not described', ru: 'Шаги — да · токены — не описано · время задачи — по желанию · время инструмента — не описано · деньги — не описано', zh: '步数——有 · 令牌——未说明 · 任务时间——可选 · 工具时间——未说明 · 金额——未说明' },
     ],
   },
   {

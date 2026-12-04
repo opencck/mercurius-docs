@@ -4,12 +4,15 @@
 // (ref: references/mercurius/brief/memory.md@92587886:L9-L21, L163-L190, L396-L480, L923-L930)
 type Layer = { title: string, text: string, tone: 'always' | 'project' | 'search' }
 type Step = { icon: string, title: string, text: string }
+// Сравнение памяти с OpenClaw и Hermes Agent — одни и те же вопросы для всех (BRIEF §12.3.9); факты — research §10
+type Compare = { caption: string, products: string[], rows: { label: string, values: string[] }[] }
 
 defineProps<{
   layersTitle: string
   layers: Layer[]
   steps: Step[]
   links?: { label: string, to: string }[]
+  compare?: Compare
 }>()
 </script>
 
@@ -75,6 +78,48 @@ defineProps<{
             </div>
           </li>
         </ol>
+      </div>
+
+      <div
+        v-if="compare"
+        class="m-mem__cmp"
+      >
+        <table class="m-mem__table">
+          <caption class="m-mem__caption">
+            {{ compare.caption }}
+          </caption>
+          <thead>
+            <tr>
+              <td />
+              <th
+                v-for="(name, i) in compare.products"
+                :key="name"
+                scope="col"
+                :class="{ 'is-own': i === 0 }"
+              >
+                {{ name }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="row in compare.rows"
+              :key="row.label"
+            >
+              <th scope="row">
+                {{ row.label }}
+              </th>
+              <td
+                v-for="(value, i) in row.values"
+                :key="i"
+                :class="{ 'is-own': i === 0 }"
+                :data-name="compare.products[i]"
+              >
+                {{ value }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div
@@ -213,6 +258,105 @@ defineProps<{
   line-height: 1.6;
   color: var(--ui-text);
   max-width: 36em;
+}
+
+.m-mem__cmp {
+  margin-top: 36pt;
+  overflow-x: auto;
+  border: 0.75pt solid var(--ui-border);
+  border-radius: 12pt;
+  background: var(--ui-bg-elevated);
+}
+
+.m-mem__table {
+  width: 100%;
+  min-width: 540pt;
+  border-collapse: collapse;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+
+.m-mem__table caption {
+  padding: 15pt 15pt 0;
+  text-align: left;
+}
+
+.m-mem__table th,
+.m-mem__table td {
+  padding: 10.5pt 15pt;
+  text-align: left;
+  vertical-align: top;
+  border-top: 0.75pt solid var(--ui-border);
+}
+
+.m-mem__table thead th,
+.m-mem__table thead td {
+  border-top: 0;
+  font-weight: 600;
+  color: var(--ui-text-highlighted);
+}
+
+.m-mem__table tbody th {
+  width: 22%;
+  font-weight: 600;
+  color: var(--ui-text-highlighted);
+}
+
+.m-mem__table td {
+  color: var(--ui-text-muted);
+}
+
+.m-mem__table .is-own {
+  color: var(--ui-text-highlighted);
+  background: color-mix(in srgb, var(--m-accent) 6%, transparent);
+}
+
+.m-mem__table thead .is-own {
+  color: var(--m-accent);
+}
+
+/* Узкий экран: каждая строка — карточка, у значения подписан агент */
+@media (max-width: 719px) {
+  .m-mem__cmp {
+    overflow: visible;
+  }
+
+  .m-mem__table {
+    min-width: 0;
+  }
+
+  .m-mem__table caption,
+  .m-mem__table tbody,
+  .m-mem__table tr,
+  .m-mem__table th,
+  .m-mem__table td {
+    display: block;
+  }
+
+  .m-mem__table thead {
+    display: none;
+  }
+
+  .m-mem__table tbody th {
+    width: auto;
+    padding-bottom: 4.5pt;
+  }
+
+  .m-mem__table td {
+    border-top: 0;
+    padding-top: 4.5pt;
+  }
+
+  .m-mem__table td::before {
+    content: attr(data-name);
+    display: block;
+    font-weight: 600;
+    color: var(--ui-text-highlighted);
+  }
+
+  .m-mem__table td.is-own::before {
+    color: var(--m-accent);
+  }
 }
 
 .m-mem__links {
