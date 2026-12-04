@@ -3,7 +3,7 @@ title: "Mercurius — self-hosted autonomous AI agent in Telegram"
 description: "Open-source AI agent on your own server. Works through Telegram, runs code and servers in a sandbox, asks before anything irreversible. Limits on tokens and spend."
 source: references/mercurius/README.md@0fc19d22
 seo:
-  title: "Self-hosted autonomous AI agent in Telegram"
+  title: "Autonomous, secure AI agent on your own server"
   description: "Open-source AI agent on your own server. Works through Telegram, runs code and servers in a sandbox, asks before anything irreversible. Limits on tokens and spend."
   ogImage: https://mercurius.opencck.org/images/og-en.jpg
 ---
@@ -81,7 +81,7 @@ strip:
     label: MCP
 ---
 #title
-Autonomous and secure agent
+Autonomous. Secure. Yours.
 
 #description
 Mercurius is an open-source agent that lives on your server and works through Telegram: it searches, writes code, runs your servers over SSH and plans the work. Before anything it can't undo, it stops and asks you — and limits on turns and tokens, plus spend caps you set, keep a runaway task from turning into a bill.

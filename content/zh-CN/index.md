@@ -3,7 +3,7 @@ title: "Mercurius — 部署在自己服务器上的自主 AI 智能体"
 description: "开源 AI 智能体，运行在你自己的服务器上。通过 Telegram 工作，在沙箱中执行代码和命令，不可逆操作前先征求确认。对令牌和金额有硬性限额。"
 source: references/mercurius/README.cn.md@0fc19d22
 seo:
-  title: "部署在自己服务器上的自主 AI 智能体"
+  title: "自主且安全的 AI 智能体，部署在你自己的服务器上"
   description: "开源 AI 智能体，运行在你自己的服务器上。通过 Telegram 工作，在沙箱中执行代码和命令，不可逆操作前先征求确认。对令牌和金额有硬性限额。"
   ogImage: https://mercurius.opencck.org/images/og-zh.jpg
 ---
@@ -81,7 +81,7 @@ strip:
     label: MCP
 ---
 #title
-自主且安全的智能体
+自主。安全。属于你。
 
 #description
 Mercurius 是一个开源智能体，运行在你的服务器上，通过 Telegram 工作：搜索、写代码、通过 SSH 管理服务器、规划工作。遇到无法撤销的操作，它会停下来先问你；对轮次和令牌的限额，加上你设定的支出上限，让失控的任务不会变成一张账单。
