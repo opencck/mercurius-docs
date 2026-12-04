@@ -80,13 +80,13 @@ strip:
       - { icon: i-simple-icons-nvidia, name: NVIDIA }
     more: "+20"
   - icon: i-simple-icons-modelcontextprotocol
-    label: MCP
+    label: 服务接入（MCP）
 ---
 #title
 自主。安全。属于你。
 
 #description
-Mercurius 是一个开源智能体，运行在你的服务器上，通过 Telegram 工作：搜索、写代码、通过 SSH 管理服务器、规划工作。遇到无法撤销的操作，它会停下来先问你；对轮次和令牌的限额，加上你设定的支出上限，让失控的任务不会变成一张账单。
+Mercurius 是一个开源智能体，运行在你的服务器上，通过 Telegram 工作：查找信息、编写代码、维护服务器和项目、按计划执行任务。遇到无法撤销的操作时会先问你，而你设定的任务和支出上限能防止卡住的任务变成一张账单。
 ::
 
 ::m-audience
@@ -95,21 +95,21 @@ items:
   - icon: i-lucide-server-cog
     who: 开发者和运维
     title: 你在维护服务器和项目
-    text: "在 Telegram 里交代：升级软件包、检查网站、分析日志。服务器命令经 SSH 并受命令策略约束，等待你的确认卡片，并记入日志。"
+    text: "在 Telegram 里交代：更新服务器上的软件、检查网站、查明错误原因。你服务器上的每条命令都会等待你的确认，并记入日志。"
   - icon: i-lucide-users
     who: 小团队
     title: 一个智能体，全员共用
-    text: "每位参与者有各自的权限、限额、项目和记忆。在论坛群组里，一个话题就是一个项目。陌生人需等待你的决定。"
+    text: "每位参与者有各自的权限、限额、项目和记忆。在群聊里，项目可以有自己的话题。陌生人需等待你的决定。"
   - icon: i-lucide-calendar-clock
     who: 例行工作
     title: 每天重复的事
-    text: "按计划或签名 webhook 执行任务。结果发回布置任务的聊天，夜间的报告会等到免打扰时段结束再送达。"
+    text: "按计划或按其他系统的信号执行任务。结果发回布置任务的聊天，夜间报告不会吵醒你——会等到免打扰时段结束。"
   - icon: i-lucide-key-round
     who: 重视数据安全
     title: 密钥不交给别人的服务
-    text: "智能体运行在你的服务器上。密钥也存放在那里并按名称调用：模型只看到密钥名，看不到密钥值。只调用你指定的模型。"
+    text: "智能体运行在你的服务器上。密码和密钥也存放在那里，模型只看到它们的名称，看不到值。只使用你选择的模型。"
 notFor:
-  text: "如果你需要不依赖服务器的笔记本助手，或其他即时通讯工具，它并不合适：Mercurius 运行在装有 Docker Compose 的服务器上，通过 Telegram 和 WebSocket API 交流。"
+  text: "如果你需要不依赖服务器的笔记本助手，或其他即时通讯工具，它并不合适：Mercurius 运行在服务器上，通过 Telegram 和自己的编程接口交流。"
   link:
     label: 与 OpenClaw 和 Hermes Agent 对比
     to: /zh-cn/compare/agents
@@ -128,51 +128,42 @@ more:
   to: /zh-cn/getting-started/introduction
 items:
   - icon: i-lucide-repeat
-    title: 智能体循环
-    text: 工具调用；轮次、令牌和时间的限额由代码强制执行；运行可在重启后继续；上下文过长时自动压缩。
-    examples: ["/stop", "/new", "/effort"]
+    title: 把任务做完
+    text: 把工作拆成步骤，在你设定的时间和支出上限内完成。已开始的任务在服务器重启后也会继续。
     to: /zh-cn/agent/agent-loop
   - icon: i-lucide-brain
-    title: 记忆
-    text: 带来源的分层事实、语义搜索、/memory 和 /forget，以及对记忆内容的夜间检查。
-    examples: ["/memory", "/forget", "/dream"]
+    title: 记住重要的事
+    text: 保存带来源和可信度的事实——按人和项目分别保存——并在夜间检查记忆中的重复和矛盾。
     to: /zh-cn/memory/layers
   - icon: i-lucide-server
-    title: 服务器
-    text: 密钥保险库、服务器登记、带命令策略和日志的 SSH、经 VLESS 的路由。
-    examples: [ssh, "/servers", "/secret"]
+    title: 管理你的服务器
+    text: 通过安全通道连接服务器，只执行被允许的命令，并记录每一条。密码保存在单独的保险库中。
   - icon: i-lucide-globe
-    title: 互联网
-    text: 通过 SearXNG、Brave、Tavily 或具备联网搜索的模型进行搜索；阅读网页和文档；独立容器中的浏览器。
-    examples: [web_search, web_read, browser]
+    title: 在网上搜索和阅读
+    text: 通过多个搜索服务查找，阅读网页和文档；在需要点击和填写的网站上使用自己的浏览器。
   - icon: i-lucide-puzzle
-    title: 技能与 MCP
-    text: 经你批准的技能目录、来自 GitHub 的 SKILL.md 技能、在沙箱中通过 HTTP 和 stdio 运行的 MCP 服务器。
-    examples: [SKILL.md, ".mcp.json", "/mcp"]
+    title: 学习新技能、接入新服务
+    text: 自行安装技能、接入外部工具，但只有经你批准后才会用于工作。
   - icon: i-lucide-calendar-clock
-    title: 调度与项目
-    text: 按计划或经签名的 webhook 执行任务，支持免打扰时段；项目带有卡片、文件夹、技能和任务。
-    examples: ["/jobs", "/projects", webhook]
+    title: 按计划工作并管理项目
+    text: 按计划或按其他系统的信号执行任务，遵守免打扰时段；每个项目都有自己的卡片、文件夹、技能和任务。
   - icon: i-lucide-users
-    title: 参与者
-    text: 陌生人需等你决定；每个参与者都有自己的工具、限额、项目和记忆。
-    examples: ["/roles", "/permissions"]
+    title: 与团队协作
+    text: 陌生人需等待你的决定；每位参与者有各自的权限、限额、项目和记忆。
     to: /zh-cn/people/roles
   - icon: i-lucide-git-fork
-    title: 任务委派
-    text: 拥有干净上下文和独立权限的工作者，按部分选择模型，为高成本部分配备校验者，支持后台运行。
-    examples: [delegate_task, "/delegation"]
+    title: 把工作分给助手
+    text: 把任务的各部分交给拥有各自权限的助手，为每部分挑选模型，并把昂贵的结果交给审核。
   - icon: i-lucide-sparkles
-    title: 自我改进
-    text: 分析自己的运行轨迹并提出修改；每项修改都要通过评测任务集和你的确认，并可回滚。
-    examples: ["/proposals", "/prompt"]
+    title: 从自己的工作中学习
+    text: 复盘过去的任务并提出改进。每项改进都由另一个模型在测试任务上检查；经你批准后启用，并可回滚。
     to: /zh-cn/agent/system-prompt
 ---
 #title
 Mercurius 能做什么
 
 #description
-每项能力都列出了它所用的机器人命令和智能体工具。大多数设置可直接在对话中修改，无需编辑文件。
+智能体为你做的主要工作。如何设置见文档。
 ::
 
 ::m-memory
@@ -217,7 +208,7 @@ bot:
   name: Mercurius
   status: 机器人
 task: 更新 prod 上的 nginx，并检查网站是否仍能访问。
-plan: 计划：检查当前版本，升级软件包，重新加载 nginx，请求首页。升级需要通过 SSH 连接 `prod`。
+plan: 计划：检查当前版本，升级软件包，重新加载 nginx，请求首页。升级需要访问 `prod` 服务器。
 approval:
   title: 需要确认
   command: ssh prod — apt-get install --only-upgrade nginx
@@ -226,9 +217,9 @@ approval:
   deny: 拒绝
 result: 完成。nginx 已升级并重新加载，首页返回 200。命令及其输出已记入服务器日志。
 points:
-  - git push、ssh、上传、非 GET 的 HTTP 请求、频道发帖以及携带密钥的请求，都要等你的确认卡片。
-  - “始终允许”会为这一具体操作和目标保存授权。
-  - 每条 SSH 命令都经过命令策略检查并记入日志。
+  - "推送代码、服务器命令、上传文件、频道发帖和携带密码的请求，都会等待你的确认。"
+  - "“始终允许”只记住对这一操作和这一目标的许可。"
+  - "服务器上的每条命令都会按规则检查并记入日志。"
 ---
 #title
 钥匙在你手里
@@ -251,7 +242,7 @@ targets:
   - title: 沙箱
     text: 命令与文件，受限额约束
   - title: 你的服务器
-    text: 带策略和日志的 SSH
+    text: 按规则执行命令，并记录日志
   - title: 互联网
     text: 搜索、网页、浏览器
   - title: 模型
@@ -276,7 +267,7 @@ groups:
 任何模型，只用你允许的
 
 #description
-把模型分门别类——经济、主力、强力、视觉、语音、搜索。Mercurius 针对每个请求在你的列表内挑选，绝不调用你没有指定的模型。/usage 显示你的密钥和订阅的剩余额度。
+把模型分门别类——经济、主力、强力、视觉、语音、搜索。Mercurius 针对每个请求在你的列表内挑选，绝不调用你没有指定的模型。你的密钥和订阅的剩余额度可直接在聊天中查看。
 ::
 
 ::m-compare
@@ -290,7 +281,7 @@ criterionLabel: Mercurius、OpenClaw 与 Hermes Agent 对比
 智能体真正的差别在哪里
 
 #description
-智能体如今可以访问服务器、资金和其他人。买家最先问的是：谁批准高风险操作、命令在哪里运行、支出如何封顶、还有谁能使用这个智能体，以及事后能审计什么。
+智能体可以访问服务器、资金和其他人。我们用同样的问题比较了 Mercurius、OpenClaw 和 Hermes Agent——从高风险操作的确认到记忆。在其他智能体的文档中没找到的内容，我们如实写明：“未见说明”。
 ::
 
 ::m-agents
@@ -307,10 +298,10 @@ links:
     to: /llms-full.txt
 ---
 #title
-问你的助手，而不是翻文档
+把文档接入你的助手
 
 #description
-这份文档本身就是 MCP 服务器。把它接入 Claude Code 或任何 MCP 客户端，你的助手就会自己查找如何配置 Mercurius——英文、俄文、中文都可以。
+Mercurius 有详细的文档，你可以通过 MCP（让助手接入外部资料的通用方式）把它接入你的 AI 助手。这样助手就能自己查到如何安装和配置 Mercurius。
 ::
 
 ::m-modules

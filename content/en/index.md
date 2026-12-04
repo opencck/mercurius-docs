@@ -80,13 +80,13 @@ strip:
       - { icon: i-simple-icons-nvidia, name: NVIDIA }
     more: "+20"
   - icon: i-simple-icons-modelcontextprotocol
-    label: MCP
+    label: Service connectors (MCP)
 ---
 #title
 Autonomous. Secure. Yours.
 
 #description
-Mercurius is an open-source agent that lives on your server and works through Telegram: it searches, writes code, runs your servers over SSH and plans the work. Before anything it can't undo, it stops and asks you — and limits on turns and tokens, plus spend caps you set, keep a runaway task from turning into a bill.
+Mercurius is an open-source agent that lives on your server and works through Telegram: it researches, writes code, looks after servers and projects, and runs jobs on a schedule. Before anything that cannot be undone it asks you, and the task and spending limits you set keep a stuck task from turning into a bill.
 ::
 
 ::m-audience
@@ -95,21 +95,21 @@ items:
   - icon: i-lucide-server-cog
     who: Developers and admins
     title: You run servers and projects
-    text: "Ask from Telegram: upgrade a package, check the site, read a log. Server commands go over SSH through a command policy, wait for your card and stay in the log."
+    text: "Ask from Telegram: update software on a server, check the site, get to the bottom of an error. Every command on your servers waits for your confirmation and stays in the log."
   - icon: i-lucide-users
     who: Small teams
     title: One agent for everyone
-    text: "Each participant gets their own permissions, limits, projects and memory. In a forum group, a topic is a project. Strangers wait for your decision."
+    text: "Each participant gets their own permissions, limits, projects and memory. In a group chat a project can have its own topic. Strangers wait for your decision."
   - icon: i-lucide-calendar-clock
     who: Recurring work
     title: The same job every day
-    text: "Jobs on a schedule or a signed webhook. The result lands in the chat where the job was set, and a night-time report waits for quiet hours to end."
+    text: "Jobs on a schedule or on a signal from another system. The result lands in the chat where the job was set, and a night-time report will not wake you — it waits for quiet hours to end."
   - icon: i-lucide-key-round
     who: Careful with data
     title: Your keys stay with you
-    text: "The agent runs on your server. Secrets are stored there and passed by name: the model sees the secret's name, not its value. Only the models you listed are called."
+    text: "The agent runs on your server. Passwords and keys are stored there too, and the model sees only their names, not their values. Only the models you chose are used."
 notFor:
-  text: "Not a fit if you want an assistant on a laptop without a server, or another messenger: Mercurius lives on a server with Docker Compose and talks through Telegram and the WebSocket API."
+  text: "Not a fit if you want a helper on a laptop without a server, or in another messenger: Mercurius runs on a server and talks through Telegram and its own programming interface."
   link:
     label: Compare with OpenClaw and Hermes Agent
     to: /en/compare/agents
@@ -128,51 +128,42 @@ more:
   to: /en/getting-started/introduction
 items:
   - icon: i-lucide-repeat
-    title: Agent loop
-    text: Tools, limits on turns, tokens and time enforced in code; runs survive a restart; context is compacted when it grows.
-    examples: ["/stop", "/new", "/effort"]
+    title: Sees a task through
+    text: Breaks the work into steps and carries them out within the time and spending limits you set. A started task carries on even after the server restarts.
     to: /en/agent/agent-loop
   - icon: i-lucide-brain
-    title: Memory
-    text: Layers of facts with sources, search by meaning, /memory and /forget, a nightly check of what it remembers.
-    examples: ["/memory", "/forget", "/dream"]
+    title: Remembers what matters
+    text: Keeps facts with a source and a level of trust — separately for each person and project — and checks its memory for duplicates and contradictions at night.
     to: /en/memory/layers
   - icon: i-lucide-server
-    title: Servers
-    text: A vault of secrets, a registry of servers, SSH with a command policy and a log, routes through VLESS.
-    examples: [ssh, "/servers", "/secret"]
+    title: Works with your servers
+    text: Connects to servers over a secure channel, runs only permitted commands and logs every one. Passwords live in a separate vault.
   - icon: i-lucide-globe
-    title: Internet
-    text: Search through SearXNG, Brave, Tavily or a model with web search; reads pages and documents; a browser in its own container.
-    examples: [web_search, web_read, browser]
+    title: Searches and reads the web
+    text: Searches through several search services, reads pages and documents, and uses its own browser on sites where it has to click and fill in forms.
   - icon: i-lucide-puzzle
-    title: Skills and MCP
-    text: A skill catalog you approve, SKILL.md skills from GitHub, MCP servers over HTTP and stdio installed into a sandbox.
-    examples: [SKILL.md, ".mcp.json", "/mcp"]
+    title: Picks up new skills and services
+    text: Installs skills and connects outside tools by itself, and they reach its work only after your approval.
   - icon: i-lucide-calendar-clock
-    title: Scheduler and projects
-    text: Jobs on a schedule or a signed webhook, quiet hours; projects with a card, a folder, skills and jobs.
-    examples: ["/jobs", "/projects", webhook]
+    title: Runs on a schedule and keeps projects
+    text: Runs jobs on a schedule or on a signal from another system and respects quiet hours; each project has its own card, folder, skills and jobs.
   - icon: i-lucide-users
-    title: Participants
-    text: Strangers wait for your decision; each participant has their own tools, limits, projects and memory.
-    examples: ["/roles", "/permissions"]
+    title: Works with a team
+    text: Strangers wait for your decision; each participant has their own permissions, limits, projects and memory.
     to: /en/people/roles
   - icon: i-lucide-git-fork
-    title: Delegation
-    text: Workers with a clean context and their own rights, a model per part, a verifier for costly parts, background work.
-    examples: [delegate_task, "/delegation"]
+    title: Shares work among helpers
+    text: Hands parts of a task to helpers with their own permissions, picks a model for each part and sends expensive results for review.
   - icon: i-lucide-sparkles
-    title: Self-improvement
-    text: It reviews its traces and proposes changes; each passes an evaluation set and your card, and can be rolled back.
-    examples: ["/proposals", "/prompt"]
+    title: Learns from its own work
+    text: Reviews past tasks and suggests improvements. A separate model checks each one on test tasks; it is switched on with your approval and can be rolled back.
     to: /en/agent/system-prompt
 ---
 #title
 What Mercurius can do
 
 #description
-Each capability lists the bot commands and agent tools it works through. Most settings change right in the chat, without editing files.
+The main things the agent does for you. How to set them up is in the documentation.
 ::
 
 ::m-memory
@@ -217,7 +208,7 @@ bot:
   name: Mercurius
   status: bot
 task: Update nginx on prod and check the site still answers.
-plan: "Plan: check the current version, upgrade the package, reload nginx, request the home page. The upgrade needs SSH on `prod`."
+plan: "Plan: check the current version, upgrade the package, reload nginx, request the home page. The upgrade needs access to the `prod` server."
 approval:
   title: Approval needed
   command: ssh prod — apt-get install --only-upgrade nginx
@@ -226,9 +217,9 @@ approval:
   deny: Deny
 result: Done. nginx is upgraded and reloaded, the home page answers 200. The command and its output are in the server log.
 points:
-  - "git push, ssh, uploads, non-GET HTTP, channel posts and requests with a secret wait for your card."
-  - "“Allow always” saves a grant for that exact action and target."
-  - "Every SSH command goes through a command policy and into a log."
+  - "Pushing code, commands on servers, uploads, channel posts and requests with passwords wait for your confirmation."
+  - "“Allow always” remembers the permission only for that action and that target."
+  - "Every command on a server is checked against rules and written to a log."
 ---
 #title
 You keep the keys
@@ -251,7 +242,7 @@ targets:
   - title: Sandbox
     text: commands and files, in limits
   - title: Your servers
-    text: SSH with a policy and a log
+    text: commands by rules, with a log
   - title: Web
     text: search, pages, browser
   - title: Models
@@ -276,7 +267,7 @@ groups:
 Any model. Only the ones you allow.
 
 #description
-Put models into categories — cheap, main, strong, vision, speech, search. Mercurius picks inside your lists for each request and never calls a model you did not name. /usage shows what is left on your keys and subscriptions.
+Put models into categories — cheap, main, strong, vision, speech, search. Mercurius picks inside your lists for each request and never calls a model you did not name. What is left on your keys and subscriptions is visible right in the chat.
 ::
 
 ::m-compare
@@ -290,7 +281,7 @@ criterionLabel: Comparison of Mercurius, OpenClaw and Hermes Agent
 Where agents really differ
 
 #description
-Agents now get access to servers, money and other people. These are the questions buyers ask first: who approves risky actions, where commands run, how spend is capped, who else can use the agent, and what can be audited.
+Agents get access to servers, money and other people. We compared Mercurius with OpenClaw and Hermes Agent on the same questions — from confirming risky actions to memory. Where we did not find something in another agent's documentation, we say so: “not described”.
 ::
 
 ::m-agents
@@ -307,10 +298,10 @@ links:
     to: /llms-full.txt
 ---
 #title
-Ask your assistant, not the docs
+Connect the documentation to your assistant
 
 #description
-This documentation is an MCP server. Connect it to Claude Code or any MCP client, and your assistant will look up how to set Mercurius up — in English, Russian or Chinese.
+Mercurius has detailed documentation, and you can connect it to your AI assistant through MCP — the common way to give assistants outside sources. Then your assistant finds on its own how to install and set up Mercurius.
 ::
 
 ::m-modules
