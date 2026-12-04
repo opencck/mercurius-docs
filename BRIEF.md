@@ -13,13 +13,37 @@
 3. Работа по текущему этапу плана; итог и решения — в §8, новое сверху.
 
 ### 0.2 Передача (новое сверху)
+- **2026-12-04 — состояние перед перезагрузкой компьютера владельца.**
+  - **Сайт работает:** https://mercurius.opencck.org (en, ru, zh-cn; корень — 302 по языку браузера). Дизайн главной
+    **утверждён** владельцем. Lighthouse/PSI: доступность, практики, SEO — 100; скорость 91–99 (телефон колеблется).
+  - **Где что:** главная — `content/<en|ru|zh-CN>/index.md` + компоненты `app/components/content/M*.vue`
+    (MHero, MFeatures, MDialog — чат Telegram, MRoute, MProviders, MCompare + `app/data/compare.ts`, MAgents, MModules,
+    MCta, MSchema); шапка — `app/components/app/AppHeaderLogo.vue`; флаг США — `app/components/LanguageSelect.vue`;
+    превью ссылок — `app/plugins/og-default.ts` и `scripts/og.mjs`; редирект корня — `server/middleware/root-locale.ts`;
+    поиск для MCP — `server/mcp/tools/search-docs.ts`; тема и токены — `DESIGN.md`, `app/app.css`, `app/app.config.ts`;
+    кеш, заголовки безопасности, сжатие, предзагрузка шрифта — `nuxt.config.ts`.
+  - **Документация готова:** 1 Начало работы (введение, установка), 2 Агент (цикл и лимиты, подтверждения, системный
+    промпт и самоулучшение), 3 Память (слои, сон), 4 Модели (категории), 5 Люди (роли), 6 Сеть (A2A), 7 Сравнение —
+    на трёх языках. Русское имя — «Меркуриус» (§4.3).
+  - **Следующий шаг — остальная документация** по карте `research/inventory.md`: первый запуск и `/doctor`,
+    обновление и несколько экземпляров, делегирование, скиллы и MCP, планировщик и проекты, серверы и SSH, интернет и
+    браузер, Telegram и WebSocket API, модули, справочник команд (60) и настроек (`.env.example`), обслуживание,
+    устройство. Каждая страница — на трёх языках, с `source:` и только по фактам референса.
+  - **Проверка вёрстки:** `npm run build && PORT=3315 node .output/server/index.mjs &`, затем
+    `node scripts/shoot.mjs http://localhost:3315/ru /tmp/shots 320,740,1440 dark,light` (ищет горизонтальную
+    прокрутку). SEO: `python3 scripts/crawl.py`; PSI: `set -a; . ./.env.local; set +a; python3 scripts/psi.py`
+    (ключ Google владельца — только в `.env.local`, вне git; владельцу советовано ограничить ключ).
+  - **Выкладка:** коммит и push в `opencck/mercurius-docs` (через `gh`, аккаунт `yaon1`), затем на сервере через
+    ssh-mcp: `cd /home/yaon/mercurius-docs && git pull && (setsid nohup docker compose up -d --build > ../mercurius-docs-build.log 2>&1 < /dev/null &)`
+    — ssh-mcp обрывает команды через 60 с, сборка ~1–2 мин.
+  - **Временные файлы:** `ROADMAP.md` (этапы; этап 8 — повтор Chrome UX Report через 4–6 недель). `AUDIT.md` удалён.
 - 2026-12-02: владелец ответил на вопросы (§8). Удалённый репозиторий подключён, первый push сделан. Идёт этап
   исследования конкурентов (§3).
 - 2026-12-02: проект заведён. Есть git, сабмодуль `references/mercurius` (коммит `0fc19d22`), хук graphify. Кода
   сайта ещё нет. Следующий шаг — исследование конкурентов (§3) и ответы на вопросы §0.3.
 
 ### 0.3 Открытые вопросы (по важности)
-1. Живой просмотр сайтов конкурентов — нужно подключить расширение Claude in Chrome.
+1. Живой просмотр сайтов конкурентов — нужно подключить расширение Claude in Chrome (не блокирует работу).
 
 ## 1. Цель
 
