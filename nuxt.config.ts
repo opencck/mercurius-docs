@@ -79,6 +79,9 @@ export default defineNuxtConfig({
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
       },
     },
+    // PSI: сдвиг вёрстки 0,06–0,11 на русских страницах из-за подмены шрифта — кириллица Onest грузится заранее.
+    // Для en/zh-cn модуль шрифтов выбирает не тот файл (тоже кириллицу), а сдвига там и так нет (0,001–0,002)
+    '/ru/**': { fonts: { preload: { Onest: { subsets: ['cyrillic'], weights: [400], styles: ['normal'] } } } },
     '/images/**': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
     // Звёздочка в середине имени маршрутные правила Nitro не понимают — файлы перечислены явно
     '/logo.webp': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
