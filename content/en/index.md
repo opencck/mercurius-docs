@@ -1,15 +1,15 @@
 ---
-title: "Mercurius — a personal AI agent in Telegram on your own server"
-description: "Hand off search, documents, posts, reminders and servers with a Telegram message. Runs on your own server and asks before important steps."
+title: "Mercurius — a personal AI agent on your own server"
+description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram or in any app you connect. Runs on your own server and asks before important steps."
 source: references/mercurius/README.md@0fc19d22
 seo:
-  title: "A personal AI agent in Telegram on your own server"
-  description: "Hand off search, documents, posts, reminders and servers with a Telegram message. Runs on your own server and asks before important steps."
+  title: "A personal AI agent on your own server"
+  description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram or in any app you connect. Runs on your own server and asks before important steps."
   ogImage: https://mercurius.opencck.org/images/og-en.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
 
-:m-schema{name="Mercurius" description="A personal AI agent on your own server: works through Telegram and asks before important steps." url="https://mercurius.opencck.org/en"}
+:m-schema{name="Mercurius" description="A personal AI agent on your own server: takes tasks in Telegram and in connected apps and asks before important steps." url="https://mercurius.opencck.org/en"}
 
 ::m-hero
 ---
@@ -83,10 +83,10 @@ strip:
     label: "Connects your services"
 ---
 #title
-A personal AI agent. Works for you — by your rules
+Autonomous. Secure. Yours.
 
 #description
-Message Mercurius in Telegram the way you would an assistant: find and compare, go through a document, remind you of something, draft a post, check a website. It sees the job through, asks before every important step and spends exactly as much as you allow.
+Message Mercurius the way you would an assistant — in Telegram or any messenger you connect. It finds and compares, goes through documents, reminds you of things, drafts posts — asks before every important step and never spends more than you allow.
 ::
 
 ::m-audience
@@ -117,16 +117,16 @@ items:
     title: "Fewer small chores"
     text: "A reminder about what matters at the right time, finding and comparing products, going through a voice message, filling in a form on a website."
 notFor:
-  text: "Not a fit if you need an assistant without your own server or in another messenger: Mercurius runs on a server and talks through Telegram."
+  text: "Choosing between AI agents?"
   link:
-    label: "How Mercurius differs from OpenClaw and Hermes Agent"
+    label: "Compare Mercurius with OpenClaw and Hermes Agent"
     to: /en/compare/agents
 ---
 #title
 An assistant for any kind of work
 
 #description
-Business owner, marketer, designer, developer or someone who simply wants a lighter day — Mercurius takes on what is not worth your time. Just write in Telegram.
+Business owner, marketer, designer, developer or someone who simply wants a lighter day — Mercurius takes on what is not worth your time. Just send it a message.
 ::
 
 ::m-features
@@ -225,7 +225,7 @@ No need to repeat yourself. Mercurius remembers facts about you and your project
 ---
 dateLabel: Today
 inputLabel: Message
-chatLabel: Example conversation with Mercurius in Telegram
+chatLabel: Example conversation with Mercurius
 bot:
   name: Mercurius
   status: bot
@@ -252,10 +252,10 @@ Mercurius does routine work on its own. Before anything that cannot be undone �
 
 ::m-route
 ---
-diagramLabel: "How Mercurius works: you write in Telegram or in your own app; Mercurius plans and works; irreversible steps wait for your confirmation; the work happens in the agent’s own workspace, on your servers, on the web and with the AI models you chose."
+diagramLabel: "How Mercurius works: you write in a messenger or in your own app; Mercurius plans and works; irreversible steps wait for your confirmation; the work happens in the agent’s own workspace, on your servers, on the web and with the AI models you chose."
 you:
   title: "You"
-  text: "Telegram or your own app"
+  text: "A messenger or your own app"
 core:
   title: "Mercurius"
   text: "plans, remembers, shares out work"
@@ -274,7 +274,7 @@ targets:
 The messenger between you and your work
 
 #description
-Like the god whose winged sandals are on its logo, Mercurius carries errands back and forth: you write in Telegram, it decides what is needed — search the web, work with files, go to your server or ask a suitable AI model — and brings back the result.
+Like the god whose winged sandals are on its logo, Mercurius carries errands back and forth: you send a message, it decides what is needed — search the web, work with files, go to your server or ask a suitable AI model — and brings back the result.
 ::
 
 ::m-providers
@@ -415,11 +415,11 @@ install:
 github:
   label: Source on GitHub
   to: https://github.com/opencck/mercurius
-note: You will need your own server, a Telegram bot and a key for at least one AI model. Step-by-step instructions are in the docs.
+note: You will need your own server and a key for at least one AI model. Step-by-step instructions are in the docs.
 ---
 #title
 Give it wings. Keep the keys.
 
 #description
-Download the Mercurius code from GitHub, put your bot and model key into its settings and start the agent on your server. Then give it tasks in Telegram — it reports on progress and results.
+Download the Mercurius code from GitHub, put your model key and chat channel into its settings and start the agent on your server. Then give it tasks in Telegram or in a connected app — it reports on progress and results.
 ::

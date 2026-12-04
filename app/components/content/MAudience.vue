@@ -58,7 +58,7 @@ defineProps<{
         class="m-aud__not"
       >
         <UIcon
-          name="i-lucide-info"
+          name="i-lucide-scale"
           class="m-aud__not-icon"
           aria-hidden="true"
         />

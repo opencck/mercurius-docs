@@ -1,15 +1,15 @@
 ---
-title: "Mercurius — 运行在你自己服务器上的 Telegram 私人 AI 智能体"
-description: "在 Telegram 发一条消息，就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
+title: "Mercurius — 运行在你自己服务器上的私人 AI 智能体"
+description: "发一条消息——在 Telegram 或任何已接入的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
 source: references/mercurius/README.cn.md@0fc19d22
 seo:
-  title: "运行在你自己服务器上的 Telegram 私人 AI 智能体"
-  description: "在 Telegram 发一条消息，就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
+  title: "运行在你自己服务器上的私人 AI 智能体"
+  description: "发一条消息——在 Telegram 或任何已接入的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
   ogImage: https://mercurius.opencck.org/images/og-zh.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
 
-:m-schema{name="Mercurius" description="运行在你自己服务器上的私人 AI 智能体：通过 Telegram 工作，重要步骤前先征求同意。" url="https://mercurius.opencck.org/zh-cn"}
+:m-schema{name="Mercurius" description="运行在你自己服务器上的私人 AI 智能体：在 Telegram 和已接入的应用中接收任务，重要步骤前先征求同意。" url="https://mercurius.opencck.org/zh-cn"}
 
 ::m-hero
 ---
@@ -83,10 +83,10 @@ strip:
     label: "接入你的服务"
 ---
 #title
-私人 AI 智能体。为你工作，按你的规则
+自主。安全。属于你。
 
 #description
-像对助理一样在 Telegram 里给 Mercurius 发消息：查找和比较、梳理文档、提醒事项、起草帖子、检查网站。它会把事情做完，每个重要步骤前都先问你，花费绝不超过你允许的额度。
+像对助理一样给 Mercurius 发消息——在 Telegram 或任何已接入的聊天软件里。它会查找和比较、梳理文档、提醒事项、起草帖子——每个重要步骤前先问你，花费绝不超过你允许的额度。
 ::
 
 ::m-audience
@@ -117,16 +117,16 @@ items:
     title: "少操心小事"
     text: "在合适的时间提醒重要事项，查找并比较商品，梳理语音消息，在网站上填写表单。"
 notFor:
-  text: "如果你需要不依赖自己服务器的助手，或使用其他聊天软件，它并不适合：Mercurius 运行在服务器上，通过 Telegram 交流。"
+  text: "正在挑选 AI 智能体？"
   link:
-    label: "Mercurius 与 OpenClaw、Hermes Agent 有何不同"
+    label: "比较 Mercurius 与 OpenClaw、Hermes Agent"
     to: /zh-cn/compare/agents
 ---
 #title
 适合任何工作的助手
 
 #description
-企业主、营销人员、设计师、开发者，或只是想让日子轻松一点的人——Mercurius 替你承担那些不值得花时间的事。在 Telegram 里写一句就行。
+企业主、营销人员、设计师、开发者，或只是想让日子轻松一点的人——Mercurius 替你承担那些不值得花时间的事。给它发一条消息就行。
 ::
 
 ::m-features
@@ -225,7 +225,7 @@ links:
 ---
 dateLabel: 今天
 inputLabel: 消息
-chatLabel: 在 Telegram 中与 Mercurius 对话的示例
+chatLabel: 与 Mercurius 对话的示例
 bot:
   name: Mercurius
   status: 机器人
@@ -252,10 +252,10 @@ points:
 
 ::m-route
 ---
-diagramLabel: "Mercurius 的工作方式：你在 Telegram 或自己的应用里发消息；Mercurius 规划并执行；不可逆的步骤等待你的确认；工作在智能体自己的工作区、你的服务器、互联网上进行，并使用你选定的 AI 模型。"
+diagramLabel: "Mercurius 的工作方式：你在聊天软件或自己的应用里发消息；Mercurius 规划并执行；不可逆的步骤等待你的确认；工作在智能体自己的工作区、你的服务器、互联网上进行，并使用你选定的 AI 模型。"
 you:
   title: "你"
-  text: "Telegram 或你的应用"
+  text: "聊天软件或你的应用"
 core:
   title: "Mercurius"
   text: "规划、记忆、分配工作"
@@ -274,7 +274,7 @@ targets:
 你与事务之间的信使
 
 #description
-就像标志上那位穿着带翼凉鞋的神，Mercurius 来回传递差事：你在 Telegram 里写下需求，它自己判断需要做什么——上网搜索、处理文件、登录你的服务器或询问合适的 AI 模型——然后带回结果。
+就像标志上那位穿着带翼凉鞋的神，Mercurius 来回传递差事：你发消息写下需求，它自己判断需要做什么——上网搜索、处理文件、登录你的服务器或询问合适的 AI 模型——然后带回结果。
 ::
 
 ::m-providers
@@ -415,11 +415,11 @@ install:
 github:
   label: GitHub 源码
   to: https://github.com/opencck/mercurius
-note: 你需要自己的服务器、一个 Telegram 机器人，以及至少一个 AI 模型的密钥。分步说明见文档。
+note: 你需要自己的服务器，以及至少一个 AI 模型的密钥。分步说明见文档。
 ---
 #title
 给它翅膀，钥匙留给自己。
 
 #description
-从 GitHub 下载 Mercurius 代码，在设置中填入你的机器人和模型密钥，然后在服务器上启动智能体。之后就在 Telegram 里给它布置任务——它会汇报进展和结果。
+从 GitHub 下载 Mercurius 代码，在设置中填入模型密钥和沟通渠道，然后在服务器上启动智能体。之后就在 Telegram 或已接入的应用里给它布置任务——它会汇报进展和结果。
 ::
