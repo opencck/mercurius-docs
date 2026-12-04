@@ -21,6 +21,8 @@ github:
   to: https://github.com/opencck/mercurius
 imageAlt: 带翅膀的钛合金凉鞋，Mercurius 的标志
 tabsLabel: 安装命令
+copyLabel: 点击复制
+copiedLabel: 已复制
 tabs:
   - label: "服务器"
     lines:
@@ -87,6 +89,38 @@ strip:
 Mercurius 是一个开源智能体，运行在你的服务器上，通过 Telegram 工作：搜索、写代码、通过 SSH 管理服务器、规划工作。遇到无法撤销的操作，它会停下来先问你；对轮次和令牌的限额，加上你设定的支出上限，让失控的任务不会变成一张账单。
 ::
 
+::m-audience
+---
+items:
+  - icon: i-lucide-server-cog
+    who: 开发者和运维
+    title: 你在维护服务器和项目
+    text: "在 Telegram 里交代：升级软件包、检查网站、分析日志。服务器命令经 SSH 并受命令策略约束，等待你的确认卡片，并记入日志。"
+  - icon: i-lucide-users
+    who: 小团队
+    title: 一个智能体，全员共用
+    text: "每位参与者有各自的权限、限额、项目和记忆。在论坛群组里，一个话题就是一个项目。陌生人需等待你的决定。"
+  - icon: i-lucide-calendar-clock
+    who: 例行工作
+    title: 每天重复的事
+    text: "按计划或签名 webhook 执行任务。结果发回布置任务的聊天，夜间的报告会等到免打扰时段结束再送达。"
+  - icon: i-lucide-key-round
+    who: 重视数据安全
+    title: 密钥不交给别人的服务
+    text: "智能体运行在你的服务器上。密钥也存放在那里并按名称调用：模型只看到密钥名，看不到密钥值。只调用你指定的模型。"
+notFor:
+  text: "如果你需要不依赖服务器的笔记本助手，或其他即时通讯工具，它并不合适：Mercurius 运行在装有 Docker Compose 的服务器上，通过 Telegram 和 WebSocket API 交流。"
+  link:
+    label: 与 OpenClaw 和 Hermes Agent 对比
+    to: /zh-cn/compare/agents
+---
+#title
+Mercurius 适合谁
+
+#description
+适合拥有自己服务器、想在聊天里交代工作的人——无需把密钥交给别人的服务，也始终清楚智能体在做什么。
+::
+
 ::m-features
 ---
 more:
@@ -135,10 +169,10 @@ items:
     to: /zh-cn/agent/system-prompt
 ---
 #title
-一条消息，完成整件事
+Mercurius 能做什么
 
 #description
-像对同事说话一样，在 Telegram 里写下任务。Mercurius 会拆解步骤、调用合适的工具、汇报结果，并记住学到的东西。
+每项能力都列出了它所用的机器人命令和智能体工具。大多数设置可直接在对话中修改，无需编辑文件。
 ::
 
 ::m-dialog

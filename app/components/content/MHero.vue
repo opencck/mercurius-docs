@@ -14,6 +14,8 @@ const props = defineProps<{
   strip?: StripItem[]
   imageAlt?: string
   tabsLabel?: string
+  copyLabel?: string
+  copiedLabel?: string
 }>()
 
 // Баннер — фон через CSS, браузер находит его поздно; предзагрузка ускоряет первую отрисовку (Lighthouse: LCP)
@@ -22,7 +24,34 @@ useHead({
 })
 
 const active = ref(0)
-const current = computed(() => props.tabs[active.value] ?? props.tabs[0])
+const uid = useId()
+
+// Копирование строки команды по клику (решение владельца 2026-12-04): подсказка у строки «нажмите, чтобы
+// скопировать» → «скопировано». Копируется только команда — без приглашения и комментария
+const copied = ref<string | null>(null)
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
+
+async function copy(key: string, text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+  }
+  catch {
+    const area = document.createElement('textarea')
+    area.value = text
+    area.setAttribute('readonly', '')
+    area.style.position = 'fixed'
+    area.style.opacity = '0'
+    document.body.appendChild(area)
+    area.select()
+    document.execCommand('copy')
+    area.remove()
+  }
+  copied.value = key
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => (copied.value = null), 1800)
+}
+
+onBeforeUnmount(() => clearTimeout(copiedTimer))
 </script>
 
 <template>
@@ -74,26 +103,64 @@ const current = computed(() => props.tabs[active.value] ?? props.tabs[0])
           >
             <button
               v-for="(tab, i) in tabs"
+              :id="`${uid}-tab-${i}`"
               :key="tab.label"
               type="button"
               role="tab"
               class="m-hero__tab"
               :aria-selected="i === active"
+              :aria-controls="`${uid}-panel-${i}`"
               @click="active = i"
             >
               {{ tab.label }}
             </button>
           </div>
-          <pre
-            class="m-code m-hero__pre"
-            role="tabpanel"
-          ><template
-            v-for="(line, i) in current?.lines"
-            :key="i"
-          ><span class="m-prompt">{{ current?.prompt ?? '$' }} </span>{{ line.cmd }}<span
-            v-if="line.comment"
-            class="m-comment"
-          >  # {{ line.comment }}</span>{{ '\n' }}</template></pre>
+          <!-- Все вкладки лежат в одной ячейке сетки, видна активная: высота блока — по самой высокой вкладке
+               на любой ширине, и при переключении первый экран не прыгает (решение владельца 2026-12-04) -->
+          <div class="m-hero__panels">
+            <div
+              v-for="(tab, t) in tabs"
+              :id="`${uid}-panel-${t}`"
+              :key="tab.label"
+              class="m-code m-hero__pre"
+              :class="{ 'is-active': t === active }"
+              role="tabpanel"
+              :aria-labelledby="`${uid}-tab-${t}`"
+              :inert="t !== active"
+            >
+              <div
+                v-for="(line, i) in tab.lines"
+                :key="i"
+                class="m-hero__line"
+                :class="{ 'is-copied': copied === `${t}-${i}` }"
+                role="button"
+                tabindex="0"
+                :aria-label="`${copyLabel ?? 'Copy'}: ${line.cmd}`"
+                @click="copy(`${t}-${i}`, line.cmd)"
+                @keydown.enter.prevent="copy(`${t}-${i}`, line.cmd)"
+                @keydown.space.prevent="copy(`${t}-${i}`, line.cmd)"
+              >
+                <span class="m-prompt">{{ `${tab.prompt ?? '$'} ` }}</span>{{ line.cmd }}<span
+                  v-if="line.comment"
+                  class="m-comment"
+                >{{ `  # ${line.comment}` }}</span>
+                <span
+                  class="m-hero__tip"
+                  aria-hidden="true"
+                >
+                  <UIcon
+                    :name="copied === `${t}-${i}` ? 'i-lucide-check' : 'i-lucide-copy'"
+                    class="m-hero__tip-icon"
+                  />
+                  {{ copied === `${t}-${i}` ? (copiedLabel ?? 'Copied') : (copyLabel ?? 'Copy') }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <span
+            class="sr-only"
+            aria-live="polite"
+          >{{ copied ? (copiedLabel ?? 'Copied') : '' }}</span>
         </div>
       </div>
     </div>
@@ -275,9 +342,87 @@ const current = computed(() => props.tabs[active.value] ?? props.tabs[0])
   outline-offset: -1.5pt;
 }
 
+.m-hero__panels {
+  display: grid;
+}
+
 .m-hero__pre {
+  grid-area: 1 / 1;
   background: transparent;
-  min-height: 63pt;
+  /* Строки подсвечиваются на всю ширину: поля блока по бокам отдаём строкам */
+  padding-inline: 0;
+}
+
+.m-hero__pre:not(.is-active) {
+  visibility: hidden;
+}
+
+/* Строка команды: наведение подсвечивает её и показывает подсказку о копировании; клик копирует команду */
+.m-hero__line {
+  position: relative;
+  padding-inline: 13.5pt;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.m-hero__line:hover,
+.m-hero__line:focus-visible,
+.m-hero__line.is-copied {
+  background: rgb(47 208 239 / 0.08);
+}
+
+.m-hero__line:focus-visible {
+  outline: 1.5pt solid var(--m-accent);
+  outline-offset: -1.5pt;
+}
+
+/* Подсказка — над строкой у правого края: не закрывает саму команду и её комментарий */
+.m-hero__tip {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  right: 7.5pt;
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5pt;
+  padding: 1.5pt 7.5pt;
+  border: 0.75pt solid var(--ui-border-accented);
+  border-radius: 999px;
+  background: var(--ui-bg-elevated);
+  color: var(--ui-text-highlighted);
+  font: 500 8.25pt/1.5 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  box-shadow: 0 3pt 9pt rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transform: translateY(3pt);
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
+}
+
+.m-hero__tip-icon {
+  width: 10.5pt;
+  height: 10.5pt;
+  color: var(--m-accent);
+}
+
+.m-hero__line:hover .m-hero__tip,
+.m-hero__line:focus-visible .m-hero__tip,
+.m-hero__line.is-copied .m-hero__tip {
+  opacity: 1;
+  transform: translateY(1.5pt);
+}
+
+.m-hero__line.is-copied .m-hero__tip {
+  border-color: var(--m-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hero__tip,
+  .m-hero__line {
+    transition: none;
+  }
 }
 
 .m-hero__strip {

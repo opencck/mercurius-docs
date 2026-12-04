@@ -21,6 +21,8 @@ github:
   to: https://github.com/opencck/mercurius
 imageAlt: A winged titanium sandal, the Mercurius emblem
 tabsLabel: Install commands
+copyLabel: Click to copy
+copiedLabel: Copied
 tabs:
   - label: "Server"
     lines:
@@ -87,6 +89,38 @@ Autonomous. Secure. Yours.
 Mercurius is an open-source agent that lives on your server and works through Telegram: it searches, writes code, runs your servers over SSH and plans the work. Before anything it can't undo, it stops and asks you — and limits on turns and tokens, plus spend caps you set, keep a runaway task from turning into a bill.
 ::
 
+::m-audience
+---
+items:
+  - icon: i-lucide-server-cog
+    who: Developers and admins
+    title: You run servers and projects
+    text: "Ask from Telegram: upgrade a package, check the site, read a log. Server commands go over SSH through a command policy, wait for your card and stay in the log."
+  - icon: i-lucide-users
+    who: Small teams
+    title: One agent for everyone
+    text: "Each participant gets their own permissions, limits, projects and memory. In a forum group, a topic is a project. Strangers wait for your decision."
+  - icon: i-lucide-calendar-clock
+    who: Recurring work
+    title: The same job every day
+    text: "Jobs on a schedule or a signed webhook. The result lands in the chat where the job was set, and a night-time report waits for quiet hours to end."
+  - icon: i-lucide-key-round
+    who: Careful with data
+    title: Your keys stay with you
+    text: "The agent runs on your server. Secrets are stored there and passed by name: the model sees the secret's name, not its value. Only the models you listed are called."
+notFor:
+  text: "Not a fit if you want an assistant on a laptop without a server, or another messenger: Mercurius lives on a server with Docker Compose and talks through Telegram and the WebSocket API."
+  link:
+    label: Compare with OpenClaw and Hermes Agent
+    to: /en/compare/agents
+---
+#title
+Who Mercurius is for
+
+#description
+People with their own server and work they want to hand off from a chat — without giving their keys to someone else's service or losing sight of what the agent does.
+::
+
 ::m-features
 ---
 more:
@@ -135,10 +169,10 @@ items:
     to: /en/agent/system-prompt
 ---
 #title
-One message. The whole job.
+What Mercurius can do
 
 #description
-Write the task in Telegram the way you would tell a colleague. Mercurius breaks it into steps, picks the right tools, reports back — and remembers what it learned.
+Each capability lists the bot commands and agent tools it works through. Most settings change right in the chat, without editing files.
 ::
 
 ::m-dialog
