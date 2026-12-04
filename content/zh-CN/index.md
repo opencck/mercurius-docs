@@ -175,6 +175,39 @@ Mercurius 能做什么
 每项能力都列出了它所用的机器人命令和智能体工具。大多数设置可直接在对话中修改，无需编辑文件。
 ::
 
+::m-memory
+---
+layersTitle: 智能体开始任务时知道什么
+layers:
+  - { tone: always, title: 规则与个性, text: "由你设定；智能体不会自行修改" }
+  - { tone: always, title: 个人资料与工作摘要, text: "你是谁、如何与你合作；新增内容需经你同意" }
+  - { tone: project, title: 项目, text: "目标、决定和待办任务——提供给当前发消息的人" }
+  - { tone: search, title: 事实, text: "只取与消息相关的部分" }
+  - { tone: search, title: 历史与经验, text: "过往对话和有效做法——需要时才调取" }
+steps:
+  - icon: i-lucide-file-check
+    title: 记住事实，而不是复述
+    text: "每条陈述单独保存：来源、可信程度以及如何变化。你说过的话比智能体的推断更有分量，出过错的事实会失去可信度。"
+  - icon: i-lucide-users
+    title: 按人和项目分开
+    text: "每个人、每个项目都有自己的记忆区域。智能体在一次对话中了解到的内容，不会出现在别人的对话里。"
+  - icon: i-lucide-filter
+    title: 只带上需要的内容
+    text: "每一步之前，智能体按词语和语义搜索，只把与任务相关的内容交给模型。多余的内容既不会推高账单，也不会干扰模型。语义搜索在你的服务器上运行——记忆文本不会发给外部服务。"
+  - icon: i-lucide-moon-star
+    title: 夜间整理
+    text: "开启夜间睡眠后，智能体会找出重复和矛盾——例如同一个人对应两个不同的城市。删除或修改什么由你决定；它的规则不会被改动。"
+links:
+  - { label: 记忆层, to: /zh-cn/memory/layers }
+  - { label: 夜间睡眠, to: /zh-cn/memory/sleep }
+---
+#title
+Mercurius 如何记忆
+
+#description
+记忆决定了智能体带着什么开始每项任务。Mercurius 保存的不是对话复述，而是带来源和可信度的独立事实——每一步之前只取与工作相关的内容。
+::
+
 ::m-dialog
 ---
 dateLabel: 今天

@@ -175,6 +175,39 @@ What Mercurius can do
 Each capability lists the bot commands and agent tools it works through. Most settings change right in the chat, without editing files.
 ::
 
+::m-memory
+---
+layersTitle: What the agent knows when it starts a task
+layers:
+  - { tone: always, title: Rules and personality, text: "Set by you; the agent does not change them itself" }
+  - { tone: always, title: Profile and working summary, text: "Who you are and how to work with you; additions need your consent" }
+  - { tone: project, title: Project, text: "Goal, decisions and open tasks — for whoever is writing now" }
+  - { tone: search, title: Facts, text: "Only those that relate to the message" }
+  - { tone: search, title: History and experience, text: "Past conversations and techniques that worked — when needed" }
+steps:
+  - icon: i-lucide-file-check
+    title: Remembers facts, not retellings
+    text: "Each statement is stored on its own: where it came from, how far it can be trusted and how it changed. What you said weighs more than what the agent inferred, and a fact that let it down loses trust."
+  - icon: i-lucide-users
+    title: Separate for people and projects
+    text: "Each person and each project has its own memory area. What the agent learned in one conversation does not surface in someone else's."
+  - icon: i-lucide-filter
+    title: Brings only what is needed
+    text: "Before every step the agent searches by words and by meaning and gives the model only what relates to the task. Nothing extra inflates the bill or confuses the model. Meaning search runs on your server — memory texts are not sent to an outside service."
+  - icon: i-lucide-moon-star
+    title: Tidies up at night
+    text: "With nightly sleep on, the agent finds duplicates and contradictions — say, two different cities for one person. You decide what to remove or fix; its rules are left untouched."
+links:
+  - { label: Memory layers, to: /en/memory/layers }
+  - { label: Nightly sleep, to: /en/memory/sleep }
+---
+#title
+How Mercurius remembers
+
+#description
+Memory decides what the agent brings to every task. Mercurius keeps not retellings of conversations but separate facts with a source and a level of trust — and before each step takes only what relates to the job.
+::
+
 ::m-dialog
 ---
 dateLabel: Today
