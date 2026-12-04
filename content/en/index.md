@@ -1,10 +1,10 @@
 ---
 title: "Mercurius — self-hosted autonomous AI agent in Telegram"
-description: "Open-source AI agent on your own server. Works through Telegram, runs code and servers in a sandbox, asks before anything irreversible. Limits on tokens and spend."
+description: "Open-source AI agent on your own server, driven from Telegram. Runs commands in a sandbox, asks before anything irreversible, keeps hard limits on spend."
 source: references/mercurius/README.md@0fc19d22
 seo:
   title: "Autonomous, secure AI agent on your own server"
-  description: "Open-source AI agent on your own server. Works through Telegram, runs code and servers in a sandbox, asks before anything irreversible. Limits on tokens and spend."
+  description: "Open-source AI agent on your own server, driven from Telegram. Runs commands in a sandbox, asks before anything irreversible, keeps hard limits on spend."
   ogImage: https://mercurius.opencck.org/images/og-en.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
