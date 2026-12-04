@@ -1,11 +1,10 @@
 <script setup lang="ts">
-// spec: BRIEF §4.2 — таблица сравнения из файла данных app/data/compare.ts, с датой сверки и источниками
-import { checkedAt, langOf, products, rows, sources } from '~/data/compare'
+// spec: BRIEF §12.3 — таблица сравнения из файла данных app/data/compare.ts: под каждой категорией — что она даёт вам;
+// без дат сверок и служебных отметок (§12.3.12) — они в комментарии файла данных и в research/
+import { langOf, products, rows } from '~/data/compare'
 
 defineProps<{
   criterionLabel: string
-  checkedLabel: string
-  sourcesLabel: string
   more?: { label: string, to: string }
 }>()
 
@@ -62,7 +61,8 @@ const lang = computed(() => langOf(locale.value))
               :key="row.criterion.en"
             >
               <th scope="row">
-                {{ row.criterion[lang] }}
+                <span class="m-compare__crit">{{ row.criterion[lang] }}</span>
+                <span class="m-compare__benefit">{{ row.benefit[lang] }}</span>
               </th>
               <td
                 v-for="(value, i) in row.values"
@@ -76,19 +76,6 @@ const lang = computed(() => langOf(locale.value))
         </table>
       </div>
 
-      <p class="m-compare__note">
-        {{ checkedLabel }} {{ checkedAt }}. {{ sourcesLabel }}:
-        <template
-          v-for="(source, i) in sources"
-          :key="source.href"
-        >
-          <a
-            :href="source.href"
-            target="_blank"
-            rel="noopener"
-          >{{ source.label }}</a><template v-if="i < sources.length - 1">, </template>
-        </template>.
-      </p>
       <NuxtLink
         v-if="more"
         :to="more.to"
@@ -141,9 +128,24 @@ thead th {
 }
 
 tbody th {
-  width: 22%;
+  width: 28%;
   font-weight: 500;
   color: var(--ui-text-highlighted);
+}
+
+.m-compare__crit {
+  display: block;
+  font-weight: 600;
+}
+
+/* Польза категории для читателя — под её названием, приглушённо (BRIEF §12.3: «что это даёт вам») */
+.m-compare__benefit {
+  display: block;
+  margin-top: 4.5pt;
+  font-size: 9.75pt;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ui-text-muted);
 }
 
 td {
@@ -159,18 +161,9 @@ thead th.is-ours {
   background: color-mix(in srgb, var(--m-accent) 12%, var(--ui-bg-muted));
 }
 
-.m-compare__note {
-  margin: 12pt 0 0;
-  font-size: 9.75pt;
-  line-height: 1.6;
-  color: var(--ui-text-muted);
-}
 
 .m-compare__more {
   margin-top: 15pt;
 }
 
-.m-compare__note a {
-  color: var(--m-accent);
-}
 </style>

@@ -1,109 +1,183 @@
-// spec: BRIEF §4.2, §3.3 — сравнение на главной: только OpenClaw и Hermes Agent (решение владельца) и только критерии,
-// которые сейчас решают выбор агента: контроль рискованных действий, изоляция, расходы, команда, скиллы, изменения
-// поведения, аудит, память, A2A, данные (решение владельца 2026-12-02 — убрать непоказательное: лицензию, установку,
-// каналы). Факты: Меркуриус — бриф @0fc19d22; Hermes — код @e96221fa (конспекты Меркуриуса); OpenClaw — docs.openclaw.ai.
-// Полная таблица со всеми темами — страница документации «Сравнение».
+// spec: BRIEF §12.3 — сравнение на главной: одни и те же категории и один уровень подробности для всех трёх; под каждой
+// категорией — что это даёт пользователю. Без дат сверок, версий протоколов и меняющихся чисел (§12.2.2, §12.3.12).
+// Факты и источники по каждой ячейке — research/compare-2026-12.md: Меркуриус — references/mercurius@92587886;
+// Hermes Agent — разбор его кода @e96221fa (docs/notes Меркуриуса); OpenClaw — docs.openclaw.ai, прочитано 2026-12-04.
+// «Не описано» — не нашли в документации, а не «нет» (§12.2.3). Полная версия — страница документации «Сравнение».
 export type Lang = 'en' | 'ru' | 'zh'
 type Text = Record<Lang, string>
 
-export const checkedAt = '2026-12-02'
-
 export const products = ['Mercurius', 'OpenClaw', 'Hermes Agent'] as const
 
-export const sources: { label: string, href: string }[] = [
-  { label: 'github.com/opencck/mercurius', href: 'https://github.com/opencck/mercurius' },
-  { label: 'docs.openclaw.ai', href: 'https://docs.openclaw.ai/' },
-  { label: 'hermes-agent.nousresearch.com', href: 'https://hermes-agent.nousresearch.com/docs/' },
-  { label: 'Mercurius knowledge base on hermes-agent', href: 'https://github.com/opencck/mercurius/tree/master/docs/notes' },
-]
+export type Row = { criterion: Text, benefit: Text, values: [Text, Text, Text] }
 
-export const rows: { criterion: Text, values: [Text, Text, Text] }[] = [
+export const rows: Row[] = [
   {
-    criterion: { en: 'Irreversible actions', ru: 'Необратимые действия', zh: '不可逆操作' },
+    criterion: { en: 'Risky actions', ru: 'Рискованные действия', zh: '高风险操作' },
+    benefit: {
+      en: 'The agent will not push code, run a command on your server or publish a post without your yes.',
+      ru: 'Агент не отправит код, не выполнит команду на сервере и не опубликует пост без вашего «да».',
+      zh: '没有你的同意，智能体不会推送代码、在服务器上执行命令或发布帖子。',
+    },
     values: [
-      { en: 'Always wait for the owner’s card: git push, ssh, uploads, non-GET HTTP, channel posts, requests with a secret', ru: 'Всегда ждут карточки владельца: git push, ssh, выгрузка, HTTP кроме GET, посты в канал, запросы с секретом', zh: '始终等待所有者的确认卡片：git push、ssh、上传、非 GET 的 HTTP、频道发帖、携带密钥的请求' },
-      { en: 'Decided by the exec policy; by default it does not ask (ask: off)', ru: 'Решает политика команд; по умолчанию не спрашивает (ask: off)', zh: '由执行策略决定；默认不询问（ask: off）' },
-      { en: 'An AI reviewer approves by default; a person only on escalation', ru: 'По умолчанию одобряет ИИ-проверяющий; человек — только при эскалации', zh: '默认由 AI 审核批准；只有升级时才问人' },
+      { en: 'Always wait for your confirmation: pushing code, commands on servers, uploads, requests that change something on the web, channel posts', ru: 'Всегда ждут вашего подтверждения: отправка кода, команды на серверах, выгрузка файлов, запросы, которые что-то меняют в интернете, посты в канал', zh: '始终等待你的确认：推送代码、服务器命令、上传文件、会修改网络内容的请求、频道发帖' },
+      { en: 'Decided by settings; by default the agent does not ask', ru: 'Решают настройки; по умолчанию агент не спрашивает', zh: '由设置决定；默认不询问' },
+      { en: 'By default an AI reviewer decides; a person is asked only in unclear cases', ru: 'По умолчанию решает ИИ-проверяющий; человека спрашивают только в неясных случаях', zh: '默认由 AI 审核决定；只有不明确时才问人' },
     ],
   },
   {
-    criterion: { en: 'Where commands run', ru: 'Где исполняются команды', zh: '命令在哪里运行' },
+    criterion: { en: 'Where commands run', ru: 'Где выполняются команды', zh: '命令在哪里运行' },
+    benefit: {
+      en: 'The agent’s commands cannot reach the whole system, and one heavy task cannot take over the server.',
+      ru: 'Команды агента не получают доступ ко всей системе, а одна тяжёлая задача не займёт весь сервер.',
+      zh: '智能体的命令无法触及整个系统，一个繁重的任务也不会占满服务器。',
+    },
     values: [
-      { en: 'Always in a sandbox container with limits on CPU, memory, processes and disk', ru: 'Всегда в контейнере-песочнице с лимитами на CPU, память, процессы и диск', zh: '始终在有 CPU、内存、进程和磁盘限额的沙箱容器中' },
-      { en: 'Sandbox is off by default — on the gateway host', ru: 'Песочница по умолчанию выключена — на хосте шлюза', zh: '沙箱默认关闭——在网关主机上运行' },
-      { en: 'On the host by default (local backend); Docker and others are optional', ru: 'По умолчанию на хосте (бэкенд local); Docker и другие — по желанию', zh: '默认在主机上（local 后端）；Docker 等为可选' },
+      { en: 'Always in a separate isolated environment with its own limits on processor, memory, processes and disk', ru: 'Всегда в отдельной изолированной среде со своими пределами процессора, памяти, процессов и диска', zh: '始终在独立的隔离环境中运行，处理器、内存、进程和磁盘各有限额' },
+      { en: 'Isolation is off by default; when on, resource limits are not described', ru: 'Изоляция по умолчанию выключена; пределы ресурсов при включении не описаны', zh: '隔离默认关闭；开启后的资源限额未见说明' },
+      { en: 'On the machine itself by default; isolation is optional', ru: 'По умолчанию на самой машине; изоляция — по желанию', zh: '默认直接在本机运行；隔离为可选' },
     ],
   },
   {
-    criterion: { en: 'Spending control', ru: 'Контроль расходов', zh: '支出控制' },
+    criterion: { en: 'What you see about spending', ru: 'Что видно о расходах', zh: '能看到哪些支出' },
+    benefit: {
+      en: 'You see not just how much was spent, but on which task and model — and how much is left.',
+      ru: 'Видно не только сколько потрачено, но и на какую задачу и модель — и сколько осталось.',
+      zh: '不仅能看到花了多少，还能看到花在哪个任务和模型上，以及还剩多少。',
+    },
     values: [
-      { en: 'Hard caps in code: tokens per run, money per day and month for the agent, money per day for each person', ru: 'Жёсткие потолки в коде: токены на запуск, деньги в сутки и в месяц на агента, деньги в сутки на каждого человека', zh: '代码强制的硬上限：每次运行的令牌、智能体每日和每月金额、每人每日金额' },
-      { en: 'Usage is reported; no spend cap described', ru: 'Расход показывается; потолок не описан', zh: '报告用量；未说明支出上限' },
-      { en: 'Spend is counted per task; not capped', ru: 'Расход считается по задачам; не ограничивается', zh: '按任务统计支出；不设上限' },
+      { en: 'Spending by model and by day, the most expensive tasks, cost of each task with helpers included, remaining balance of keys and subscriptions', ru: 'Расход по моделям и дням, самые дорогие задачи, стоимость каждой задачи вместе с помощниками, остатки ключей и подписок', zh: '按模型和日期的支出、最贵的任务、含助手在内的每个任务成本、密钥和订阅余额' },
+      { en: 'Tokens and cost per session; a usage tab', ru: 'Токены и стоимость по сессиям; вкладка расхода', zh: '按会话的令牌和成本；用量页面' },
+      { en: 'Cost of each model call, marked as exact or estimated; spending per session', ru: 'Стоимость каждого вызова модели с пометкой «точно» или «оценка»; расход по сессиям', zh: '每次模型调用的成本，标明精确或估算；按会话的支出' },
     ],
   },
   {
-    criterion: { en: 'Limits per task', ru: 'Лимиты на задачу', zh: '每个任务的限额' },
+    criterion: { en: 'Limits on a task and on money', ru: 'Пределы на задачу и на деньги', zh: '任务和金额上限' },
+    benefit: {
+      en: 'A stuck task stops by itself, and the bill never goes past the ceiling you set.',
+      ru: 'Зависшая задача останавливается сама, а счёт не выходит за потолок, который вы задали.',
+      zh: '卡住的任务会自行停止，账单不会超过你设定的上限。',
+    },
     values: [
-      { en: '750 turns, 1M tokens, 8 h per run, 120 s per tool call; one last call to sum up', ru: '750 ходов, 1 млн токенов, 8 ч на запуск, 120 с на инструмент; последний вызов — для итога', zh: '每次运行 750 轮、100 万令牌、8 小时，每次工具调用 120 秒；最后一次调用用于总结' },
-      { en: '48 h per model attempt; no turn limit described', ru: '48 ч на попытку модели; лимит ходов не описан', zh: '每次模型尝试 48 小时；未说明轮次上限' },
-      { en: '500 iterations; optional time budget; tokens not limited', ru: '500 итераций; необязательный бюджет времени; токены не ограничены', zh: '500 次迭代；可选时间预算；令牌不受限' },
+      { en: 'Steps, tokens and time per task, time per tool; money per day and month for the agent and per day for each person', ru: 'Шаги, токены и время на задачу, время на инструмент; деньги в сутки и месяц на агента и в сутки на каждого человека', zh: '每个任务的步数、令牌和时间，每个工具的时间；智能体每日和每月金额、每人每日金额' },
+      { en: 'Time per attempt and per tool; stops on repeated identical calls; money limits not described', ru: 'Время на попытку и на инструмент; остановка на повторяющихся вызовах; денежные пределы не описаны', zh: '每次尝试和每个工具的时间；重复调用时停止；金额上限未见说明' },
+      { en: 'Steps per task, optional time limit; token and money limits not described', ru: 'Шаги на задачу, время — по желанию; пределы токенов и денег не описаны', zh: '每个任务的步数，可选时间限制；令牌和金额上限未见说明' },
     ],
   },
   {
-    criterion: { en: 'A team on one agent', ru: 'Команда на одном агенте', zh: '团队共用一个智能体' },
+    criterion: { en: 'Several people, one agent', ru: 'Несколько людей у одного агента', zh: '多人共用一个智能体' },
+    benefit: {
+      en: 'One agent for the whole team instead of one per person — and nobody sees what is not theirs.',
+      ru: 'Один агент на команду, а не по агенту на каждого, — и никто не видит чужого.',
+      zh: '整个团队共用一个智能体，而不是每人一个——并且谁也看不到别人的内容。',
+    },
     values: [
-      { en: 'Roles with 11 rights; each person gets own projects, memory, tools, limits and money cap', ru: 'Роли с 11 правами; у каждого свои проекты, память, инструменты, лимиты и денежный потолок', zh: '角色拥有 11 种权限；每人都有自己的项目、记忆、工具、限额和金额上限' },
-      { en: 'A trusted team only: “not a boundary for mutually adversarial users”', ru: 'Только доверенная команда: «не граница для взаимно враждебных пользователей»', zh: '仅限受信任团队：“不是互相敌对用户之间的边界”' },
-      { en: 'Allowlists and pairing; no per-person rights, projects or limits', ru: 'Списки допуска и сопряжение; нет прав, проектов и лимитов на человека', zh: '白名单和配对；没有按人的权限、项目或限额' },
+      { en: 'Strangers wait for your decision; each person has their own projects, memory and conversations; a project can be a topic in a group chat', ru: 'Незнакомцы ждут вашего решения; у каждого свои проекты, память и разговоры; проект может быть темой в группе', zh: '陌生人需等你决定；每人有各自的项目、记忆和对话；项目可以是群组中的一个话题' },
+      { en: 'Pairing and allowlists; the docs say this is not a boundary between people who do not trust each other', ru: 'Сопряжение и списки допуска; документация говорит, что это не граница между людьми, которые не доверяют друг другу', zh: '配对和允许列表；文档说明这不是互不信任者之间的边界' },
+      { en: 'Allowlists and pairing; separate projects and memory per person not described', ru: 'Списки допуска и сопряжение; отдельные проекты и память на человека не описаны', zh: '允许列表和配对；每人独立的项目和记忆未见说明' },
     ],
   },
   {
-    criterion: { en: 'Skills and MCP servers', ru: 'Скиллы и MCP-серверы', zh: '技能与 MCP 服务器' },
+    criterion: { en: 'Roles and permissions', ru: 'Роли и права', zh: '角色和权限' },
+    benefit: {
+      en: 'Each person gets only the abilities they need and works within their own limits, including money.',
+      ru: 'Каждый получает только нужные возможности и работает в своих границах — в том числе по деньгам.',
+      zh: '每个人只获得所需的能力，并在自己的边界内工作——包括金额。',
+    },
     values: [
-      { en: 'The owner approves each skill and each MCP entry; skills are checked on every write and read; MCP runs in the sandbox, secrets by name', ru: 'Владелец одобряет каждый скилл и каждую запись MCP; скиллы проверяются при каждой записи и чтении; MCP — в песочнице, секреты по имени', zh: '所有者批准每个技能和每条 MCP 记录；每次写入和读取都检查技能；MCP 在沙箱中运行，密钥按名称引用' },
-      { en: 'Public ClawHub registry with moderation and scans; installs gated by a setting', ru: 'Публичный каталог ClawHub с модерацией и проверками; установка — по настройке', zh: '公开的 ClawHub 注册表，有审核和扫描；安装由设置控制' },
-      { en: 'A pattern scanner with trust levels; MCP processes run on the host', ru: 'Сканер по шаблонам с уровнями доверия; процессы MCP — на хосте', zh: '按模式扫描并分信任级别；MCP 进程在主机上运行' },
+      { en: 'Ready-made and your own roles; tools, limits and a money ceiling per person; rights can be given for one project', ru: 'Готовые и свои роли; инструменты, лимиты и денежный потолок на человека; права можно выдать на один проект', zh: '预设角色和自定义角色；每人的工具、限额和金额上限；可只授予某个项目的权限' },
+      { en: 'Roles with access scopes and tool policies per agent; money limits per person not described', ru: 'Роли с областями доступа и политики инструментов на агента; денежные пределы на человека не описаны', zh: '带访问范围的角色和按智能体的工具策略；每人金额上限未见说明' },
+      { en: 'Permissions per person not described', ru: 'Права на человека не описаны', zh: '按人的权限未见说明' },
     ],
   },
   {
-    criterion: { en: 'Changes to its own behaviour', ru: 'Изменение собственного поведения', zh: '修改自身行为' },
+    criterion: { en: 'Skills', ru: 'Навыки (скиллы)', zh: '技能' },
+    benefit: {
+      en: 'The agent learns new techniques, but they reach its work only with your consent.',
+      ru: 'Агент учится новым приёмам, но в работу они попадают только с вашего согласия.',
+      zh: '智能体可以学习新方法，但只有经你同意才会用于工作。',
+    },
     values: [
-      { en: 'A proposal runs 22 test tasks with a judge model, goes live only without regressions and can be rolled back', ru: 'Предложение проходит 22 проверочные задачи с моделью-судьёй, включается только без ухудшений и откатывается', zh: '提议需通过 22 个评测任务并由评审模型判定，无退化才上线，并可回滚' },
-      { en: 'The agent edits its own workspace files (AGENTS.md, SOUL.md); no review gate described', ru: 'Агент правит файлы своего каталога (AGENTS.md, SOUL.md); проверка правок не описана', zh: '智能体编辑自己工作区的文件（AGENTS.md、SOUL.md）；未说明审核环节' },
-      { en: 'Background review edits memory and skills; no test gate', ru: 'Фоновый разбор правит память и скиллы; без проверочного прогона', zh: '后台复盘修改记忆和技能；没有评测关卡' },
+      { en: 'A catalogue with versions; every new or changed skill is turned on only after your approval; installs from GitHub or an archive', ru: 'Каталог с версиями; каждый новый или изменённый навык включается только после вашего одобрения; ставится из GitHub или архива', zh: '带版本的目录；每个新增或修改的技能经你批准后才启用；可从 GitHub 或压缩包安装' },
+      { en: 'Public catalogue with automatic security scans; installation policy: allow, warn or block', ru: 'Публичный каталог с автоматическими проверками безопасности; политика установки: разрешить, предупредить или запретить', zh: '公共目录，带自动安全扫描；安装策略：允许、警告或阻止' },
+      { en: 'Threat scanner with trust levels; unused skills are archived, changes can be rolled back', ru: 'Сканер угроз с уровнями доверия; неиспользуемые навыки архивируются, изменения откатываются', zh: '带信任等级的威胁扫描；未使用的技能会归档，修改可回滚' },
     ],
   },
   {
-    criterion: { en: 'Audit and cost of each task', ru: 'Аудит и стоимость каждой задачи', zh: '每个任务的审计与成本' },
+    criterion: { en: 'MCP: connecting outside tools', ru: 'MCP: подключение внешних инструментов', zh: 'MCP：接入外部工具' },
+    benefit: {
+      en: 'New services connect without a programmer, but get neither your keys nor access to the system behind your back.',
+      ru: 'Новые сервисы подключаются без программиста, но не получают ваших ключей и доступа к системе в обход вас.',
+      zh: '无需程序员即可接入新服务，但它们拿不到你的密钥，也无法绕过你访问系统。',
+    },
     values: [
-      { en: 'Every run: model, tools, spend and a named stop reason; an SSH log per command; weekly trace review', ru: 'Каждый запуск: модель, инструменты, расход и названная причина остановки; журнал SSH по каждой команде; еженедельный разбор трасс', zh: '每次运行：模型、工具、支出和明确的停止原因；每条 SSH 命令都有日志；每周轨迹复盘' },
-      { en: 'Metadata ledger of runs and tools for 30 days, without content', ru: 'Журнал метаданных запусков и инструментов на 30 дней, без содержимого', zh: '运行和工具的元数据账本，保留 30 天，不含内容' },
-      { en: 'Spend per task; audit not described', ru: 'Расход по задачам; аудит не описан', zh: '按任务统计支出；未说明审计' },
+      { en: 'The agent installs a server itself; it runs in the isolated environment, only by a record you approved; keys are passed by name, not value', ru: 'Агент сам ставит сервер; тот работает в изолированной среде и только по одобренной вами записи; ключи передаются по имени, а не значением', zh: '智能体自行安装服务器；它在隔离环境中运行，且仅按你批准的配置运行；密钥按名称传递，而非明文' },
+      { en: 'Servers are added in settings; a filter of allowed tools; sign-in to services', ru: 'Серверы добавляются в настройках; фильтр разрешённых инструментов; вход в сервисы', zh: '在设置中添加服务器；允许的工具过滤；服务登录' },
+      { en: 'Servers are added in settings and run on the machine itself', ru: 'Серверы добавляются в настройках и работают на самой машине', zh: '在设置中添加服务器，直接在本机运行' },
+    ],
+  },
+  {
+    criterion: { en: 'How the agent changes its own behaviour', ru: 'Как агент меняет своё поведение', zh: '智能体如何改变自身行为' },
+    benefit: {
+      en: 'The agent gets better, but cannot quietly get worse.',
+      ru: 'Агент становится лучше, но не может незаметно стать хуже.',
+      zh: '智能体会变得更好，但不会悄悄变差。',
+    },
+    values: [
+      { en: 'Proposes changes from its past work; each one runs on test tasks and a separate model checks the result; switched on only without regressions and with your approval; can be rolled back', ru: 'Предлагает изменения по прошлой работе; каждое прогоняется на проверочных задачах, а результат оценивает отдельная модель; включается только без ухудшений и с вашего одобрения; откатывается', zh: '根据以往工作提出修改；每项修改都在测试任务上运行，并由另一个模型评估结果；只有没有退步且经你批准才启用；可回滚' },
+      { en: 'Edits the files of its own folder; checking before changes apply is not described', ru: 'Правит файлы своего каталога; проверка перед применением не описана', zh: '修改自身目录中的文件；应用前的检查未见说明' },
+      { en: 'A background review updates memory and skills; no test run before changes apply', ru: 'Фоновый разбор дописывает память и навыки; проверочного прогона перед применением нет', zh: '后台复盘会更新记忆和技能；应用前没有测试运行' },
+    ],
+  },
+  {
+    criterion: { en: 'What you can check after a task', ru: 'Что можно проверить после задачи', zh: '任务完成后能核查什么' },
+    benefit: {
+      en: 'You can find out what the agent did, why, and what it cost.',
+      ru: 'Можно разобраться, что сделал агент, почему и сколько это стоило.',
+      zh: '可以弄清智能体做了什么、为什么这样做、花了多少钱。',
+    },
+    values: [
+      { en: 'Every step with its time, tokens and cost; which models and tools; why the task stopped; a log of every command on your servers', ru: 'Каждый шаг со временем, токенами и стоимостью; какие модели и инструменты; почему задача остановилась; журнал каждой команды на серверах', zh: '每一步的时间、令牌和成本；用了哪些模型和工具；任务为何停止；服务器上每条命令的日志' },
+      { en: 'A log of runs and tool calls without their content or cost; conversation history', ru: 'Журнал запусков и вызовов инструментов без содержимого и стоимости; история переписки', zh: '运行和工具调用日志，不含内容和成本；对话历史' },
+      { en: 'Spending by call and session; a separate audit log not described', ru: 'Расход по вызовам и сессиям; отдельный журнал аудита не описан', zh: '按调用和会话的支出；独立的审计日志未见说明' },
     ],
   },
   {
     criterion: { en: 'Memory', ru: 'Память', zh: '记忆' },
+    benefit: {
+      en: 'The agent remembers what matters, separately for each person and project, and does not drag the irrelevant into its work.',
+      ru: 'Агент помнит важное — отдельно для каждого человека и проекта — и не тащит в работу лишнее.',
+      zh: '智能体记住重要的事——按人和项目分别记忆——不会把无关内容带进工作。',
+    },
     values: [
-      { en: 'Facts with origin, trust and versions; edits to what is always in context need the owner; nightly sleep with a dollar ceiling', ru: 'Факты с происхождением, доверием и версиями; правки того, что всегда в контексте, — через владельца; ночной сон с потолком в долларах', zh: '带来源、可信度和版本的事实；修改始终在上下文中的内容需经所有者；夜间睡眠有美元上限' },
-      { en: 'Daily notes and MEMORY.md; nightly dreaming on by default; forget without confirmation', ru: 'Дневные заметки и MEMORY.md; ночной dreaming включён по умолчанию; забывание без подтверждения', zh: '每日笔记和 MEMORY.md；夜间 dreaming 默认开启；遗忘无需确认' },
-      { en: 'Two small files: 2,200 and 1,375 characters; structured facts through plugins', ru: 'Два небольших файла: 2200 и 1375 символов; структурированные факты — через плагины', zh: '两个小文件：2,200 和 1,375 字符；结构化事实通过插件实现' },
+      { en: 'Separate facts with source, trust and history; per person and per project; only facts relevant to the message reach the model; meaning search runs on your server; a nightly check finds duplicates and contradictions', ru: 'Отдельные факты с источником, доверием и историей; свои для человека и проекта; к модели попадают только факты, относящиеся к сообщению; поиск по смыслу работает на вашем сервере; ночная проверка находит копии и противоречия', zh: '独立的事实，带来源、可信度和历史；按人和项目区分；只有与消息相关的事实才交给模型；语义搜索在你的服务器上运行；夜间检查会找出重复和矛盾' },
+      { en: 'Notes in files, searched by words and meaning; meaning search uses an outside provider by default, local is possible; nightly consolidation', ru: 'Заметки в файлах, поиск по словам и смыслу; для поиска по смыслу по умолчанию — внешний сервис, можно локально; ночная консолидация', zh: '文件中的笔记，可按词语和语义搜索；语义搜索默认使用外部服务，也可本地运行；夜间整理' },
+      { en: 'Two small files always in the prompt and search through past conversations; structured facts only via plugins', ru: 'Два небольших файла всегда в подсказке модели и поиск по прошлым разговорам; структурированные факты — только через плагины', zh: '两个始终在提示词中的小文件，以及对过往对话的搜索；结构化事实只能通过插件实现' },
     ],
   },
   {
-    criterion: { en: 'Agent-to-agent (A2A)', ru: 'Связь агентов (A2A)', zh: '智能体互联（A2A）' },
+    criterion: { en: 'Agents working together', ru: 'Совместная работа агентов', zh: '智能体协作' },
+    benefit: {
+      en: 'You can build a team of specialised agents — on different servers and with different owners.',
+      ru: 'Можно собрать команду специализированных агентов — на разных серверах и у разных владельцев.',
+      zh: '可以组建专业智能体团队——分布在不同服务器、属于不同所有者。',
+    },
     values: [
-      { en: 'A2A v1.0: delegate, call and wait, fan out to 2–6 peers, cancel; P-256 keys; the receiver stays under its owner', ru: 'A2A v1.0: отдать, вызвать и ждать, раздать 2–6 соседям, отменить; ключи P-256; принимающий остаётся под своим владельцем', zh: 'A2A v1.0：委派、调用并等待、分派给 2–6 个对等方、取消；P-256 密钥；接收方仍受其所有者管理' },
-      { en: 'A2A 1.0 plugin: send and get; cancel is refused', ru: 'Плагин A2A 1.0: отправить и получить; отмена отклоняется', zh: 'A2A 1.0 插件：发送和获取；拒绝取消' },
-      { en: 'A2A plugin: a blocking call and fan-out by capability', ru: 'Плагин A2A: блокирующий вызов и раздача по возможности', zh: 'A2A 插件：阻塞调用和按能力分派' },
+      { en: 'Hand a task to another agent and wait, or split it among several and collect the result; agents recognise each other by keys; the receiver follows its own owner’s rules; you can share your models with a spending limit', ru: 'Передать задачу другому агенту и дождаться ответа или раздать части нескольким и собрать итог; агенты узнают друг друга по ключам; принимающий работает по правилам своего владельца; свои модели можно отдать соседу с пределом расхода', zh: '把任务交给另一个智能体并等待结果，或分给多个智能体再汇总；智能体通过密钥互相识别；接收方遵守其所有者的规则；可在支出上限内把自己的模型共享给对方' },
+      { en: 'Agents of one installation write to each other and start helpers; a plugin sends a task to an outside agent and gets the result', ru: 'Агенты одной установки пишут друг другу и запускают помощников; плагин отправляет задачу внешнему агенту и получает результат', zh: '同一安装中的智能体互相通信并启动助手；插件可把任务发给外部智能体并取回结果' },
+      { en: 'A plugin for calling an outside agent and waiting for its answer', ru: 'Плагин для вызова внешнего агента с ожиданием ответа', zh: '用于调用外部智能体并等待回复的插件' },
     ],
   },
   {
-    criterion: { en: 'Where your data lives', ru: 'Где ваши данные', zh: '数据存放在哪里' },
+    criterion: { en: 'Where your data lives', ru: 'Где ваши данные', zh: '你的数据在哪里' },
+    benefit: {
+      en: 'Moving or restoring the agent takes one archive, and your data stays on your server.',
+      ru: 'Переезд и восстановление — одним архивом, а данные остаются на вашем сервере.',
+      zh: '迁移和恢复只需一个归档，数据始终留在你的服务器上。',
+    },
     values: [
-      { en: 'Only on your server; export the whole agent into an archive sealed with your password', ru: 'Только на вашем сервере; агента целиком можно выгрузить в архив, запечатанный вашим паролем', zh: '只在你的服务器上；可把整个智能体导出为用你的密码加密的归档' },
-      { en: 'Your computer or server; no hosted tier', ru: 'Ваш компьютер или сервер; облачного тарифа нет', zh: '你的电脑或服务器；没有托管方案' },
-      { en: 'Your machine, or the paid Hermes Cloud', ru: 'Ваша машина или платный Hermes Cloud', zh: '你的机器，或付费的 Hermes Cloud' },
+      { en: 'On your server; the whole agent can be saved into one archive locked with your password and restored', ru: 'На вашем сервере; агента целиком можно сохранить в один архив, закрытый вашим паролем, и восстановить', zh: '在你的服务器上；可把整个智能体存入一个用你的密码保护的归档并恢复' },
+      { en: 'On your computer or server; backup by command', ru: 'На вашем компьютере или сервере; резервная копия командой', zh: '在你的电脑或服务器上；用命令备份' },
+      { en: 'On your machine or in a paid cloud', ru: 'На вашей машине или в платном облаке', zh: '在你的机器上或付费云端' },
     ],
   },
 ]

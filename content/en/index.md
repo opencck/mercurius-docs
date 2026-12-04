@@ -252,8 +252,6 @@ more:
   label: Read the full comparison
   to: /en/compare/agents
 criterionLabel: Comparison of Mercurius, OpenClaw and Hermes Agent
-checkedLabel: Checked on
-sourcesLabel: Sources
 ---
 #title
 Where agents really differ

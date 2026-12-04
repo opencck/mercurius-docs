@@ -252,8 +252,6 @@ more:
   label: 查看完整对比
   to: /zh-cn/compare/agents
 criterionLabel: Mercurius、OpenClaw 与 Hermes Agent 对比
-checkedLabel: 核对日期
-sourcesLabel: 来源
 ---
 #title
 智能体真正的差别在哪里

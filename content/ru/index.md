@@ -252,8 +252,6 @@ more:
   label: Подробное сравнение
   to: /ru/compare/agents
 criterionLabel: Сравнение Меркуриуса, OpenClaw и Hermes Agent
-checkedLabel: Сверено
-sourcesLabel: Источники
 ---
 #title
 Где агенты на самом деле отличаются
