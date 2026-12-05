@@ -63,9 +63,9 @@ tabs:
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: "免费、开源"
-  - icon: i-lucide-languages
-    label: "用你的语言回答"
-  - title: "模型提供商：OpenRouter、OpenAI、Anthropic、Google Gemini、DeepSeek、Moonshot、Qwen、MiniMax、Ollama、Hugging Face、NVIDIA 等 20 多家"
+  - icon: i-lucide-server
+    label: "运行在你的服务器上"
+  - title: "模型提供商：OpenRouter、OpenAI、Anthropic、Google Gemini、DeepSeek、Moonshot、Qwen、MiniMax、Ollama、Hugging Face、NVIDIA 等"
     providers:
       - { icon: i-simple-icons-openrouter, name: OpenRouter }
       - { icon: i-simple-icons-openai, name: OpenAI }
@@ -78,7 +78,6 @@ strip:
       - { icon: i-simple-icons-ollama, name: Ollama }
       - { icon: i-simple-icons-huggingface, name: Hugging Face }
       - { icon: i-simple-icons-nvidia, name: NVIDIA }
-    more: "+20"
   - icon: i-simple-icons-modelcontextprotocol
     label: "接入你的服务"
 ---
@@ -330,36 +329,24 @@ Mercurius 有详细的文档。把它接入你的 AI 助手，助手就会告诉
 ---
 builtIn:
   title: "内置"
-  note: "安装后即可使用"
+  note: "在上文介绍的全部功能之外"
   items:
-    - icon: i-lucide-box
-      title: "智能体及其数据库"
-      text: "智能体本身、数据库以及执行命令的隔离环境"
+    - icon: i-lucide-shield-check
+      title: "受保护的工作区"
+      text: "智能体的命令与你的系统隔离运行，并遵守你设定的限额"
     - icon: i-lucide-send
       title: "Telegram 和你的应用"
-      text: "群组、话题、频道、文件和按钮；可接入你的程序"
-    - icon: i-lucide-brain
-      title: "记忆和夜间睡眠"
-      text: "带来源的事实、语义搜索、夜间检查"
-    - icon: i-lucide-calendar-clock
-      title: "计划任务和项目"
-      text: "按时间或信号执行任务，免打扰时段"
-    - icon: i-lucide-globe
-      title: "搜索和网页阅读"
-      text: "多个搜索服务或带搜索功能的模型"
-    - icon: i-lucide-puzzle
-      title: "技能和外部工具"
-      text: "技能目录，并可接入你的服务"
-    - icon: i-lucide-terminal
-      title: "服务器和邮件"
-      text: "用于服务器和邮箱的现成工具"
+      text: "群组、话题、频道、文件和按钮；你自己的任何应用或聊天软件都能通过开放通道接入"
+    - icon: i-lucide-mail
+      title: "邮件"
+      text: "读取并发送你邮箱中的邮件"
     - icon: i-lucide-network
       title: "智能体网络"
-      text: "与其他智能体互联——Mercurius 及其他"
+      text: "把任务交给其他智能体——你自己的或别人的——并汇总结果"
 optional:
   title: "模块"
   note: "需要时再接入"
-  how: "模块在服务器上的智能体统一配置中接入。模块运行后，智能体就会获得相应工具。"
+  how: "模块在服务器上接入——之后智能体就会获得新的工具。"
   howLink:
     label: "如何接入模块"
     to: "https://github.com/opencck/mercurius/blob/master/README.cn.md"
@@ -421,5 +408,5 @@ note: 你需要自己的服务器，以及至少一个 AI 模型的密钥。分�
 给它翅膀，钥匙留给自己。
 
 #description
-从 GitHub 下载 Mercurius 代码，在设置中填入模型密钥和沟通渠道，然后在服务器上启动智能体。之后就在 Telegram 或已接入的应用里给它布置任务——它会汇报进展和结果。
+从 GitHub 获取 Mercurius，接入模型密钥和你的服务，在自己的服务器上启动智能体——然后给它布置任务。进展和结果它会主动告诉你。
 ::

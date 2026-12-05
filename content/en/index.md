@@ -63,9 +63,9 @@ tabs:
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: "Free, open source"
-  - icon: i-lucide-languages
-    label: "Speaks your language"
-  - title: "Model providers: OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Moonshot, Qwen, MiniMax, Ollama, Hugging Face, NVIDIA and 20 more"
+  - icon: i-lucide-server
+    label: "Runs on your server"
+  - title: "Model providers: OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Moonshot, Qwen, MiniMax, Ollama, Hugging Face, NVIDIA and others"
     providers:
       - { icon: i-simple-icons-openrouter, name: OpenRouter }
       - { icon: i-simple-icons-openai, name: OpenAI }
@@ -78,7 +78,6 @@ strip:
       - { icon: i-simple-icons-ollama, name: Ollama }
       - { icon: i-simple-icons-huggingface, name: Hugging Face }
       - { icon: i-simple-icons-nvidia, name: NVIDIA }
-    more: "+20"
   - icon: i-simple-icons-modelcontextprotocol
     label: "Connects your services"
 ---
@@ -330,36 +329,24 @@ Mercurius has detailed documentation. Connect it to your AI assistant and it wil
 ---
 builtIn:
   title: "Built in"
-  note: "Works right after installation"
+  note: "On top of everything described above"
   items:
-    - icon: i-lucide-box
-      title: "The agent and its database"
-      text: "The agent itself, its database and an isolated environment for commands"
+    - icon: i-lucide-shield-check
+      title: "A protected workspace"
+      text: "The agent’s commands run apart from your system and within the limits you set"
     - icon: i-lucide-send
       title: "Telegram and your apps"
-      text: "Groups, topics, channels, files and buttons; a way to connect your programs"
-    - icon: i-lucide-brain
-      title: "Memory and nightly sleep"
-      text: "Facts with sources, meaning search, a nightly check"
-    - icon: i-lucide-calendar-clock
-      title: "Schedule and projects"
-      text: "Jobs on a timer or on a signal, quiet hours"
-    - icon: i-lucide-globe
-      title: "Search and page reading"
-      text: "Several search services or a model with search"
-    - icon: i-lucide-puzzle
-      title: "Skills and outside tools"
-      text: "A skills catalogue and a way to connect your services"
-    - icon: i-lucide-terminal
-      title: "Servers and mail"
-      text: "Ready-made tools for servers and a mailbox"
+      text: "Groups, topics, channels, files and buttons; any app or messenger of your own connects over an open channel"
+    - icon: i-lucide-mail
+      title: "Mail"
+      text: "Reads and sends email from your mailbox"
     - icon: i-lucide-network
       title: "Agent network"
-      text: "Links with other agents — Mercurius and others"
+      text: "Hands tasks to other agents — yours and others’ — and collects the result"
 optional:
   title: "Modules"
   note: "Added when you need them"
-  how: "Modules are added on the server, in the agent’s shared configuration. Once a module is running, the agent gets its tool."
+  how: "A module is added on the server — after that the agent gets a new tool."
   howLink:
     label: "How to add a module"
     to: "https://github.com/opencck/mercurius#modules"
@@ -421,5 +408,5 @@ note: You will need your own server and a key for at least one AI model. Step-by
 Give it wings. Keep the keys.
 
 #description
-Download the Mercurius code from GitHub, put your model key and chat channel into its settings and start the agent on your server. Then give it tasks in Telegram or in a connected app — it reports on progress and results.
+Get Mercurius from GitHub, connect a model key and your services, start the agent on your server — and give it tasks. It will keep you posted on progress and results.
 ::

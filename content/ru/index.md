@@ -63,9 +63,9 @@ tabs:
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: "Бесплатно, открытый код"
-  - icon: i-lucide-languages
-    label: "Отвечает на вашем языке"
-  - title: "Провайдеры моделей: OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Moonshot, Qwen, MiniMax, Ollama, Hugging Face, NVIDIA и ещё 20"
+  - icon: i-lucide-server
+    label: "Работает на вашем сервере"
+  - title: "Провайдеры моделей: OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Moonshot, Qwen, MiniMax, Ollama, Hugging Face, NVIDIA и другие"
     providers:
       - { icon: i-simple-icons-openrouter, name: OpenRouter }
       - { icon: i-simple-icons-openai, name: OpenAI }
@@ -78,7 +78,6 @@ strip:
       - { icon: i-simple-icons-ollama, name: Ollama }
       - { icon: i-simple-icons-huggingface, name: Hugging Face }
       - { icon: i-simple-icons-nvidia, name: NVIDIA }
-    more: "+20"
   - icon: i-simple-icons-modelcontextprotocol
     label: "Подключает ваши сервисы"
 ---
@@ -330,36 +329,24 @@ links:
 ---
 builtIn:
   title: "Встроено"
-  note: "Работает сразу после установки"
+  note: "Вместе со всем, о чём рассказано выше"
   items:
-    - icon: i-lucide-box
-      title: "Агент и его база"
-      text: "Сам агент, база данных и изолированная среда для команд"
+    - icon: i-lucide-shield-check
+      title: "Защищённое рабочее место"
+      text: "Команды агента выполняются отдельно от вашей системы и в заданных вами пределах"
     - icon: i-lucide-send
       title: "Telegram и ваши приложения"
-      text: "Группы, темы, каналы, файлы и кнопки; подключение ваших программ"
-    - icon: i-lucide-brain
-      title: "Память и ночной сон"
-      text: "Факты с источниками, поиск по смыслу, ночная проверка"
-    - icon: i-lucide-calendar-clock
-      title: "Расписание и проекты"
-      text: "Задания по времени или по сигналу, тихие часы"
-    - icon: i-lucide-globe
-      title: "Поиск и чтение страниц"
-      text: "Несколько поисковых сервисов или модель с поиском"
-    - icon: i-lucide-puzzle
-      title: "Навыки и внешние инструменты"
-      text: "Каталог навыков и подключение ваших сервисов"
-    - icon: i-lucide-terminal
-      title: "Серверы и почта"
-      text: "Готовые инструменты для работы с серверами и почтовым ящиком"
+      text: "Группы, темы, каналы, файлы и кнопки; любое своё приложение или мессенджер подключается по открытому каналу"
+    - icon: i-lucide-mail
+      title: "Почта"
+      text: "Читает и отправляет письма из вашего почтового ящика"
     - icon: i-lucide-network
       title: "Сеть агентов"
-      text: "Связь с другими агентами — Меркуриусами и не только"
+      text: "Передаёт задачи другим агентам — своим и чужим — и собирает результат"
 optional:
   title: "Модули"
   note: "Подключаются, когда понадобятся"
-  how: "Модули подключаются на сервере, в общей конфигурации агента. Когда модуль запущен, у агента появляется его инструмент."
+  how: "Модуль подключают на сервере — после этого у агента появляется новый инструмент."
   howLink:
     label: "Как подключить модуль"
     to: "https://github.com/opencck/mercurius/blob/master/README.ru.md#модули"
@@ -421,5 +408,5 @@ note: Понадобятся свой сервер и ключ хотя бы о�
 Дайте ему крылья. Ключи оставьте себе.
 
 #description
-Скачайте код Меркуриуса с GitHub, впишите в настройки ключ модели и канал связи и запустите агента на сервере. Дальше давайте ему задачи в Telegram или в подключённом приложении — он сообщит о ходе работы и результатах.
+Скачайте Меркуриус с GitHub, подключите ключ модели и свои сервисы, запустите агента на своём сервере — и давайте ему задачи. О ходе работы и результатах он будет сообщать сам.
 ::

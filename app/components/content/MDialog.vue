@@ -44,7 +44,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="m-section">
+  <section
+    id="approvals"
+    class="m-section"
+  >
     <div class="m-dialog m-wrap">
       <div class="m-dialog__text">
         <h2 class="m-h2">

@@ -10,7 +10,10 @@ defineProps<{
 </script>
 
 <template>
-  <section class="m-cta">
+  <section
+    id="start"
+    class="m-cta"
+  >
     <div class="m-cta__inner m-wrap">
       <h2 class="m-h2">
         <slot

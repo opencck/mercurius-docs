@@ -13,7 +13,10 @@ defineProps<{
 </script>
 
 <template>
-  <section class="m-section">
+  <section
+    id="how-it-works"
+    class="m-section"
+  >
     <div class="m-wrap">
       <div class="m-head">
         <h2 class="m-h2">
