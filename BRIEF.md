@@ -20,7 +20,7 @@
     (MHero, MFeatures, MDialog — чат Telegram, MRoute, MProviders, MCompare + `app/data/compare.ts`, MAgents, MModules,
     MCta, MSchema); шапка — `app/components/app/AppHeaderLogo.vue`; флаг США — `app/components/LanguageSelect.vue`;
     превью ссылок — `app/plugins/og-default.ts` и `scripts/og.mjs`; редирект корня — `server/middleware/root-locale.ts`;
-    поиск для MCP — `server/mcp/tools/search-docs.ts`; тема и токены — `DESIGN.md`, `app/app.css`, `app/app.config.ts`;
+    поиск для MCP — `server/mcp/tools/search-docs.ts`; тема и токены — `DESIGN.md` (в `mercurius-ui`, §4.5), `app/app.css`, `app/app.config.ts`;
     кеш, заголовки безопасности, сжатие, предзагрузка шрифта — `nuxt.config.ts`.
   - **Документация готова:** 1 Начало работы (введение, установка), 2 Агент (цикл и лимиты, подтверждения, системный
     промпт и самоулучшение), 3 Память (слои, сон), 4 Модели (категории), 5 Люди (роли), 6 Сеть (A2A), 7 Сравнение —
@@ -183,8 +183,9 @@ Hermes Agent (решение владельца 2026-12-02); остальные 
 упрощённый китайский (`/zh`). Каждая страница лендинга и документации — на всех трёх.
 
 ### 4.5 Бренд и стиль
-Токены и правила оформления — `DESIGN.md` в корне (формат google-labs-code/design.md, проверка
-`npx @google/design.md lint DESIGN.md`); `app/app.css` и `app/app.config.ts` реализуют его значения. Ниже — откуда стиль.
+Токены и правила оформления — `DESIGN.md` лежит в корне репозитория [`opencck/mercurius-ui`](https://github.com/opencck/mercurius-ui) (перенесён туда 2026-12-06, решение владельца: один источник тем для сайта, клиента для рабочего стола и веб-приложения); здесь он доступен через референс — `references/mercurius/clients/ui/DESIGN.md` (сабмодуль `clients/ui` внутри `references/mercurius`: `git submodule update --init --recursive references/mercurius`) (формат google-labs-code/design.md, проверка
+`npx @google/design.md lint DESIGN.md` — в `mercurius-ui`); `app/app.css` и `app/app.config.ts` реализуют его значения.
+Меняется токен — правится `DESIGN.md` в `mercurius-ui`, затем здесь `app/app.css`. Ниже — откуда стиль.
 
 Референсы владельца — `references/images/`:
 - `favicon.png` — знак: крылатая сандалия (талария Меркурия) в скруглённом квадрате; основа фавикона и логотипа.

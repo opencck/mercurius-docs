@@ -24,8 +24,9 @@
 6. **Секреты не в git.** `.mcp.json` (пароль SSH) — в `.gitignore`, образец — `.mcp.json.example`.
 7. **Проверка — вживую.** «Готово» = собрано, открыто в браузере (локально или на домене), скриншот/проверка
    страницы, а не «сборка прошла».
-8. **Оформление — по `DESIGN.md`.** Цвета, шрифты, отступы, радиусы, компоненты берутся оттуда; меняешь токен —
-   меняешь и `app/app.css`/`app/app.config.ts` в том же коммите, затем `npx @google/design.md lint DESIGN.md` без ошибок.
+8. **Оформление — по `DESIGN.md`.** Он в корне `opencck/mercurius-ui` (здесь — `references/mercurius/clients/ui/DESIGN.md`,
+   BRIEF §4.5). Цвета, шрифты, отступы, радиусы, компоненты берутся оттуда; меняется токен — сначала `DESIGN.md` в
+   `mercurius-ui` (там же `npx @google/design.md lint DESIGN.md` без ошибок), затем `app/app.css`/`app/app.config.ts` здесь.
 9. **Коммиты** — после законченного шага, по-русски, коротко. Push — когда появится удалённый репозиторий (BRIEF §7.1).
 
 ## Скиллы и MCP — когда какой
@@ -41,7 +42,7 @@
 | Компоненты Nuxt UI (на них построен Docus) | MCP `nuxt-ui` (включить: BRIEF §10) |
 | Docus: конфиг, MDC-компоненты, i18n, `/mcp`, llms.txt | веб: docus.dev / `github.com/nuxt-content/docus` через `web-fetch` |
 | Tailwind 4: тема, токены, тёмная тема | скилл `tailwind` |
-| Токены и правила оформления | `DESIGN.md` + линтер `npx @google/design.md lint DESIGN.md` |
+| Токены и правила оформления | `DESIGN.md` в `mercurius-ui` (здесь — `references/mercurius/clients/ui/DESIGN.md`) + линтер `npx @google/design.md lint DESIGN.md` |
 | Визуальное направление лендинга, вёрстка блоков | скиллы `frontend-design:frontend-design`, `frontend-design` |
 | Макеты экранов до вёрстки | MCP `stitch` |
 | Графики и таблица сравнения | скилл `dataviz` |
