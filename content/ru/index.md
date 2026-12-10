@@ -29,19 +29,23 @@ tabs:
       - cmd: "mkdir mercurius && cd mercurius"
         comment: "имя папки — любое"
       - cmd: "git clone https://github.com/opencck/mercurius.git ."
-      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/todo skills/skill-creator skills/memory-file skills/context-compact"
+      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/device packages/todo skills/skill-creator skills/memory-file skills/context-compact services/web"
       - cmd: "cp .env.example .env && chmod 600 .env"
-        comment: "впишите токен бота, ваш id и ключ модели"
+        comment: "впишите ключ модели; для Telegram — токен бота и ваш id"
       - cmd: "sed -i \"s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/;s/^SANDBOX_TOKEN=.*/SANDBOX_TOKEN=$(openssl rand -hex 24)/\" .env"
         comment: "пароли базы и песочницы"
       - cmd: "chmod 1777 storage/app storage/browser storage/whisper"
       - cmd: "docker compose up -d --build"
   - label: "Сервисы"
     kind: services
-    note: "Отметьте, что нужно агенту, — команда ниже соберётся сама."
+    note: "Отметьте сервисы — команда ниже соберётся сама"
     empty: "отметьте хотя бы один сервис"
     tokensComment: "токены сервисов"
     services:
+      - id: web
+        name: "Веб-приложение"
+        text: "Чат с агентом в браузере и в Telegram Mini App"
+        default: true
       - id: browser
         name: "Браузер"
         text: "Открывает сайты, заполняет формы, делает снимки страниц"
@@ -54,31 +58,32 @@ tabs:
         name: "Видео"
         text: "Разбирает видео на кадры и звук"
       - id: whisper
-        name: "Распознавание речи"
+        name: "Речь"
         text: "Голосовые — в текст прямо на сервере"
       - id: llama
-        name: "Локальная модель"
-        text: "Модель ИИ на вашем сервере, около 3,5 ГБ памяти"
+        name: "Своя модель"
+        text: "Модель ИИ на вашем сервере, около 3,5 ГБ оперативной памяти"
   - label: "Настройка"
     kind: models
     prompt: "›"
-    note: "Выберите модели для трёх уровней задач и отправьте агенту каждую строку отдельным сообщением. Нужен ключ OpenRouter."
+    note: "модели для простых, обычных и сложных задач: нажмите, чтобы сменить; каждую строку — отдельным сообщением агенту"
     search: "Найти модель"
     levels:
       - key: CHEAP
-        label: "Простые задачи"
+        label: "простые задачи"
         default: "openrouter:nvidia/nemotron-3.5-lightning:free"
       - key: MAIN
-        label: "Обычные задачи"
+        label: "обычные задачи"
         default: "openrouter:nvidia/nemotron-3.5-super-vl:free"
       - key: STRONG
-        label: "Сложные задачи"
+        label: "сложные задачи"
         default: "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
 channels:
   label: "Общайтесь в"
   items:
     - { icon: i-simple-icons-telegram, name: Telegram }
     - { icon: i-simple-icons-slack, name: Slack }
+    - { icon: i-lucide-app-window, name: Браузер }
   more: "и в своих приложениях через API"
 strip:
   - icon: i-simple-icons-opensourceinitiative
@@ -176,7 +181,7 @@ items:
     text: Выполняет задания по расписанию или по сигналу от другой системы, соблюдает тихие часы; у каждого проекта своя карточка, папка, навыки и задания.
   - icon: i-lucide-users
     title: Работает с командой
-    text: Незнакомцы ждут вашего решения; у каждого участника свои права, пределы, проекты и память.
+    text: Посетители ждут вашего решения; у каждого участника свои права, пределы, проекты и память.
     to: /ru/people/roles
   - icon: i-lucide-network
     title: Работает в команде с другими агентами
@@ -212,7 +217,7 @@ steps:
     text: "У каждого человека и проекта своя область памяти. То, что агент узнал в одном разговоре, не всплывает в чужом."
   - icon: i-lucide-filter
     title: "Собирает для задачи только нужное"
-    text: "Перед каждым шагом агент складывает вместе ваши правила, профиль, карточку проекта и только те факты и прошлые разговоры, что относятся к делу. Ищет по словам и по смыслу в базе данных на вашем сервере — тексты памяти не уходят стороннему сервису."
+    text: "Перед каждым шагом агент складывает вместе ваши правила, профиль, описание проекта и только те факты и прошлые разговоры, что относятся к делу. Ищет по словам и по смыслу в базе данных на вашем сервере — тексты памяти не уходят стороннему сервису."
   - icon: i-lucide-moon-star
     title: "Ночью закрепляет важное"
     text: "Когда включён ночной сон, агент находит копии и противоречия — например, два разных города для одного человека, — а в долгую память переносит то, что вы повторяли в разные дни. Что удалить или исправить, решаете вы; правила он не трогает."
@@ -385,7 +390,7 @@ optional:
       text: "Разбирает видео на кадры и звук для моделей, которые видео не смотрят"
       to: https://github.com/opencck/mercurius-media-video
     - icon: i-lucide-mic
-      name: "Распознавание речи"
+      name: "Речь"
       text: "Переводит голосовые сообщения в текст прямо на вашем сервере"
       to: https://github.com/opencck/mercurius-whisper
     - icon: i-simple-icons-anthropic

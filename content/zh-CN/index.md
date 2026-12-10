@@ -29,9 +29,9 @@ tabs:
       - cmd: "mkdir mercurius && cd mercurius"
         comment: "文件夹名称随意"
       - cmd: "git clone https://github.com/opencck/mercurius.git ."
-      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/todo skills/skill-creator skills/memory-file skills/context-compact"
+      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/device packages/todo skills/skill-creator skills/memory-file skills/context-compact services/web"
       - cmd: "cp .env.example .env && chmod 600 .env"
-        comment: "填入机器人令牌、你的 id 和模型密钥"
+        comment: "填入模型密钥；如需 Telegram，再填机器人令牌和你的 id"
       - cmd: "sed -i \"s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/;s/^SANDBOX_TOKEN=.*/SANDBOX_TOKEN=$(openssl rand -hex 24)/\" .env"
         comment: "数据库和沙箱的密码"
       - cmd: "chmod 1777 storage/app storage/browser storage/whisper"
@@ -42,6 +42,10 @@ tabs:
     empty: "至少勾选一项服务"
     tokensComment: "服务令牌"
     services:
+      - id: web
+        name: "网页应用"
+        text: "在浏览器和 Telegram Mini App 中与智能体聊天"
+        default: true
       - id: browser
         name: "浏览器"
         text: "打开网站、填写表单、截取页面"
@@ -54,7 +58,7 @@ tabs:
         name: "视频"
         text: "把视频拆成画面和声音"
       - id: whisper
-        name: "语音识别"
+        name: "语音"
         text: "在服务器上把语音消息转成文字"
       - id: llama
         name: "本地模型"
@@ -62,7 +66,7 @@ tabs:
   - label: "配置"
     kind: models
     prompt: "›"
-    note: "为三个级别的任务选择模型，并把每一行作为单独的消息发给智能体。需要 OpenRouter 密钥。"
+    note: "简单、日常和复杂任务的模型：点击即可更换；每一行作为单独的消息发给智能体"
     search: "搜索模型"
     levels:
       - key: CHEAP
@@ -79,6 +83,7 @@ channels:
   items:
     - { icon: i-simple-icons-telegram, name: Telegram }
     - { icon: i-simple-icons-slack, name: Slack }
+    - { icon: i-lucide-app-window, name: 浏览器 }
   more: "以及通过 API 接入的自有应用"
 strip:
   - icon: i-simple-icons-opensourceinitiative
@@ -176,7 +181,7 @@ items:
     text: 按计划或按其他系统的信号执行任务，遵守免打扰时段；每个项目都有自己的卡片、文件夹、技能和任务。
   - icon: i-lucide-users
     title: 与团队协作
-    text: 陌生人需等待你的决定；每位参与者有各自的权限、限额、项目和记忆。
+    text: 访客需等待你的决定；每位成员有各自的权限、限额、项目和记忆。
     to: /zh-cn/people/roles
   - icon: i-lucide-network
     title: 与其他智能体协同工作
@@ -212,7 +217,7 @@ steps:
     text: "每个人、每个项目都有自己的记忆区域。智能体在一次对话中了解到的内容，不会出现在别人的对话里。"
   - icon: i-lucide-filter
     title: "只为任务汇集需要的内容"
-    text: "每一步之前，智能体会把你的规则、个人资料、项目卡片，以及与当前工作相关的事实和过往对话放在一起。它在你服务器上的数据库中按词语和语义搜索——记忆文本不会发给外部服务。"
+    text: "每一步之前，智能体会把你的规则、个人资料、项目简介，以及与当前工作相关的事实和过往对话放在一起。它在你服务器上的数据库中按词语和语义搜索——记忆文本不会发给外部服务。"
   - icon: i-lucide-moon-star
     title: "夜间巩固重要内容"
     text: "开启夜间睡眠后，智能体会找出重复和矛盾——例如同一个人对应两个不同的城市——并把你在不同日子反复提到的内容转入长期记忆。删除或修改什么由你决定；它的规则不会被改动。"
@@ -385,7 +390,7 @@ optional:
       text: "把视频拆成画面和声音，供不能看视频的模型使用"
       to: https://github.com/opencck/mercurius-media-video
     - icon: i-lucide-mic
-      name: "语音识别"
+      name: "语音"
       text: "在你的服务器上把语音消息转成文字"
       to: https://github.com/opencck/mercurius-whisper
     - icon: i-simple-icons-anthropic

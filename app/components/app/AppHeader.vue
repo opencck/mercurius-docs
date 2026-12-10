@@ -19,6 +19,9 @@ const sections = computed(() => homeSections(locale.value).map(s => ({
   description: s.description,
   icon: s.icon,
   to: `${home.value}#${s.id}`,
+  // якорь той же страницы Nuxt UI считает активной ссылкой и подсвечивает все пункты — меню выглядело бы иначе,
+  // чем «Документация»; один стиль у обоих выпадающих списков (замечание владельца 2026-12-10)
+  active: false,
 })))
 
 function firstPage(item: ContentNavigationItem): string {

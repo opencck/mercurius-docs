@@ -71,7 +71,7 @@ export const rows: Row[] = [
       zh: '整个团队共用一个智能体，而不是每人一个——并且谁也看不到别人的内容。',
     },
     values: [
-      { en: 'Strangers wait for your decision; each person has their own projects, memory and conversations; a project can be a topic in a group chat', ru: 'Незнакомцы ждут вашего решения; у каждого свои проекты, память и разговоры; проект может быть темой в группе', zh: '陌生人需等你决定；每人有各自的项目、记忆和对话；项目可以是群组中的一个话题' },
+      { en: 'Visitors wait for your decision; each person has their own projects, memory and conversations; a project can be a topic in a group chat', ru: 'Посетители ждут вашего решения; у каждого свои проекты, память и разговоры; проект может быть темой в группе', zh: '访客需等你决定；每人有各自的项目、记忆和对话；项目可以是群组中的一个话题' },
       { en: 'Pairing and allowlists; the docs say this is not a boundary between people who do not trust each other', ru: 'Сопряжение и списки допуска; документация говорит, что это не граница между людьми, которые не доверяют друг другу', zh: '配对和允许列表；文档说明这不是互不信任者之间的边界' },
       { en: 'Allowlists and pairing; separate projects and memory per person not described', ru: 'Списки допуска и сопряжение; отдельные проекты и память на человека не описаны', zh: '允许列表和配对；每人独立的项目和记忆未见说明' },
     ],

@@ -227,3 +227,10 @@ html {
 section[id] {
   scroll-margin-top: var(--ui-header-height, 48pt);
 }
+
+/* Список моделей в блоке установки выносится в body — стиль задаётся здесь: фон и шрифт блока кода */
+.m-hero__pick-menu {
+  font-family: var(--font-mono);
+  background: var(--m-code-bg);
+  border: 0.75pt solid var(--ui-border-accented);
+}

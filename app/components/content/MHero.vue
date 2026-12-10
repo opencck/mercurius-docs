@@ -3,7 +3,7 @@
 // 320–1920 и в обеих темах; DESIGN.md Layout — от 1200px сандалия слева, текст справа; уже — текст под сандалией
 // spec: BRIEF §13.3 — блок установки: «Установка», «Сервисы» (галочки собирают команду), «Настройка» (три модели)
 type Line = { cmd?: string, comment?: string }
-type Service = { id: string, name: string, text: string, default?: boolean }
+type Service = { id: string, name: string, text?: string, default?: boolean }
 type Level = { key: 'CHEAP' | 'MAIN' | 'STRONG', label: string, default: string }
 type Tab = {
   label: string
@@ -42,10 +42,13 @@ useHead({
 const active = ref(0)
 const uid = useId()
 
-// Модули: сабмодуль, профиль compose и токен. Только те, что включаются профилем и сгенерированным токеном —
-// без входа, своих id и чужих ключей (§13.3.2: «не показывай сервис, если его нельзя включить описанным способом»)
-// ref: references/mercurius/README.ru.md@d614e33f:L56-L80; references/mercurius/.env.example@d614e33f:L236-L320
-const SERVICES: Record<string, { path: string, profile: string, token: string }> = {
+// Модули поставки: сабмодуль, профиль compose и токен. Только те, что включаются профилем и сгенерированным токеном —
+// без входа, своих id и чужих ключей (§13.3.2: «не показывай сервис, если его нельзя включить описанным способом»).
+// web — веб-приложение, в .env.example включено по умолчанию, токена нет; его сабмодуль ставит bin/update.sh
+// ref: references/mercurius/README.ru.md@f3140d38:L56-L80; references/mercurius/.env.example@f3140d38:L65-L71;
+//      references/mercurius/.env.example@f3140d38:L249-L455; references/mercurius/bin/update.sh@f3140d38:L16-L29
+const SERVICES: Record<string, { path: string, profile: string, token?: string }> = {
+  'web': { path: 'services/web', profile: 'web' },
   'browser': { path: 'services/browser', profile: 'browser', token: 'BROWSER_TOKEN' },
   'media-docs': { path: 'services/media-docs', profile: 'media-docs', token: 'MEDIA_DOCS_TOKEN' },
   'media-video': { path: 'services/media-video', profile: 'media-video', token: 'MEDIA_VIDEO_TOKEN' },
@@ -61,20 +64,21 @@ for (const tab of props.tabs) {
 function serviceLines(tab: Tab): Line[] {
   const chosen = (tab.services ?? []).filter(s => picked[s.id] && SERVICES[s.id]).map(s => SERVICES[s.id]!)
   if (!chosen.length) return [{ comment: tab.empty }]
+  // Профили и токены — одной командой sed: меньше строк, тот же результат
+  const edits = [
+    `-e "s/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=${chosen.map(s => s.profile).join(',')}/"`,
+    ...chosen.filter(s => s.token).map(s => `-e "s/^${s.token}=.*/${s.token}=$(openssl rand -hex 24)/"`),
+  ]
   return [
     { cmd: `git submodule update --init --depth 1 ${chosen.map(s => s.path).join(' ')}` },
-    { cmd: `sed -i "s/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=${chosen.map(s => s.profile).join(',')}/" .env` },
-    {
-      cmd: `sed -i ${chosen.map(s => `-e "s/^${s.token}=.*/${s.token}=$(openssl rand -hex 24)/"`).join(' ')} .env`,
-      comment: tab.tokensComment,
-    },
+    { cmd: `sed -i ${edits.join(' ')} .env`, comment: tab.tokensComment },
     { cmd: 'docker compose up -d --build' },
   ]
 }
 
 // Три уровня моделей: /set LLM_<УРОВЕНЬ>_MODELS провайдер:модель — по одной команде в сообщении (/set берёт первую
-// строку). ref: references/mercurius/src/App/Service/SettingsCommands.php@d614e33f:L39-L49;
-// references/mercurius/src/App/Settings/SettingsCatalog.php@d614e33f:L71 (списки меняются сразу)
+// строку). ref: references/mercurius/src/App/Settings/SettingsCatalog.php@f3140d38:L71-L140;
+// references/mercurius/src/App/Agent/Model/ModelLists.php@f3140d38:L26 (списки меняются сразу)
 const chosenModel = reactive<Record<string, string>>({})
 for (const tab of props.tabs) {
   for (const l of tab.levels ?? []) chosenModel[l.key] = l.default
@@ -88,11 +92,37 @@ function modelItems(tab: Tab) {
   const list = catalog.value?.length
     ? catalog.value
     : (tab.levels ?? []).map(l => ({ id: l.default, name: l.default.replace(/^openrouter:/, ''), vendor: '', free: l.default.endsWith(':free') }))
-  return list.map(m => ({ label: m.name, value: m.id }))
+  // В списке — то же, что в команде (имя модели без «openrouter:»): один вид у кнопки, списка и строки
+  return list.map(m => ({ label: short(m.id), name: m.name, value: m.id }))
+}
+
+function short(id: string) {
+  return id.replace(/^openrouter:/, '')
+}
+
+// Провайдер пишется в строке обычным текстом перед выбором: видно то же, что копируется
+function prefix(id?: string) {
+  return id?.startsWith('openrouter:') ? 'openrouter:' : ''
+}
+
+// Выпадающий список — в стиле терминала: тот же моноширинный шрифт, фон блока кода и подсветка строки, что у команд
+const pickUi = {
+  base: 'm-hero__pick-btn',
+  // длинное имя модели на телефоне переносится, а не обрезается: команда видна целиком
+  value: 'inline whitespace-normal break-all',
+  trailing: 'hidden',
+  content: 'm-hero__pick-menu min-w-72 max-w-[min(420pt,92vw)]',
+  input: 'font-mono',
+  item: 'font-mono text-[9.75pt] data-highlighted:before:bg-(--m-accent)/10',
+  empty: 'font-mono',
+}
+
+function modelCmd(key: string) {
+  return `/set LLM_${key}_MODELS ${chosenModel[key]}`
 }
 
 function modelLines(tab: Tab): Line[] {
-  return (tab.levels ?? []).map(l => ({ cmd: `/set LLM_${l.key}_MODELS ${chosenModel[l.key]}` }))
+  return (tab.levels ?? []).map(l => ({ cmd: modelCmd(l.key) }))
 }
 
 function linesOf(tab: Tab): Line[] {
@@ -228,66 +258,82 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
               :aria-labelledby="`${uid}-tab-${t}`"
               :inert="t !== active"
             >
-              <!-- Сервисы: галочки собирают команду; это не украшение — выбор меняет строки ниже -->
+              <!-- Сервисы: переключатели в строку собирают команду ниже; подробности — во всплывающей подсказке -->
               <fieldset
                 v-if="tab.kind === 'services'"
-                class="m-hero__opts"
+                class="m-hero__chips"
               >
-                <legend
-                  v-if="tab.note"
-                  class="m-hero__note"
-                >
+                <legend class="sr-only">
                   {{ tab.note }}
                 </legend>
                 <label
                   v-for="svc in tab.services"
                   :key="svc.id"
-                  class="m-hero__opt"
+                  class="m-hero__chip"
+                  :title="svc.text"
                 >
                   <input
                     v-model="picked[svc.id]"
                     type="checkbox"
-                    class="m-hero__check"
+                    class="m-hero__chip-box"
                   >
-                  <span>
-                    <span class="m-hero__opt-name">{{ svc.name }}</span>
-                    <span class="m-hero__opt-text">{{ svc.text }}</span>
-                  </span>
+                  <UIcon
+                    :name="picked[svc.id] ? 'i-lucide-check' : 'i-lucide-plus'"
+                    class="m-hero__chip-icon"
+                  />{{ svc.name }}
                 </label>
               </fieldset>
 
-              <!-- Настройка: три модели с поиском по каталогу; строки /set собираются из выбора -->
               <div
-                v-if="tab.kind === 'models'"
-                class="m-hero__opts m-hero__opts--models"
+                v-if="tab.kind === 'models' && tab.note"
+                class="m-hero__line m-hero__line--note"
               >
-                <p
-                  v-if="tab.note"
-                  class="m-hero__note"
-                >
-                  {{ tab.note }}
-                </p>
-                <label
-                  v-for="lvl in tab.levels"
+                <span class="m-comment">{{ `# ${tab.note}` }}</span>
+              </div>
+              <!-- Настройка: модель выбирается прямо в строке /set — без отдельной формы над командами -->
+              <template v-if="tab.kind === 'models'">
+                <div
+                  v-for="(lvl, i) in tab.levels"
                   :key="lvl.key"
-                  class="m-hero__level"
+                  class="m-hero__line"
+                  :class="{ 'is-copied': copied === `${t}-${i}` }"
+                  role="button"
+                  tabindex="0"
+                  :aria-label="`${copyLabel ?? 'Copy'}: ${modelCmd(lvl.key)}`"
+                  @click="copy(`${t}-${i}`, modelCmd(lvl.key))"
+                  @keydown.enter.self.prevent="copy(`${t}-${i}`, modelCmd(lvl.key))"
+                  @keydown.space.self.prevent="copy(`${t}-${i}`, modelCmd(lvl.key))"
                 >
-                  <span class="m-hero__opt-name">{{ lvl.label }}</span>
-                  <USelectMenu
+                  <span class="m-prompt">{{ `${tab.prompt ?? '$'} ` }}</span>{{ `/set LLM_${lvl.key}_MODELS ${prefix(chosenModel[lvl.key])}` }}<span
+                    class="m-hero__pick"
+                    @click.stop
+                    @keydown.stop
+                  ><USelectMenu
                     v-model="chosenModel[lvl.key]"
                     :items="modelItems(tab)"
                     value-key="value"
+                    :filter-fields="['label', 'name']"
                     :search-input="{ placeholder: tab.search }"
+                    :aria-label="lvl.label"
                     virtualize
-                    size="sm"
-                    class="m-hero__select"
-                    :ui="{ base: 'w-full', value: 'truncate', content: 'min-w-72' }"
-                  />
-                </label>
-              </div>
-
+                    variant="none"
+                    size="xs"
+                    :ui="pickUi"
+                  /></span>
+                  <span
+                    class="m-hero__tip"
+                    aria-hidden="true"
+                  >
+                    <UIcon
+                      :name="copied === `${t}-${i}` ? 'i-lucide-check' : 'i-lucide-copy'"
+                      class="m-hero__tip-icon"
+                    />
+                    {{ copied === `${t}-${i}` ? (copiedLabel ?? 'Copied') : (copyLabel ?? 'Copy') }}
+                  </span>
+                </div>
+              </template>
               <template
-                v-for="(line, i) in linesOf(tab)"
+                v-for="(line, i) in (tab.kind === 'models' ? [] : linesOf(tab))"
                 :key="`${t}-${i}-${line.cmd ?? line.comment}`"
               >
                 <div
@@ -625,79 +671,95 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   height: 12pt;
 }
 
-/* Галочки сервисов и выбор моделей — над строками команд, в той же панели */
-.m-hero__opts {
+/* Сервисы — переключатели в одну строку, в стиле терминала: моноширинный шрифт, как у команд ниже */
+.m-hero__chips {
   margin: 0;
-  padding: 3pt 13.5pt 9pt;
+  padding: 3pt 13.5pt 6pt;
   border: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150pt, 1fr));
-  gap: 6pt 12pt;
-  font-family: var(--font-sans);
-}
-
-.m-hero__opts--models {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.m-hero__level {
-  grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr);
-  align-items: center;
-}
-
-@media (max-width: 479px) {
-  .m-hero__level {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.m-hero__note {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 0;
-  font-size: 9.75pt;
-  line-height: 1.45;
-  color: var(--ui-text-muted);
-}
-
-.m-hero__opt {
   display: flex;
-  gap: 7.5pt;
-  align-items: flex-start;
-  cursor: pointer;
+  flex-wrap: wrap;
+  gap: 6pt;
 }
 
-.m-hero__check {
-  flex: none;
-  width: 12pt;
-  height: 12pt;
-  margin-top: 1.5pt;
-  accent-color: var(--m-accent);
-  cursor: pointer;
-}
-
-.m-hero__opt-name {
-  display: block;
-  font-size: 10.5pt;
-  font-weight: 600;
-  color: var(--ui-text-highlighted);
-}
-
-.m-hero__opt-text {
-  display: block;
-  font-size: 9pt;
-  line-height: 1.4;
-  color: var(--ui-text-muted);
-}
-
-.m-hero__level {
-  display: grid;
+.m-hero__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   gap: 4.5pt;
-  min-width: 0;
+  padding: 2.25pt 9pt 2.25pt 7.5pt;
+  border: 0.75pt solid var(--ui-border-accented);
+  border-radius: 999px;
+  font: 400 9.75pt/1.5 var(--font-mono);
+  color: var(--ui-text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 120ms ease-out, color 120ms ease-out, background-color 120ms ease-out;
 }
 
-.m-hero__select {
-  width: 100%;
+.m-hero__chip:has(:checked) {
+  border-color: var(--m-accent);
+  color: var(--ui-text-highlighted);
+  background: rgb(47 208 239 / 0.08);
+}
+
+.m-hero__chip:hover {
+  border-color: var(--m-accent);
+}
+
+.m-hero__chip:has(:focus-visible) {
+  outline: 1.5pt solid var(--m-accent);
+  outline-offset: 1.5pt;
+}
+
+/* Сам флажок невидим, но остаётся в доступе с клавиатуры и для экранного диктора */
+.m-hero__chip-box {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.m-hero__chip-icon {
+  width: 10.5pt;
+  height: 10.5pt;
+  color: var(--m-accent);
+}
+
+/* Модель в строке /set: выглядит как часть команды — подчёркнутое имя модели со стрелкой */
+.m-hero__pick {
+  display: inline;
+}
+
+.m-hero__pick :deep(.m-hero__pick-btn) {
+  display: inline;
+  text-align: left;
+  max-width: 100%;
+  padding: 0 2pt;
+  gap: 3pt;
+  font: inherit;
+  color: var(--m-accent);
+  text-decoration: underline dotted;
+  text-underline-offset: 3pt;
+  vertical-align: baseline;
+  border-radius: 3pt;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.m-hero__pick :deep(.m-hero__pick-btn)::after {
+  content: '▾';
+  text-decoration: none;
+}
+
+.m-hero__pick :deep(.m-hero__pick-btn:focus-visible) {
+  outline: 1.5pt solid var(--m-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hero__chip {
+    transition: none;
+  }
 }
 
 .m-hero__line--note {

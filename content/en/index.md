@@ -29,19 +29,23 @@ tabs:
       - cmd: "mkdir mercurius && cd mercurius"
         comment: "any folder name"
       - cmd: "git clone https://github.com/opencck/mercurius.git ."
-      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/todo skills/skill-creator skills/memory-file skills/context-compact"
+      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/device packages/todo skills/skill-creator skills/memory-file skills/context-compact services/web"
       - cmd: "cp .env.example .env && chmod 600 .env"
-        comment: "add your bot token, your id and a model key"
+        comment: "add a model key; for Telegram — the bot token and your id"
       - cmd: "sed -i \"s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/;s/^SANDBOX_TOKEN=.*/SANDBOX_TOKEN=$(openssl rand -hex 24)/\" .env"
         comment: "database and sandbox passwords"
       - cmd: "chmod 1777 storage/app storage/browser storage/whisper"
       - cmd: "docker compose up -d --build"
   - label: "Services"
     kind: services
-    note: "Tick what your agent needs — the command below builds itself."
+    note: "Tick services — the command below builds itself"
     empty: "tick at least one service"
     tokensComment: "service tokens"
     services:
+      - id: web
+        name: "Web app"
+        text: "Chat with your agent in a browser and as a Telegram Mini App"
+        default: true
       - id: browser
         name: "Browser"
         text: "Opens sites, fills in forms, takes page snapshots"
@@ -54,31 +58,32 @@ tabs:
         name: "Video"
         text: "Splits video into frames and sound"
       - id: whisper
-        name: "Speech recognition"
+        name: "Speech"
         text: "Voice messages to text right on your server"
       - id: llama
-        name: "Local model"
+        name: "Own model"
         text: "An AI model on your own server, about 3.5 GB of memory"
   - label: "Setup"
     kind: models
     prompt: "›"
-    note: "Pick models for three levels of tasks and send each line to your agent as a separate message. Needs an OpenRouter key."
+    note: "models for simple, everyday and hard tasks: click one to change it; send each line to your agent as its own message"
     search: "Find a model"
     levels:
       - key: CHEAP
-        label: "Simple tasks"
+        label: "simple tasks"
         default: "openrouter:nvidia/nemotron-3.5-lightning:free"
       - key: MAIN
-        label: "Everyday tasks"
+        label: "everyday tasks"
         default: "openrouter:nvidia/nemotron-3.5-super-vl:free"
       - key: STRONG
-        label: "Hard tasks"
+        label: "hard tasks"
         default: "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
 channels:
   label: "Talk in"
   items:
     - { icon: i-simple-icons-telegram, name: Telegram }
     - { icon: i-simple-icons-slack, name: Slack }
+    - { icon: i-lucide-app-window, name: Browser }
   more: "and your own apps via the API"
 strip:
   - icon: i-simple-icons-opensourceinitiative
@@ -176,7 +181,7 @@ items:
     text: Runs jobs on a schedule or on a signal from another system and respects quiet hours; each project has its own card, folder, skills and jobs.
   - icon: i-lucide-users
     title: Works with a team
-    text: Strangers wait for your decision; each participant has their own permissions, limits, projects and memory.
+    text: Visitors wait for your decision; each member has their own permissions, limits, projects and memory.
     to: /en/people/roles
   - icon: i-lucide-network
     title: Works in a team with other agents
@@ -184,7 +189,7 @@ items:
     to: /en/network/a2a
   - icon: i-lucide-sparkles
     title: Learns from its own work
-    text: Reviews past tasks and suggests improvements. A separate model checks each one on test tasks; it is switched on with your approval and can be rolled back.
+    text: Reviews past tasks and suggests improvements. A separate model checks each one on the eval set; it is switched on with your approval and can be rolled back.
     to: /en/agent/system-prompt
 ---
 #title
@@ -212,7 +217,7 @@ steps:
     text: "Each person and each project has its own memory area. What the agent learned in one conversation does not surface in someone else's."
   - icon: i-lucide-filter
     title: "Assembles only what the task needs"
-    text: "Before every step the agent puts together your rules, profile, the project card and only the facts and past conversations that relate to the job. It searches by words and by meaning in a database on your server — memory texts are not sent to an outside service."
+    text: "Before every step the agent puts together your rules, profile, the project brief and only the facts and past conversations that relate to the job. It searches by words and by meaning in a database on your server — memory texts are not sent to an outside service."
   - icon: i-lucide-moon-star
     title: "Locks in what matters at night"
     text: "With nightly sleep on, the agent finds duplicates and contradictions — say, two different cities for one person — and moves into long-term memory what you repeated on different days. You decide what to remove or fix; its rules are left untouched."
@@ -385,7 +390,7 @@ optional:
       text: "Splits video into frames and sound for models that cannot watch video"
       to: https://github.com/opencck/mercurius-media-video
     - icon: i-lucide-mic
-      name: "Speech recognition"
+      name: "Speech"
       text: "Turns voice messages into text right on your server"
       to: https://github.com/opencck/mercurius-whisper
     - icon: i-simple-icons-anthropic
