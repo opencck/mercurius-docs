@@ -1,17 +1,33 @@
 <script setup lang="ts">
 // spec: BRIEF §4.1 п.1 — первый экран, вариант A «Баннер»: баннер — фон на всю ширину страницы на любой ширине
 // 320–1920 и в обеих темах; DESIGN.md Layout — от 1200px сандалия слева, текст справа; уже — текст под сандалией
-type Line = { cmd: string, comment?: string }
-type Tab = { label: string, lines: Line[], prompt?: string }
+// spec: BRIEF §13.3 — блок установки: «Установка», «Сервисы» (галочки собирают команду), «Настройка» (три модели)
+type Line = { cmd?: string, comment?: string }
+type Service = { id: string, name: string, text: string, default?: boolean }
+type Level = { key: 'CHEAP' | 'MAIN' | 'STRONG', label: string, default: string }
+type Tab = {
+  label: string
+  lines?: Line[]
+  prompt?: string
+  kind?: 'services' | 'models'
+  services?: Service[]
+  levels?: Level[]
+  note?: string
+  empty?: string
+  tokensComment?: string
+  search?: string
+}
 type Link = { label: string, to: string }
 type Provider = { icon: string, name: string }
 type StripItem = { icon?: string, label?: string, providers?: Provider[], more?: string, title?: string }
+type Channel = { icon: string, name: string }
 
 const props = defineProps<{
   install: Link
   github: Link
   tabs: Tab[]
   strip?: StripItem[]
+  channels?: { label?: string, items: Channel[], more?: string }
   imageAlt?: string
   tabsLabel?: string
   copyLabel?: string
@@ -26,12 +42,72 @@ useHead({
 const active = ref(0)
 const uid = useId()
 
+// Модули: сабмодуль, профиль compose и токен. Только те, что включаются профилем и сгенерированным токеном —
+// без входа, своих id и чужих ключей (§13.3.2: «не показывай сервис, если его нельзя включить описанным способом»)
+// ref: references/mercurius/README.ru.md@d614e33f:L56-L80; references/mercurius/.env.example@d614e33f:L236-L320
+const SERVICES: Record<string, { path: string, profile: string, token: string }> = {
+  'browser': { path: 'services/browser', profile: 'browser', token: 'BROWSER_TOKEN' },
+  'media-docs': { path: 'services/media-docs', profile: 'media-docs', token: 'MEDIA_DOCS_TOKEN' },
+  'media-video': { path: 'services/media-video', profile: 'media-video', token: 'MEDIA_VIDEO_TOKEN' },
+  'whisper': { path: 'services/whisper', profile: 'whisper', token: 'WHISPER_TOKEN' },
+  'llama': { path: 'services/llama', profile: 'llama', token: 'LLAMA_TOKEN' },
+}
+
+const picked = reactive<Record<string, boolean>>({})
+for (const tab of props.tabs) {
+  for (const s of tab.services ?? []) picked[s.id] = !!s.default
+}
+
+function serviceLines(tab: Tab): Line[] {
+  const chosen = (tab.services ?? []).filter(s => picked[s.id] && SERVICES[s.id]).map(s => SERVICES[s.id]!)
+  if (!chosen.length) return [{ comment: tab.empty }]
+  return [
+    { cmd: `git submodule update --init --depth 1 ${chosen.map(s => s.path).join(' ')}` },
+    { cmd: `sed -i "s/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=${chosen.map(s => s.profile).join(',')}/" .env` },
+    {
+      cmd: `sed -i ${chosen.map(s => `-e "s/^${s.token}=.*/${s.token}=$(openssl rand -hex 24)/"`).join(' ')} .env`,
+      comment: tab.tokensComment,
+    },
+    { cmd: 'docker compose up -d --build' },
+  ]
+}
+
+// Три уровня моделей: /set LLM_<УРОВЕНЬ>_MODELS провайдер:модель — по одной команде в сообщении (/set берёт первую
+// строку). ref: references/mercurius/src/App/Service/SettingsCommands.php@d614e33f:L39-L49;
+// references/mercurius/src/App/Settings/SettingsCatalog.php@d614e33f:L71 (списки меняются сразу)
+const chosenModel = reactive<Record<string, string>>({})
+for (const tab of props.tabs) {
+  for (const l of tab.levels ?? []) chosenModel[l.key] = l.default
+}
+
+type Model = { id: string, name: string, vendor: string, free: boolean }
+const hasModels = props.tabs.some(t => t.kind === 'models')
+const { data: catalog } = useFetch<Model[]>('/api/models', { server: false, lazy: true, immediate: hasModels, default: () => [] })
+
+function modelItems(tab: Tab) {
+  const list = catalog.value?.length
+    ? catalog.value
+    : (tab.levels ?? []).map(l => ({ id: l.default, name: l.default.replace(/^openrouter:/, ''), vendor: '', free: l.default.endsWith(':free') }))
+  return list.map(m => ({ label: m.name, value: m.id }))
+}
+
+function modelLines(tab: Tab): Line[] {
+  return (tab.levels ?? []).map(l => ({ cmd: `/set LLM_${l.key}_MODELS ${chosenModel[l.key]}` }))
+}
+
+function linesOf(tab: Tab): Line[] {
+  if (tab.kind === 'services') return serviceLines(tab)
+  if (tab.kind === 'models') return modelLines(tab)
+  return tab.lines ?? []
+}
+
 // Копирование строки команды по клику (решение владельца 2026-12-04): подсказка у строки «нажмите, чтобы
 // скопировать» → «скопировано». Копируется только команда — без приглашения и комментария
 const copied = ref<string | null>(null)
 let copiedTimer: ReturnType<typeof setTimeout> | undefined
 
-async function copy(key: string, text: string) {
+async function copy(key: string, text?: string) {
+  if (!text) return
   try {
     await navigator.clipboard.writeText(text)
   }
@@ -73,6 +149,30 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             name="description"
             mdc-unwrap="p"
           />
+        </p>
+        <!-- spec: BRIEF §13.2.1 — Telegram и Slack как примеры каналов, плюс свои приложения через API -->
+        <p
+          v-if="channels"
+          class="m-hero__channels"
+        >
+          <span
+            v-if="channels.label"
+            class="m-hero__channels-label"
+          >{{ channels.label }}</span>
+          <span
+            v-for="ch in channels.items"
+            :key="ch.name"
+            class="m-hero__channel"
+          >
+            <UIcon
+              :name="ch.icon"
+              class="m-hero__channel-icon"
+            />{{ ch.name }}
+          </span>
+          <span
+            v-if="channels.more"
+            class="m-hero__channel m-hero__channel--more"
+          >{{ channels.more }}</span>
         </p>
         <div class="m-btns">
           <NuxtLink
@@ -128,33 +228,101 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
               :aria-labelledby="`${uid}-tab-${t}`"
               :inert="t !== active"
             >
-              <div
-                v-for="(line, i) in tab.lines"
-                :key="i"
-                class="m-hero__line"
-                :class="{ 'is-copied': copied === `${t}-${i}` }"
-                role="button"
-                tabindex="0"
-                :aria-label="`${copyLabel ?? 'Copy'}: ${line.cmd}`"
-                @click="copy(`${t}-${i}`, line.cmd)"
-                @keydown.enter.prevent="copy(`${t}-${i}`, line.cmd)"
-                @keydown.space.prevent="copy(`${t}-${i}`, line.cmd)"
+              <!-- Сервисы: галочки собирают команду; это не украшение — выбор меняет строки ниже -->
+              <fieldset
+                v-if="tab.kind === 'services'"
+                class="m-hero__opts"
               >
-                <span class="m-prompt">{{ `${tab.prompt ?? '$'} ` }}</span>{{ line.cmd }}<span
-                  v-if="line.comment"
-                  class="m-comment"
-                >{{ `  # ${line.comment}` }}</span>
-                <span
-                  class="m-hero__tip"
-                  aria-hidden="true"
+                <legend
+                  v-if="tab.note"
+                  class="m-hero__note"
                 >
-                  <UIcon
-                    :name="copied === `${t}-${i}` ? 'i-lucide-check' : 'i-lucide-copy'"
-                    class="m-hero__tip-icon"
+                  {{ tab.note }}
+                </legend>
+                <label
+                  v-for="svc in tab.services"
+                  :key="svc.id"
+                  class="m-hero__opt"
+                >
+                  <input
+                    v-model="picked[svc.id]"
+                    type="checkbox"
+                    class="m-hero__check"
+                  >
+                  <span>
+                    <span class="m-hero__opt-name">{{ svc.name }}</span>
+                    <span class="m-hero__opt-text">{{ svc.text }}</span>
+                  </span>
+                </label>
+              </fieldset>
+
+              <!-- Настройка: три модели с поиском по каталогу; строки /set собираются из выбора -->
+              <div
+                v-if="tab.kind === 'models'"
+                class="m-hero__opts m-hero__opts--models"
+              >
+                <p
+                  v-if="tab.note"
+                  class="m-hero__note"
+                >
+                  {{ tab.note }}
+                </p>
+                <label
+                  v-for="lvl in tab.levels"
+                  :key="lvl.key"
+                  class="m-hero__level"
+                >
+                  <span class="m-hero__opt-name">{{ lvl.label }}</span>
+                  <USelectMenu
+                    v-model="chosenModel[lvl.key]"
+                    :items="modelItems(tab)"
+                    value-key="value"
+                    :search-input="{ placeholder: tab.search }"
+                    virtualize
+                    size="sm"
+                    class="m-hero__select"
+                    :ui="{ base: 'w-full', value: 'truncate', content: 'min-w-72' }"
                   />
-                  {{ copied === `${t}-${i}` ? (copiedLabel ?? 'Copied') : (copyLabel ?? 'Copy') }}
-                </span>
+                </label>
               </div>
+
+              <template
+                v-for="(line, i) in linesOf(tab)"
+                :key="`${t}-${i}-${line.cmd ?? line.comment}`"
+              >
+                <div
+                  v-if="!line.cmd"
+                  class="m-hero__line m-hero__line--note"
+                >
+                  <span class="m-comment">{{ `# ${line.comment}` }}</span>
+                </div>
+                <div
+                  v-else
+                  class="m-hero__line"
+                  :class="{ 'is-copied': copied === `${t}-${i}` }"
+                  role="button"
+                  tabindex="0"
+                  :aria-label="`${copyLabel ?? 'Copy'}: ${line.cmd}`"
+                  @click="copy(`${t}-${i}`, line.cmd)"
+                  @keydown.enter.prevent="copy(`${t}-${i}`, line.cmd)"
+                  @keydown.space.prevent="copy(`${t}-${i}`, line.cmd)"
+                >
+                  <span class="m-prompt">{{ `${tab.prompt ?? '$'} ` }}</span>{{ line.cmd }}<span
+                    v-if="line.comment"
+                    class="m-comment"
+                  >{{ `  # ${line.comment}` }}</span>
+                  <span
+                    class="m-hero__tip"
+                    aria-hidden="true"
+                  >
+                    <UIcon
+                      :name="copied === `${t}-${i}` ? 'i-lucide-check' : 'i-lucide-copy'"
+                      class="m-hero__tip-icon"
+                    />
+                    {{ copied === `${t}-${i}` ? (copiedLabel ?? 'Copied') : (copyLabel ?? 'Copy') }}
+                  </span>
+                </div>
+              </template>
             </div>
           </div>
           <span
@@ -425,6 +593,121 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   }
 }
 
+/* spec: BRIEF §13.2.1 — каналы связи под описанием: значки-примеры, а не закрытый список */
+.m-hero__channels {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6pt 9pt;
+  font-size: 10.5pt;
+  color: var(--ui-text-muted);
+}
+
+.m-hero__channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5pt;
+  padding: 3pt 9pt;
+  border: 0.75pt solid var(--ui-border-accented);
+  border-radius: 999px;
+  color: var(--ui-text-highlighted);
+  font-weight: 500;
+}
+
+.m-hero__channel--more {
+  color: var(--ui-text);
+  border-style: dashed;
+}
+
+.m-hero__channel-icon {
+  width: 12pt;
+  height: 12pt;
+}
+
+/* Галочки сервисов и выбор моделей — над строками команд, в той же панели */
+.m-hero__opts {
+  margin: 0;
+  padding: 3pt 13.5pt 9pt;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150pt, 1fr));
+  gap: 6pt 12pt;
+  font-family: var(--font-sans);
+}
+
+.m-hero__opts--models {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.m-hero__level {
+  grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr);
+  align-items: center;
+}
+
+@media (max-width: 479px) {
+  .m-hero__level {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.m-hero__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  font-size: 9.75pt;
+  line-height: 1.45;
+  color: var(--ui-text-muted);
+}
+
+.m-hero__opt {
+  display: flex;
+  gap: 7.5pt;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.m-hero__check {
+  flex: none;
+  width: 12pt;
+  height: 12pt;
+  margin-top: 1.5pt;
+  accent-color: var(--m-accent);
+  cursor: pointer;
+}
+
+.m-hero__opt-name {
+  display: block;
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--ui-text-highlighted);
+}
+
+.m-hero__opt-text {
+  display: block;
+  font-size: 9pt;
+  line-height: 1.4;
+  color: var(--ui-text-muted);
+}
+
+.m-hero__level {
+  display: grid;
+  gap: 4.5pt;
+  min-width: 0;
+}
+
+.m-hero__select {
+  width: 100%;
+}
+
+.m-hero__line--note {
+  cursor: default;
+}
+
+.m-hero__line--note:hover {
+  background: transparent;
+}
+
 .m-hero__strip {
   list-style: none;
   margin: 0 auto;
@@ -491,6 +774,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 .m-hero__copy > *:nth-child(2) { animation-delay: 220ms; }
 .m-hero__copy > *:nth-child(3) { animation-delay: 290ms; }
 .m-hero__copy > *:nth-child(4) { animation-delay: 360ms; }
+.m-hero__copy > *:nth-child(5) { animation-delay: 430ms; }
 
 @keyframes m-rise {
   from {

@@ -1,15 +1,15 @@
 ---
 title: "Mercurius — 运行在你自己服务器上的私人 AI 智能体"
-description: "发一条消息——在 Telegram 或任何已接入的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
+description: "发一条消息——在 Telegram、Slack 或你自己的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
 source: references/mercurius/README.cn.md@0fc19d22
 seo:
   title: "运行在你自己服务器上的私人 AI 智能体"
-  description: "发一条消息——在 Telegram 或任何已接入的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
+  description: "发一条消息——在 Telegram、Slack 或你自己的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
   ogImage: https://mercurius.opencck.org/images/og-zh.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
 
-:m-schema{name="Mercurius" description="运行在你自己服务器上的私人 AI 智能体：在 Telegram 和已接入的应用中接收任务，重要步骤前先征求同意。" url="https://mercurius.opencck.org/zh-cn"}
+:m-schema{name="Mercurius" description="运行在你自己服务器上的私人 AI 智能体：在 Telegram、Slack 和你的应用中接收任务，重要步骤前先征求同意。" url="https://mercurius.opencck.org/zh-cn"}
 
 ::m-hero
 ---
@@ -24,42 +24,62 @@ tabsLabel: 安装命令
 copyLabel: 点击复制
 copiedLabel: 已复制
 tabs:
-  - label: "服务器"
+  - label: "安装"
     lines:
-      - cmd: "git clone https://github.com/opencck/mercurius.git"
-      - cmd: "cd mercurius && cp .env.example .env"
-      - cmd: "chmod 600 .env"
-        comment: "然后填写机器人令牌、你的 id、模型密钥"
+      - cmd: "mkdir mercurius && cd mercurius"
+        comment: "文件夹名称随意"
+      - cmd: "git clone https://github.com/opencck/mercurius.git ."
+      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/todo skills/skill-creator skills/memory-file skills/context-compact"
+      - cmd: "cp .env.example .env && chmod 600 .env"
+        comment: "填入机器人令牌、你的 id 和模型密钥"
+      - cmd: "sed -i \"s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/;s/^SANDBOX_TOKEN=.*/SANDBOX_TOKEN=$(openssl rand -hex 24)/\" .env"
+        comment: "数据库和沙箱的密码"
+      - cmd: "chmod 1777 storage/app storage/browser storage/whisper"
       - cmd: "docker compose up -d --build"
   - label: "服务"
-    lines:
-      - cmd: "git submodule update --init --depth 1 services/browser services/media-docs"
-      - cmd: "echo \"COMPOSE_PROFILES=browser,media-docs\" >> .env"
-        comment: "以及 BROWSER_TOKEN、MEDIA_DOCS_TOKEN"
-      - cmd: "docker compose up -d --build"
-  - label: "更新"
-    lines:
-      - cmd: "bin/update.sh"
-        comment: "先备份，再 git pull、子模块、构建并启动"
-  - label: "备份"
-    lines:
-      - cmd: "bin/backup.sh"
-        comment: "数据库、数据和 .env；保留最近 7 份"
-      - cmd: "bin/restore.sh backups/<时间>"
-  - label: "A2A"
-    lines:
-      - cmd: "echo \"A2A_TOKEN=$(openssl rand -hex 32)\" >> .env"
-        comment: "主导智能体连接到本智能体所用的令牌"
-      - cmd: "docker compose up -d"
-  - label: "Telegram"
+    kind: services
+    note: "勾选智能体需要的服务——下面的命令会自动生成。"
+    empty: "至少勾选一项服务"
+    tokensComment: "服务令牌"
+    services:
+      - id: browser
+        name: "浏览器"
+        text: "打开网站、填写表单、截取页面"
+        default: true
+      - id: media-docs
+        name: "文档"
+        text: "读取 PDF 和办公文件，创建表格和演示文稿"
+        default: true
+      - id: media-video
+        name: "视频"
+        text: "把视频拆成画面和声音"
+      - id: whisper
+        name: "语音识别"
+        text: "在服务器上把语音消息转成文字"
+      - id: llama
+        name: "本地模型"
+        text: "运行在你服务器上的 AI 模型，约需 3.5 GB 内存"
+  - label: "配置"
+    kind: models
     prompt: "›"
-    lines:
-      - cmd: "/doctor"
-        comment: "检查密钥、迁移、沙箱、模块、磁盘"
-      - cmd: "/set LLM_MAIN_MODELS openrouter:<模型>"
-      - cmd: "/models"
-      - cmd: "/usage"
-        comment: "支出以及密钥和订阅的剩余额度"
+    note: "为三个级别的任务选择模型，并把每一行作为单独的消息发给智能体。需要 OpenRouter 密钥。"
+    search: "搜索模型"
+    levels:
+      - key: CHEAP
+        label: "简单任务"
+        default: "openrouter:nvidia/nemotron-3.5-lightning:free"
+      - key: MAIN
+        label: "日常任务"
+        default: "openrouter:nvidia/nemotron-3.5-super-vl:free"
+      - key: STRONG
+        label: "复杂任务"
+        default: "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+channels:
+  label: "沟通渠道"
+  items:
+    - { icon: i-simple-icons-telegram, name: Telegram }
+    - { icon: i-simple-icons-slack, name: Slack }
+  more: "以及通过 API 接入的自有应用"
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: "免费、开源"
@@ -85,7 +105,7 @@ strip:
 自主。安全。属于你。
 
 #description
-像对助理一样给 Mercurius 发消息——在 Telegram 或任何已接入的聊天软件里。它会查找和比较、梳理文档、提醒事项、起草帖子——每个重要步骤前先问你，花费绝不超过你允许的额度。
+像对助理一样给 Mercurius 发消息——在 Telegram、Slack 或你自己的应用里。它会查找和比较、梳理文档、提醒事项、起草帖子——每个重要步骤前先问你，花费绝不超过你允许的额度。
 ::
 
 ::m-audience
@@ -93,20 +113,20 @@ strip:
 items:
   - icon: i-lucide-briefcase
     who: "企业主"
-    title: "业务尽在掌握"
-    text: "按时把晨报发到工作群；团队里每人都有自己的权限和支出上限；频道帖子只在你同意后发布。"
+    title: "让业务有人照看"
+    text: "设置定期的公司经营报告——智能体按你的时间表发到你选定的聊天里。员工有各自的权限和支出上限，频道帖子只有在你同意后才会发布。"
   - icon: i-lucide-megaphone
     who: "营销人员"
     title: "从创意到发布"
-    text: "查找并比较竞争对手，制作表格或演示文稿，起草帖子，经你批准后发布到频道。"
+    text: "研究竞争对手的网站和资料，梳理文档和图片，把结论整理成表格或演示文稿，并起草帖子——经你批准后发布。"
   - icon: i-lucide-palette
     who: "设计师"
-    title: "参考资料和需求文档"
-    text: "浏览网站并截取页面，梳理客户的 PDF 需求文档，把示例汇集到一份文档中。"
+    title: "从参考到落地"
+    text: "拆解设计稿或截图——结构、文案、元素——从网站收集视觉参考，并为开发者写好页面说明。提供 MCP 服务器（一种通用的接入标准）的设计工具，经你批准后智能体即可接入。"
   - icon: i-lucide-code
     who: "开发者"
-    title: "在聊天里管理服务器和代码"
-    text: "更新程序、检查网站、排查错误。你服务器上的每条命令都要等你确认，并记录在日志中。"
+    title: "代码、项目和服务器"
+    text: "读懂陌生代码，找出错误原因并提出修复方案，在项目仓库中编写和改进代码。你服务器上的命令都要先经确认，并记入日志。"
   - icon: i-lucide-graduation-cap
     who: "学习和研究的人"
     title: "带来源的答案"
@@ -125,7 +145,7 @@ notFor:
 适合任何工作的助手
 
 #description
-企业主、营销人员、设计师、开发者，或只是想让日子轻松一点的人——Mercurius 替你承担那些不值得花时间的事。给它发一条消息就行。
+Mercurius 帮你处理工作和日常事务：查找和比较、梳理文档、起草文本、盯住期限。它分担一部分工作，让你把时间留给最重要的事。
 ::
 
 ::m-features
@@ -158,9 +178,10 @@ items:
     title: 与团队协作
     text: 陌生人需等待你的决定；每位参与者有各自的权限、限额、项目和记忆。
     to: /zh-cn/people/roles
-  - icon: i-lucide-git-fork
-    title: 把工作分给助手
-    text: 把任务的各部分交给拥有各自权限的助手，为每部分挑选模型，并把昂贵的结果交给审核。
+  - icon: i-lucide-network
+    title: 与其他智能体协同工作
+    text: 把任务分给自己的助手，也能通过网络把部分工作交给其他智能体——Mercurius 或支持开放 A2A 协议的智能体——再汇总结果。智能体通过密钥互相识别，每个都遵守自己所有者的规则。
+    to: /zh-cn/network/a2a
   - icon: i-lucide-sparkles
     title: 从自己的工作中学习
     text: 复盘过去的任务并提出改进。每项改进都由另一个模型在测试任务上检查；经你批准后启用，并可回滚。
@@ -335,8 +356,8 @@ builtIn:
       title: "受保护的工作区"
       text: "智能体的命令与你的系统隔离运行，并遵守你设定的限额"
     - icon: i-lucide-send
-      title: "Telegram 和你的应用"
-      text: "群组、话题、频道、文件和按钮；你自己的任何应用或聊天软件都能通过开放通道接入"
+      title: "Telegram、Slack 和你的应用"
+      text: "群组、话题、频道和讨论串、文件和按钮；自有应用可通过 API 接入"
     - icon: i-lucide-mail
       title: "邮件"
       text: "读取并发送你邮箱中的邮件"

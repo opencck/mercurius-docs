@@ -1,15 +1,15 @@
 ---
 title: "Mercurius — a personal AI agent on your own server"
-description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram or in any app you connect. Runs on your own server and asks before important steps."
+description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram, Slack or your own app. Runs on your own server and asks before important steps."
 source: references/mercurius/README.md@0fc19d22
 seo:
   title: "A personal AI agent on your own server"
-  description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram or in any app you connect. Runs on your own server and asks before important steps."
+  description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram, Slack or your own app. Runs on your own server and asks before important steps."
   ogImage: https://mercurius.opencck.org/images/og-en.jpg
 ---
 <!-- spec: BRIEF §4.1 — главная: блоки в порядке брифа; факты — README Меркурия; оформление — DESIGN.md -->
 
-:m-schema{name="Mercurius" description="A personal AI agent on your own server: takes tasks in Telegram and in connected apps and asks before important steps." url="https://mercurius.opencck.org/en"}
+:m-schema{name="Mercurius" description="A personal AI agent on your own server: takes tasks in Telegram, Slack and your own apps and asks before important steps." url="https://mercurius.opencck.org/en"}
 
 ::m-hero
 ---
@@ -24,42 +24,62 @@ tabsLabel: Install commands
 copyLabel: Click to copy
 copiedLabel: Copied
 tabs:
-  - label: "Server"
+  - label: "Install"
     lines:
-      - cmd: "git clone https://github.com/opencck/mercurius.git"
-      - cmd: "cd mercurius && cp .env.example .env"
-      - cmd: "chmod 600 .env"
-        comment: "then add bot token, your id, a model key"
+      - cmd: "mkdir mercurius && cd mercurius"
+        comment: "any folder name"
+      - cmd: "git clone https://github.com/opencck/mercurius.git ."
+      - cmd: "git submodule update --init --depth 1 packages/llm packages/connectors packages/messenger packages/messenger-slack packages/messenger-telegram packages/search packages/i18n packages/mcp-client packages/memory packages/peer packages/todo skills/skill-creator skills/memory-file skills/context-compact"
+      - cmd: "cp .env.example .env && chmod 600 .env"
+        comment: "add your bot token, your id and a model key"
+      - cmd: "sed -i \"s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/;s/^SANDBOX_TOKEN=.*/SANDBOX_TOKEN=$(openssl rand -hex 24)/\" .env"
+        comment: "database and sandbox passwords"
+      - cmd: "chmod 1777 storage/app storage/browser storage/whisper"
       - cmd: "docker compose up -d --build"
   - label: "Services"
-    lines:
-      - cmd: "git submodule update --init --depth 1 services/browser services/media-docs"
-      - cmd: "echo \"COMPOSE_PROFILES=browser,media-docs\" >> .env"
-        comment: "plus BROWSER_TOKEN, MEDIA_DOCS_TOKEN"
-      - cmd: "docker compose up -d --build"
-  - label: "Update"
-    lines:
-      - cmd: "bin/update.sh"
-        comment: "backup first, then git pull, submodules, build and start"
-  - label: "Backup"
-    lines:
-      - cmd: "bin/backup.sh"
-        comment: "database, data and .env; the last 7 copies"
-      - cmd: "bin/restore.sh backups/<time>"
-  - label: "A2A"
-    lines:
-      - cmd: "echo \"A2A_TOKEN=$(openssl rand -hex 32)\" >> .env"
-        comment: "the token a leading agent uses to reach this one"
-      - cmd: "docker compose up -d"
-  - label: "Telegram"
+    kind: services
+    note: "Tick what your agent needs — the command below builds itself."
+    empty: "tick at least one service"
+    tokensComment: "service tokens"
+    services:
+      - id: browser
+        name: "Browser"
+        text: "Opens sites, fills in forms, takes page snapshots"
+        default: true
+      - id: media-docs
+        name: "Documents"
+        text: "Reads PDFs and office files, creates spreadsheets and slides"
+        default: true
+      - id: media-video
+        name: "Video"
+        text: "Splits video into frames and sound"
+      - id: whisper
+        name: "Speech recognition"
+        text: "Voice messages to text right on your server"
+      - id: llama
+        name: "Local model"
+        text: "An AI model on your own server, about 3.5 GB of memory"
+  - label: "Setup"
+    kind: models
     prompt: "›"
-    lines:
-      - cmd: "/doctor"
-        comment: "checks keys, migrations, sandbox, modules, disk"
-      - cmd: "/set LLM_MAIN_MODELS openrouter:<model>"
-      - cmd: "/models"
-      - cmd: "/usage"
-        comment: "spend and what is left on keys and subscriptions"
+    note: "Pick models for three levels of tasks and send each line to your agent as a separate message. Needs an OpenRouter key."
+    search: "Find a model"
+    levels:
+      - key: CHEAP
+        label: "Simple tasks"
+        default: "openrouter:nvidia/nemotron-3.5-lightning:free"
+      - key: MAIN
+        label: "Everyday tasks"
+        default: "openrouter:nvidia/nemotron-3.5-super-vl:free"
+      - key: STRONG
+        label: "Hard tasks"
+        default: "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+channels:
+  label: "Talk in"
+  items:
+    - { icon: i-simple-icons-telegram, name: Telegram }
+    - { icon: i-simple-icons-slack, name: Slack }
+  more: "and your own apps via the API"
 strip:
   - icon: i-simple-icons-opensourceinitiative
     label: "Free, open source"
@@ -85,7 +105,7 @@ strip:
 Autonomous. Secure. Yours.
 
 #description
-Message Mercurius the way you would an assistant — in Telegram or any messenger you connect. It finds and compares, goes through documents, reminds you of things, drafts posts — asks before every important step and never spends more than you allow.
+Message Mercurius the way you would an assistant — in Telegram, Slack or your own app. It finds and compares, goes through documents, reminds you of things, drafts posts — asks before every important step and never spends more than you allow.
 ::
 
 ::m-audience
@@ -93,20 +113,20 @@ Message Mercurius the way you would an assistant — in Telegram or any messenge
 items:
   - icon: i-lucide-briefcase
     who: "Business owners"
-    title: "The business under watch"
-    text: "A morning report in the work chat on schedule, a team where everyone has their own permissions and spending ceiling, channel posts only after your yes."
+    title: "Your business, watched over"
+    text: "Set up regular reports on how the company is doing — the agent sends them to a chat of your choice on your schedule. Staff get their own permissions and spending caps, and channel posts go out only after your yes."
   - icon: i-lucide-megaphone
     who: "Marketers"
-    title: "From idea to publication"
-    text: "Find and compare competitors, build a spreadsheet or slides, draft a post and publish it in the channel once you approve."
+    title: "From idea to post"
+    text: "Studies competitors’ sites and materials, goes through documents and images, sums up findings in a spreadsheet or slides and drafts a post — it goes out once you approve."
   - icon: i-lucide-palette
     who: "Designers"
-    title: "References and briefs"
-    text: "Go through websites and take page snapshots, take apart a client brief from a PDF, gather examples into one document."
+    title: "From reference to build"
+    text: "Breaks down a mockup or screenshot — structure, copy, elements — gathers visual references from websites and writes a screen description for the developer. Design tools that offer an MCP server — a common connection standard — the agent connects with your approval."
   - icon: i-lucide-code
     who: "Developers"
-    title: "Servers and code from the chat"
-    text: "Update a program, check a website, dig into an error. Every command on your servers waits for confirmation and stays in the log."
+    title: "Code, projects and servers"
+    text: "Finds its way around unfamiliar code, traces the cause of a bug and suggests a fix, writes and improves code in the project repository. Commands on your servers wait for approval and stay in the log."
   - icon: i-lucide-graduation-cap
     who: "Students and researchers"
     title: "Answers with sources"
@@ -125,7 +145,7 @@ notFor:
 An assistant for any kind of work
 
 #description
-Business owner, marketer, designer, developer or someone who simply wants a lighter day — Mercurius takes on what is not worth your time. Just send it a message.
+Mercurius helps with work and everyday tasks: it searches and compares, goes through documents, drafts texts and keeps track of deadlines. It takes part of the work off your hands — and you get time back for what matters.
 ::
 
 ::m-features
@@ -158,9 +178,10 @@ items:
     title: Works with a team
     text: Strangers wait for your decision; each participant has their own permissions, limits, projects and memory.
     to: /en/people/roles
-  - icon: i-lucide-git-fork
-    title: Shares work among helpers
-    text: Hands parts of a task to helpers with their own permissions, picks a model for each part and sends expensive results for review.
+  - icon: i-lucide-network
+    title: Works in a team with other agents
+    text: Splits a task among its own helpers and, over the network, hands parts to other agents — Mercurius or any that speak the open A2A protocol — then collects the result. Agents recognise each other by keys, and each follows its own owner's rules.
+    to: /en/network/a2a
   - icon: i-lucide-sparkles
     title: Learns from its own work
     text: Reviews past tasks and suggests improvements. A separate model checks each one on test tasks; it is switched on with your approval and can be rolled back.
@@ -335,8 +356,8 @@ builtIn:
       title: "A protected workspace"
       text: "The agent’s commands run apart from your system and within the limits you set"
     - icon: i-lucide-send
-      title: "Telegram and your apps"
-      text: "Groups, topics, channels, files and buttons; any app or messenger of your own connects over an open channel"
+      title: "Telegram, Slack and your apps"
+      text: "Groups, topics, channels and threads, files and buttons; your own app connects via the API"
     - icon: i-lucide-mail
       title: "Mail"
       text: "Reads and sends email from your mailbox"
