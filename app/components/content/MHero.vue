@@ -108,8 +108,8 @@ function prefix(id?: string) {
 // Выпадающий список — в стиле терминала: тот же моноширинный шрифт, фон блока кода и подсветка строки, что у команд
 const pickUi = {
   base: 'm-hero__pick-btn',
-  // длинное имя модели на телефоне переносится, а не обрезается: команда видна целиком
-  value: 'inline whitespace-normal break-all',
+  // имя модели — в той же строке, что и команда; длинная строка прокручивается вбок, как остальные
+  value: 'inline whitespace-pre',
   trailing: 'hidden',
   content: 'm-hero__pick-menu min-w-72 max-w-[min(420pt,92vw)]',
   input: 'font-mono',
@@ -179,30 +179,6 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             name="description"
             mdc-unwrap="p"
           />
-        </p>
-        <!-- spec: BRIEF §13.2.1 — Telegram и Slack как примеры каналов, плюс свои приложения через API -->
-        <p
-          v-if="channels"
-          class="m-hero__channels"
-        >
-          <span
-            v-if="channels.label"
-            class="m-hero__channels-label"
-          >{{ channels.label }}</span>
-          <span
-            v-for="ch in channels.items"
-            :key="ch.name"
-            class="m-hero__channel"
-          >
-            <UIcon
-              :name="ch.icon"
-              class="m-hero__channel-icon"
-            />{{ ch.name }}
-          </span>
-          <span
-            v-if="channels.more"
-            class="m-hero__channel m-hero__channel--more"
-          >{{ channels.more }}</span>
         </p>
         <div class="m-btns">
           <NuxtLink
@@ -376,6 +352,30 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
             aria-live="polite"
           >{{ copied ? (copiedLabel ?? 'Copied') : '' }}</span>
         </div>
+        <!-- spec: BRIEF §13.2.1 — Telegram и Slack как примеры каналов, плюс свои приложения через API -->
+        <p
+          v-if="channels"
+          class="m-hero__channels"
+        >
+          <span
+            v-if="channels.label"
+            class="m-hero__channels-label"
+          >{{ channels.label }}</span>
+          <span
+            v-for="ch in channels.items"
+            :key="ch.name"
+            class="m-hero__channel"
+          >
+            <UIcon
+              :name="ch.icon"
+              class="m-hero__channel-icon"
+            />{{ ch.name }}
+          </span>
+          <span
+            v-if="channels.more"
+            class="m-hero__channel m-hero__channel--more"
+          >{{ channels.more }}</span>
+        </p>
       </div>
     </div>
 
@@ -558,10 +558,19 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 
 .m-hero__panels {
   display: grid;
+  min-width: 0;
 }
 
+/* Каждая команда — в одну строку, длинные прокручиваются вбок: блок не растягивает первый экран вниз
+   (замечание владельца 2026-12-10) */
 .m-hero__pre {
   grid-area: 1 / 1;
+  min-width: 0;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border-accented) transparent;
   background: transparent;
   /* Строки подсвечиваются на всю ширину: поля блока по бокам отдаём строкам */
   padding-inline: 0;
@@ -619,6 +628,12 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   width: 10.5pt;
   height: 10.5pt;
   color: var(--m-accent);
+}
+
+/* Блок прокручивается вбок и обрезает всё, что над ним: у первой строки подсказка — под строкой */
+.m-hero__pre > .m-hero__line:first-of-type .m-hero__tip {
+  bottom: auto;
+  top: 100%;
 }
 
 .m-hero__line:hover .m-hero__tip,

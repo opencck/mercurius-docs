@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // spec: BRIEF §8 (2026-12-05) — шапка: выпадающее меню по сайту (главная, документация, сравнение) и одна ссылка — на код Меркуриуса
+// Окно списка не сжимается до ширины самого меню (≈360px): иначе правый край списка шириной 300pt обрезается
+// и отступа справа не видно (замечание владельца 2026-12-10)
 // Основа — AppHeader из Docus; меняются центр (меню вместо широкого поиска), ссылки справа и мобильное меню
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { NavigationMenuItem } from '@nuxt/ui'
@@ -49,7 +51,7 @@ const menu = computed<NavigationMenuItem[]>(() => [
       variant="link"
       content-orientation="vertical"
       class="m-nav"
-      :ui="{ content: 'w-[300pt]', childList: 'grid gap-1 p-2', childLinkDescription: 'text-pretty' }"
+      :ui="{ content: 'w-[300pt]', viewport: 'shrink-0', childList: 'grid gap-1 p-2', childLinkDescription: 'text-pretty' }"
     />
 
     <template #left>
