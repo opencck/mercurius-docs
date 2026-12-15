@@ -1,7 +1,7 @@
 ---
 title: "Mercurius — 运行在你自己服务器上的私人 AI 智能体"
 description: "发一条消息——在 Telegram、Slack 或你自己的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
-source: references/mercurius/README.cn.md@0fc19d22
+source: references/mercurius/README.cn.md@c6732c4c
 seo:
   title: "运行在你自己服务器上的私人 AI 智能体"
   description: "发一条消息——在 Telegram、Slack 或你自己的应用里——就能交给它搜索、文档、发帖、提醒和服务器工作。运行在你自己的服务器上，重要步骤前先征求你的同意。"
@@ -84,6 +84,7 @@ channels:
     - { icon: i-simple-icons-telegram, name: Telegram }
     - { icon: i-simple-icons-slack, name: Slack }
     - { icon: i-lucide-app-window, name: 浏览器 }
+    - { icon: i-lucide-monitor, name: 桌面客户端 }
   more: "以及通过 API 接入的自有应用"
 strip:
   - icon: i-simple-icons-opensourceinitiative
@@ -363,6 +364,9 @@ builtIn:
     - icon: i-lucide-send
       title: "Telegram、Slack 和你的应用"
       text: "群组、话题、频道和讨论串、文件和按钮；自有应用可通过 API 接入"
+    - icon: i-lucide-monitor
+      title: "浏览器与桌面应用"
+      text: "网页应用以及 Windows、macOS 和 Linux 桌面客户端：项目聊天、语音消息、管理智能体；经你允许，智能体可以在你的电脑上工作"
     - icon: i-lucide-mail
       title: "邮件"
       text: "读取并发送你邮箱中的邮件"

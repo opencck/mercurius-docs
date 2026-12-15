@@ -1,7 +1,7 @@
 ---
 title: "Меркуриус — личный ИИ-агент на вашем сервере"
 description: "Поручайте поиск, документы, публикации, напоминания и серверы обычным сообщением — в Telegram, Slack или своём приложении. Работает на вашем сервере и спрашивает перед важными шагами."
-source: references/mercurius/README.ru.md@0fc19d22
+source: references/mercurius/README.ru.md@c6732c4c
 seo:
   title: "Личный ИИ-агент на вашем сервере"
   description: "Поручайте поиск, документы, публикации, напоминания и серверы обычным сообщением — в Telegram, Slack или своём приложении. Работает на вашем сервере и спрашивает перед важными шагами."
@@ -84,6 +84,7 @@ channels:
     - { icon: i-simple-icons-telegram, name: Telegram }
     - { icon: i-simple-icons-slack, name: Slack }
     - { icon: i-lucide-app-window, name: Браузер }
+    - { icon: i-lucide-monitor, name: Компьютер }
   more: "и в своих приложениях через API"
 strip:
   - icon: i-simple-icons-opensourceinitiative
@@ -363,6 +364,9 @@ builtIn:
     - icon: i-lucide-send
       title: "Telegram, Slack и ваши приложения"
       text: "Группы, темы, каналы и треды, файлы и кнопки; своё приложение подключается через API"
+    - icon: i-lucide-monitor
+      title: "Приложение для браузера и компьютера"
+      text: "Веб-приложение и клиент для Windows, macOS и Linux: чаты проектов, голосовые сообщения, управление агентом; если разрешите — агент поработает на вашем компьютере"
     - icon: i-lucide-mail
       title: "Почта"
       text: "Читает и отправляет письма из вашего почтового ящика"

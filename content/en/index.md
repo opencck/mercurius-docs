@@ -1,7 +1,7 @@
 ---
 title: "Mercurius — a personal AI agent on your own server"
 description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram, Slack or your own app. Runs on your own server and asks before important steps."
-source: references/mercurius/README.md@0fc19d22
+source: references/mercurius/README.md@c6732c4c
 seo:
   title: "A personal AI agent on your own server"
   description: "Hand off search, documents, posts, reminders and servers with a simple message — in Telegram, Slack or your own app. Runs on your own server and asks before important steps."
@@ -84,6 +84,7 @@ channels:
     - { icon: i-simple-icons-telegram, name: Telegram }
     - { icon: i-simple-icons-slack, name: Slack }
     - { icon: i-lucide-app-window, name: Browser }
+    - { icon: i-lucide-monitor, name: Desktop }
   more: "and your own apps via the API"
 strip:
   - icon: i-simple-icons-opensourceinitiative
@@ -363,6 +364,9 @@ builtIn:
     - icon: i-lucide-send
       title: "Telegram, Slack and your apps"
       text: "Groups, topics, channels and threads, files and buttons; your own app connects via the API"
+    - icon: i-lucide-monitor
+      title: "An app for the browser and the desktop"
+      text: "A web app and a client for Windows, macOS and Linux: project chats, voice messages, managing the agent; if you allow it, the agent works on your computer"
     - icon: i-lucide-mail
       title: "Mail"
       text: "Reads and sends email from your mailbox"
